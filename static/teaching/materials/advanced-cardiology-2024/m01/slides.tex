@@ -23,12 +23,46 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Computational Cardiology\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Circulatory models and parameter identifiability},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{F0F3F7}\definecolor{accent}{HTML}{82DBC9}\definecolor{pale}{HTML}{202F48}\definecolor{gold}{HTML}{F1C889}\definecolor{board}{HTML}{122038}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\draw[step=.48cm,accent!7!board,line width=.25pt] (current page.south west) grid (current page.north east);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Computational Cardiology \quad Lecture 1}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Circulatory models and parameter identifiability}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Fall 2024}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large Can a mean flow reveal both heart rate and stroke volume?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{A flow measurement is a curve, not a point}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright Two highlighted points on the 4.8 L/min contour differ in both rate and stroke volume.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-model-resolution-and-measurable-quantities}
 \begin{frame}[t,fragile,label=slide-states-and-observations]{States and observations}
 \[\dot x=F(x,\vartheta,u),\qquad y=H(x,\vartheta,u).\]\pause{}
@@ -45,7 +79,7 @@ A compartment volume does not contain a spatial stress distribution.
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-a-closed-circulation-as-a-directed-network}
 \begin{frame}[t,fragile,label=slide-the-two-pump-circuit]{The two-pump circuit}
-\centering\includegraphics[width=.98\linewidth,height=.52\textheight,keepaspectratio]{presentation-figures/circulation-map-panel-1.pdf}\par\raggedright
+\centering\StudioGraphic[width=.98\linewidth,height=.52\textheight,keepaspectratio]{presentation-figures/circulation-map-panel-1.pdf}\par\raggedright
 \pause{}
 The closed network contains two ventricles and four vascular storage regions. Atrial storage is not a separate state in this grouping.
 \end{frame}
@@ -89,7 +123,7 @@ The same mean flow corresponds to infinitely many positive parameter pairs.
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-parameter-symmetries-and-local-identifiability}
 \begin{frame}[label=slide-a-level-set-of-the-observation-map-figure]{One mean-flow observation leaves many possibilities}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/flow-identifiability-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/flow-identifiability-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-parameter-symmetries-and-local-identifiability}
 \begin{frame}[t,fragile,label=slide-a-level-set-of-the-observation-map]{A level set of the observation map}
 \[SV=\frac{1000Q_0}{F}.\]
@@ -119,5 +153,25 @@ Identifiability supplies a unique local inverse; measurement precision determine
 Mean flow and measured rate determine stroke volume under the repeated-cycle assumption.\pause{}
 
 They do not determine a ventricular pressure waveform, valve leakage or a spatial stress field. Those quantities require additional states and observations.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item At 60 beats/min and 80 mL/beat, flow is 4800 mL/min; at 80 beats/min and 60 mL/beat it is also 4800 mL/min.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large At 4800 mL/min, what are two distinct plausible rate-and-stroke pairs? What second measurement would determine stroke volume?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-workshop]{Computer workshop}
+\vspace{.20cm}\StudioKicker{COMPUTER WORKSHOP} Deliverable: Make a two-column table of three rate--stroke pairs at one fixed mean flow. Before coding: Predict how rate and stroke must change together to preserve flow. Choose the extra observable you would record before opening the demo. Run: Use the flow contour to check your pairs. Then estimate stroke volume under \ensuremath{\pm}2 beats/min error at nominal 80.\par\bigskip\StudioKicker{WHAT TO CHECK} At 78 and 82 beats/min, 4.8 L/min implies 61.54 and 58.54 mL/beat. Rate error propagates to stroke-volume uncertainty.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} Examples: (60,80) and (80,60). Independent measurement of rate f gives stroke volume 4800/f mL.\par\bigskip\StudioKicker{WATCH FOR} An accurate flow reading constrains a product, not either factor separately.
 \end{frame}
 \end{document}

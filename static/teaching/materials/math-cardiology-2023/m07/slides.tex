@@ -23,15 +23,49 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Mathematical Cardiology\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Fetal pathways and signed junction balances},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{FBF3E7}\definecolor{accent}{HTML}{A9E0D5}\definecolor{pale}{HTML}{273F3B}\definecolor{gold}{HTML}{F5BB9B}\definecolor{board}{HTML}{222C2B}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\draw[gold!35!board,line width=.45pt] ([xshift=.22cm,yshift=.22cm]current page.south west) rectangle ([xshift=-.22cm,yshift=-.22cm]current page.north east);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Mathematical Cardiology \quad Lecture 7}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Fetal pathways and signed junction balances}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Fall 2023}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large Can the same connection reverse flow without drawing a new edge? Can a patent connection have zero flow?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{Opposite flows under one sign convention}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright The reference direction stays fixed. A negative label indicates actual aorta-to-pulmonary transfer and the same conservation equations still apply.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-interpretation-of-the-grouped-network}
 \begin{frame}[label=slide-two-shunts-change-the-routes-figure]{Two shunts change the routes}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{fetal-routes.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{fetal-routes.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-interpretation-of-the-grouped-network}
 \begin{frame}[t,fragile,label=slide-two-shunts-change-the-routes]{Two shunts change the routes}
 Retain pulmonary flow $Q_p$ and grouped systemic flow $Q_s$.
@@ -80,7 +114,7 @@ Check both systemic balances:
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-a-reversible-ductus-and-a-one-way-foramen}
 \begin{frame}[label=slide-an-open-ductus-can-reverse-figure]{An open ductus can reverse}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{shunt-rules.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{shunt-rules.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-a-reversible-ductus-and-a-one-way-foramen}
 \begin{frame}[t,fragile,label=slide-an-open-ductus-can-reverse]{An open ductus can reverse}
 \[Q_d=(P_{pa}-P_{ao})/R_d,\qquad R_d>0.\]
@@ -151,5 +185,25 @@ If $Q_d=Q_f=0$,
 \pause{}
 \[\boxed{Q_R=Q_p=Q_L=Q_s}.\]
 Deleting a shunt requires rebalancing the flows.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item Take the positive ductus direction from pulmonary artery to aorta, with resistance 0.20 mmHg min/mL. At pressures 22 and 30 mmHg, Qd=(22\ensuremath{\mathchar"2200}30)/0.2=\ensuremath{\mathchar"2200}40 mL/min: actual flow goes from aorta to pulmonary artery.\medskip \item With Qp=220 and Qf=15 mL/min, the balances give right pump QR=180 and left pump QL=235.\medskip \item Grouped systemic Qs=QL+Qd=195, independently QR+Qf=195 mL/min.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large In pairs, do not erase the signed arrow. Set both shunt flows to zero while keeping Qp fixed at 220. Compute the balances. Then name two different reasons why measured ductus flow could be zero.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-workshop]{Computer workshop}
+\vspace{.20cm}\StudioKicker{COMPUTER WORKSHOP} Evaluate ductus\_flow at pressure pairs (22,30), (30,30), (38,30) with resistance 0.2 and both conducting states. Compare to foramen\_flow when atrial pressure ordering reverses and check balanced\_flows for the worked reversal.\par\bigskip\StudioKicker{WHAT TO CHECK} The conducting ductus gives \ensuremath{\mathchar"2200}40, 0, +40 mL/min; the closed ductus gives zero in all three cases. A one-way foramen model clips reverse pressure gradients to zero.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} QR=QL=Qs=220 mL/min in this grouped steady model. Zero ductus flow can result from zero pressure drop even with a conducting connection, or from a closed edge with zero conductance.\par\bigskip\StudioKicker{WATCH FOR} Negative flow is not a failed conservation calculation. It says the physical direction disagrees with the reference arrow.
 \end{frame}
 \end{document}

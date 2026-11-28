@@ -23,12 +23,46 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Scientific Computing in Python / 2027\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Functions, array axes, and planar trajectories},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{292544}\definecolor{accent}{HTML}{4F4387}\definecolor{pale}{HTML}{E3DFF2}\definecolor{gold}{HTML}{915044}\definecolor{board}{HTML}{F1EFF9}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\fill[accent!23!board] (current page.south west) rectangle ([yshift=.1cm]current page.south east);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Scientific Computing in Python / 2027 \quad Lecture 2}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Functions, array axes, and planar trajectories}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Proposed 2027; calendar dates pending}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large A velocity function produces plausible numbers but time disappeared when the array was flattened. Can a shape assertion catch what a plot might not?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{Rotate the positions and their interval increments}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright The two colored arrows follow the same two observed time intervals in both views. Rotation preserves each arrow length but changes its components.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-the-axes-of-a-trajectory-array}
 \begin{frame}[t,fragile,label=slide-the-axes-of-a-trajectory-array]{The axes of a trajectory array}
 \[
@@ -75,7 +109,7 @@ The strict inequality excludes equality.
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-a-rotation-matrix}
 \begin{frame}[label=slide-trajectory-rotation-figure]{Trajectory rotation}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{trajectory-rotation.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{trajectory-rotation.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-magnitude-and-threshold-indicators}
 \begin{frame}[t,fragile,label=slide-a-threshold-function]{A threshold function}
 \begin{verbatim}
@@ -114,7 +148,7 @@ Thus every interval speed is unchanged.
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-interval-average-velocity}
 \begin{frame}[label=slide-speed-shape-map-figure]{Speed shape map}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{speed-shape-map.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{speed-shape-map.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-orthogonality-and-length-preservation}
 \begin{frame}[t,fragile,label=slide-commutation-with-finite-differences]{Commutation with finite differences}
 \[
@@ -138,5 +172,25 @@ Check both the input values and the computed velocities for finiteness.
 Translation leaves velocity unchanged. Rotation leaves speed unchanged. Rescaling length by $a$ rescales speed by $|a|$.
 \pause{}
 These relations test the mathematical operation over many arrays without hard-coding every result.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item At t = [0, 2, 3] s take one trajectory [(0,0),(4,0),(4,3)] m. Successive increments are (4,0) and (0,3), and interval velocities are (2,0) and (0,3) m/s.\medskip \item For a batch of R paths with T times, np.diff(p, axis=1) gives (R,T\ensuremath{\mathchar"2200}1,2). Divide by np.diff(t)[None,:,None], shape (1,T\ensuremath{\mathchar"2200}1,1), to align the durations.\medskip \item A 90\ensuremath{{}^{\circ}} counterclockwise rotation sends these velocities to (0,2) and (\ensuremath{\mathchar"2200}3,0); their magnitudes are unchanged. For row arrays implement p @ R.T.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large At speed threshold at least 3 m/s, which intervals qualify before and after rotation? What should the function do if two adjacent time values are equal?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-workshop]{Computer workshop}
+\vspace{.20cm}\StudioKicker{COMPUTER WORKSHOP} Test a reusable velocities function on the provided trajectories, an irregular time grid, a short invalid grid, rotating basis vectors, and a common translation. Compare diff(rotate(p)) directly to rotate(diff(p)).
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} Only the second interval qualifies in each case. Reject repeated times with an explicit error before division because the velocity would be undefined.\par\bigskip\StudioKicker{WATCH FOR} Using axis = \ensuremath{\mathchar"2200}1 differences x against y; an array shape that broadcasts is not necessarily physically meaningful.
 \end{frame}
 \end{document}

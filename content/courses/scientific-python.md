@@ -43,4 +43,4 @@ Instructor: Zan Ahmad. Python source materials retain their Phillip Kerger (2023
 
 [Proposed 2027 pathway](/teaching/scientific-python-2027/)
 
-[Original course PDFs](/teaching/scientific-python-original/)
+[Original Winter 2026 course PDFs](/teaching/scientific-python-original/)

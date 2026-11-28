@@ -23,19 +23,53 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Mathematical Modeling\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Population transfers: SIR dynamics, thresholds, and numerical conservation},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{25382C}\definecolor{accent}{HTML}{246D62}\definecolor{pale}{HTML}{EDE7D6}\definecolor{gold}{HTML}{A04E34}\definecolor{board}{HTML}{F8F1E4}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\draw[gold!33!board,line width=.4pt] ([xshift=.48cm]current page.south west)--([xshift=.48cm]current page.north west);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Mathematical Modeling \quad Lecture 6}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Population transfers: SIR dynamics, thresholds, and numerical conservation}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Fall 2024}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large How can the infectious count start falling while susceptible people are still getting infected?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{Infection and recovery compete for I}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright Arrows are transfer rates, not amounts; the infectious compartment changes by their difference.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-population-categories-and-contact-assumptions}
 \begin{frame}[t,fragile,label=slide-a-closed-population-with-three-states]{A closed population with three states}
 \[S+I+R=N.\] Susceptible, infectious, and recovered are mutually exclusive categories.\pause{}\par\medskip Recovery retains people inside the population; it removes infectiousness, not population mass.
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-population-categories-and-contact-assumptions}
 \begin{frame}[label=slide-homogeneous-mixing-and-infection-flux-figure]{Homogeneous mixing and infection flux}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{population-transfers.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{population-transfers.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-population-categories-and-contact-assumptions}
 \begin{frame}[t,fragile,label=slide-homogeneous-mixing-and-infection-flux]{Homogeneous mixing and infection flux}
 \[\text{infection hazard}=\beta I/N,\qquad J_{\mathrm{inf}}=\beta SI/N.\]\pause{} $\beta$ has units $\mathrm{day}^{-1}$ and $J_{\mathrm{inf}}$ has units people/day.
@@ -62,7 +96,7 @@ Zan Ahmad\par\smallskip
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-growth-threshold-and-the-infectious-peak}
 \begin{frame}[label=slide-the-peak-is-a-balance-of-flows-figure]{The peak is a balance of flows}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{population-trajectories.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{population-trajectories.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-growth-threshold-and-the-infectious-peak}
 \begin{frame}[t,fragile,label=slide-the-peak-is-a-balance-of-flows]{The peak is a balance of flows}
 \[S_p=N\gamma/\beta.\]\pause{} As $S$ falls, infection recruitment eventually falls below recovery.\par\medskip The peak can occur with many susceptible people remaining.
@@ -102,5 +136,20 @@ Check $S+I+R$, nonnegativity, monotonic $S,R$, and the analytic orbit.\pause{}\p
 \renewcommand{\notestarget}{notes.pdf\#note-numerical-evidence-and-model-discrepancy}
 \begin{frame}[t,fragile,label=slide-evidence-for-a-population-model]{Evidence for a population model}
 Document contact assumptions, observation process, initial conditions, and parameter units.\pause{}\par\medskip A continuous hazard and a discrete infection probability are different quantities.\par\medskip Synthetic scenario comparison is not empirical validation.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item Use a synthetic N=1000, with S=800, I=100, R=100, beta=0.30/day and gamma=0.20/day. Infections are 24/day; recoveries are 20/day. Thus I initially rises at 4/day.\medskip \item The infectious growth changes sign at S=N gamma/beta\ensuremath{\approx}667 people, provided I is still positive. This threshold is not the number eventually infected.\medskip \item At S=600 and I=100 the rates are 18 and 20/day, so infectious prevalence declines although new infection incidence remains positive.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large Make one 0.5-day Euler step from the initial state by tracking each transfer once. Then reduce beta to 0.20/day in the notebook; predict whether I peaks after the start and verify, keeping initial counts unchanged.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} The half-step transfers 12 from S to I and 10 from I to R: (788,102,110) still sums to 1000. With beta=gamma=0.20/day and S(0)=800<N, dI/dt starts negative and cannot turn positive as S declines, so the deterministic peak is at t=0.\par\bigskip\StudioKicker{WATCH FOR} Incidence is the entry rate into the infectious compartment; prevalence is the amount currently there, and its slope also depends on departures.
 \end{frame}
 \end{document}

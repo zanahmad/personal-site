@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{24313B}\definecolor{accent}{HTML}{145563}\definecolor{pale}{HTML}{F6FAFC}\definecolor{gold}{HTML}{69501C}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Computational Cardiology\hfill Lecture 9}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Membrane current balance and voltage-dependent gates\par}\medskip
@@ -233,4 +243,6 @@ Mitchell and Schaeffer, A Two-Current Model for the Dynamics of Cardiac Membrane
 
 \url{https://homepage.divms.uiowa.edu/~mtchll/2Current.pdf}
 \end{minipage}\par\medskip
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}How can a time step preserve an admissible gate fraction without clipping?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}One fixed-voltage step}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small The exact frozen-rate gate stays within bounds; the illustration connects the start and a single Euler update outside the admissible interval.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item At frozen voltage with \ensuremath{\alpha}=2 and \ensuremath{\beta}=3 per second, the steady fraction is 0.4 and time constant 0.2 s. Starting at 0 with a 0.2 s step gives 0.4(1-e\ensuremath{{}^{-1}})\ensuremath{\approx}0.253. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}Start at 1 with the same rates and time step. Compare a frozen-voltage result with Euler using a 0.5 s step.\StudioNote{NOTEBOOK LAB}Deliverable: Stress-test a gating update without modifying the voltage trace. Before coding: Predict the effect of doubling the step on the exact scalar update versus Euler under held rates. Run: Start near both ends of [0,1]. Compare scalar gate updates for two step sizes; then run the coupled model to see what was not tested by frozen voltage.\StudioNote{WORKSHOP CHECK}The exact frozen-rate gate is a convex combination of initial gate and equilibrium. Even with bounded gates, coupling and excitation errors can remain.\StudioNote{SOLUTION}Exact at 0.2 s is 0.4+0.6e\ensuremath{{}^{-1}}\ensuremath{\approx}0.621. Euler at 0.5 s gives 1-1.5=-0.5, outside [0,1].\StudioNote{CHECK YOUR REASONING}An exact substep at frozen voltage does not make the coupled voltage--gate algorithm exact.
 \end{document}

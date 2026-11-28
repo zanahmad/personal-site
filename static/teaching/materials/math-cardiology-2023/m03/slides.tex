@@ -23,12 +23,46 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Mathematical Cardiology\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Muscle force and the pressure--volume cycle},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{FBF3E7}\definecolor{accent}{HTML}{A9E0D5}\definecolor{pale}{HTML}{273F3B}\definecolor{gold}{HTML}{F5BB9B}\definecolor{board}{HTML}{222C2B}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\draw[gold!35!board,line width=.45pt] ([xshift=.22cm,yshift=.22cm]current page.south west) rectangle ([xshift=-.22cm,yshift=-.22cm]current page.north east);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Mathematical Cardiology \quad Lecture 3}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Muscle force and the pressure--volume cycle}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Fall 2023}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large Two pumps deliver the same volume per beat. Can one do more work without pumping any additional volume?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{Same output, different work}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright The loops share their width and low-pressure edge; reducing rectangle height changes work but not stroke volume.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-from-crossbridges-to-a-macroscopic-force}
 \begin{frame}[t,fragile,label=slide-two-levels-of-a-pumping-system]{Two levels of a pumping system}
 Crossbridges contribute force to muscle.\pause{}\par The ventricular wall turns tissue forces into chamber pressure.\pause{}\par A pressure--volume loop records chamber work, not individual crossbridge motion.
@@ -47,14 +81,14 @@ Crossbridges contribute force to muscle.\pause{}\par The ventricular wall turns 
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-normalize-the-force-velocity-relation}
 \begin{frame}[label=slide-force-speed-and-power-figure]{Force, speed, and power}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{muscle-and-load.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{muscle-and-load.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-normalize-the-force-velocity-relation}
 \begin{frame}[t,fragile,label=slide-force-speed-and-power]{Force, speed, and power}
 \[f=\tfrac12\Rightarrow u=\frac{1/2}{5/2}=\tfrac15.\]\pause{}\[\text{normalized external power}=fu=\tfrac1{10}.\]\pause{} Zero shortening does not imply zero force or zero biochemical cost.
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-a-loop-records-two-state-variables}
 \begin{frame}[label=slide-the-pv-plane-figure]{The PV plane}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{pump-cycle.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{pump-cycle.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-a-loop-records-two-state-variables}
 \begin{frame}[t,fragile,label=slide-the-pv-plane]{The PV plane}
 Each point is $(V,P)$ at one instant.\pause{}\par A directed path shows the order of states.\pause{}\par Distance along the path does not specify the duration of a phase.
@@ -102,5 +136,25 @@ During ejection, chamber $\Delta V<0$.\pause{}\[W_{\rm delivered}\approx-P\Delta
 \renewcommand{\notestarget}{notes.pdf\#note-coupling-muscle-mechanics-to-chamber-work}
 \begin{frame}[t,fragile,label=slide-coupling-force-geometry-and-pressure]{Coupling force, geometry, and pressure}
 A force--velocity curve alone does not determine the PV loop.\pause{}\par The missing relations include activation, wall geometry, material response and vascular loading.\pause{}\par Measured pressure and volume must also be synchronized.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item For a rectangular loop with EDV 130 mL, ESV 70 mL, and pressure levels 20 and 90 mmHg, the loop width is 60 mL and stroke work is 60(90\ensuremath{\mathchar"2200}20)=4200 mmHg mL, about 0.56 J.\medskip \item At 80 beats/min, output is 60(80)/1000=4.8 L/min and the ejection fraction is 60/130\ensuremath{\approx}46.2\%.\medskip \item Keeping both volumes fixed while lowering the upper pressure to 70 gives 3000 mmHg mL, about 0.40 J, with the same output.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large Sketch the second loop on the first set of axes. Use arrows to identify filling, isovolumic pressure rise, ejection and isovolumic relaxation. Which edges contribute to the integral with respect to volume?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-workshop]{Computer workshop}
+\vspace{.20cm}\StudioKicker{COMPUTER WORKSHOP} Use cycle(edv=130, esv=70, low\_pressure=20, high\_pressure=P, heart\_rate=80) with P=90 and 70. Overlay both loops on identical axes. Explain which conclusions are properties of the prescribed model.\par\bigskip\StudioKicker{WHAT TO CHECK} Confirm equal 4.8 L/min outputs and distinct work. These synthetic loops do not predict the biological response to a pressure intervention.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} Only the horizontal edges contribute in the rectangle. Vertical edges have zero displacement volume. Positive work delivered by the chamber is the enclosed area here; higher work need not mean greater stroke volume.\par\bigskip\StudioKicker{WATCH FOR} An isovolumic edge is not an interval with no muscle activity. It has no chamber volume-work; pressure can still change.
 \end{frame}
 \end{document}

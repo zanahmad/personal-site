@@ -23,12 +23,46 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Scientific Computing in Python\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Functions, control flow, and threshold statistics},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{F8EBDC}\definecolor{accent}{HTML}{F6BC74}\definecolor{pale}{HTML}{3F3228}\definecolor{gold}{HTML}{D8D69B}\definecolor{board}{HTML}{2B2520}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\fill[gold!30!board] (current page.south west) rectangle ([xshift=.075cm]current page.north west);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Scientific Computing in Python \quad Lecture 2}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Functions, control flow, and threshold statistics}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Winter 2026}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large Two reports give different fractions of ``cool enough'' even though they read the same sensor file. Trace which data enter the numerator and which enter the denominator.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{A rule with three outcomes}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright The missing branch exits before numeric ordering, so it increments neither observed nor qualifying count.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-a-three-valued-classification-rule}
 \begin{frame}[t,fragile,label=slide-a-three-valued-classification-rule]{A three-valued classification rule}
 \[
@@ -78,7 +112,7 @@ N_{\leq}^{(k)}+N_{>}^{(k)}+N_{\rm missing}^{(k)}=k.
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-the-first-recorded-qualifying-time}
 \begin{frame}[label=slide-recorded-threshold-attainment-figure]{Recorded threshold attainment}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/threshold-record.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/threshold-record.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-indicators-and-accumulated-counts}
 \begin{frame}[t,fragile,label=slide-the-nine-reading-example]{The nine-reading example}
 \[
@@ -121,7 +155,7 @@ For observations at integer minutes and $\theta=40$, $t_{\rm first}=3$ min.
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-monotonicity-of-threshold-counts}
 \begin{frame}[label=slide-threshold-count-as-a-step-function-figure]{Threshold count as a step function}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/threshold-counts.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/threshold-counts.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-the-first-recorded-qualifying-time}
 \begin{frame}[t,fragile,label=slide-recorded-time-and-continuous-crossing]{Recorded time and continuous crossing}
 The record contains $T(2)=48$ and $T(3)=40$.
@@ -147,5 +181,25 @@ for time, value in zip(times, readings):
         first = time
 \end{verbatim}
 Equal list lengths must be checked: \texttt{zip} stops at the shorter input.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item For times [0, 2, 5, 8] minutes and readings [44, 40, None, 37] \ensuremath{{}^{\circ}}C, call readings at or below 40 qualifying. Handle None before comparing numbers.\medskip \item The flags are above, qualifies, missing, qualifies, so 2 out of 3 observed readings qualify. The first recorded qualifying time is 2 min.\medskip \item At threshold 37 only the last qualifies; the denominator stays 3. The function returns both counts and the first recorded time, or None if nothing qualifies.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large At threshold 40, replace the first value by None and the reading at minute 2 by 42. Predict the result, then write an assertion that would distinguish missing from false.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-workshop]{Computer workshop}
+\vspace{.20cm}\StudioKicker{COMPUTER WORKSHOP} Code summarize(times, readings, threshold), then verify equality, no qualifying readings, and all-missing records. Plot qualifying count against threshold using the same known observations; explain why it cannot fall as the threshold rises.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} One of two known readings qualifies and the first is at minute 8. Assert the observed count is 2 and the minute-0 status equals missing, not above.\par\bigskip\StudioKicker{WATCH FOR} The first recorded time is not the physical crossing time, and an all-missing record has no observed proportion (return None, not zero).
 \end{frame}
 \end{document}

@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{25382C}\definecolor{accent}{HTML}{246D62}\definecolor{pale}{HTML}{FEFBF3}\definecolor{gold}{HTML}{A04E34}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Mathematical Modeling\hfill Lecture 4}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Pulsatile circulation: changing compliance and self-consistent valves\par}\medskip
@@ -170,4 +180,6 @@ Zan Ahmad, Fall 2024 HEART syllabus. PDF pages 1--2.
 Hoppensteadt and Peskin, Modeling and Simulation in Medicine and the Life Sciences, second edition. Printed pages 48--51 and 55--58; supplied PDF pages 61--64 and 68--71.
 
 \end{minipage}\par\medskip
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}A ventricular compartment suddenly becomes stiffer. Its volume has hardly changed; how can pressure rise enough to open a valve?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}From compliance to forward flow}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small A local fixed-volume approximation clarifies the valve threshold; the full solver updates both quantities.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item Freeze the volume at 0.120 L and dead volume at 0.020 L while compliance falls from 0.010 to 0.002 L/mmHg. The pressure rises from 10 to 50 mmHg. \item With downstream pressure held at 40 mmHg and a valve resistance of 2 mmHg min/L, the valve has zero forward flow at 10 mmHg and 5 L/min at 50 mmHg. \item After opening, volume is no longer frozen. At 5 L/min, holding the flow just 0.06 s would transfer 0.005 L; the full implicit solve updates pressure and valve state together. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}Predict the direction of change in aortic opening over a beat if systemic-arterial pressure rises. In the fixed-rate baseline, compare plots before and after changing one parameter, and verify the valve condition against pressure difference at the same time samples.\StudioNote{SOLUTION}Holding the LV pressure trace fixed, increasing downstream pressure narrows the times with positive pressure difference. In the coupled simulation LV pressure also moves, so inspect the actual windows; do not assert the frozen-trace answer automatically. In either run positive aortic flow agrees with LV pressure greater than arterial pressure, and total volume stays fixed up to numerical error.\StudioNote{CHECK YOUR REASONING}A closed circulation can have changing chamber volumes; fixed total volume is not fixed volume in each chamber. Convert seconds to minutes before multiplying by L/min.
 \end{document}

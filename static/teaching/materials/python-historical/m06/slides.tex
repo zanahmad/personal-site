@@ -23,12 +23,46 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Scientific Computing in Python\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Logistic regression and a neural-network classifier},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{F8EBDC}\definecolor{accent}{HTML}{F6BC74}\definecolor{pale}{HTML}{3F3228}\definecolor{gold}{HTML}{D8D69B}\definecolor{board}{HTML}{2B2520}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\fill[gold!30!board] (current page.south west) rectangle ([xshift=.075cm]current page.north west);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Scientific Computing in Python \quad Lecture 6}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Logistic regression and a neural-network classifier}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Winter 2026}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large A classifier can assign unchanged probabilities yet make very different decisions. First separate model fitting from choice of operating threshold.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{Fixed scores, two decision rules}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright The sigmoid and point scores stay fixed. The dashed and dotted horizontal lines apply different decision cutoffs; the result at x = 0.5 changes.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-logistic-scores}
 \begin{frame}[t,fragile,label=slide-logistic-scores]{Logistic scores}
 \[
@@ -81,7 +115,7 @@ w\leftarrow w-\eta\left[\frac1nX^{\mathsf T}(p-y)+\lambda w\right].
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-a-nonlinear-hidden-layer}
 \begin{frame}[label=slide-linear-and-nonlinear-decision-boundaries-figure]{Linear and nonlinear decision boundaries}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{decision-comparison.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{decision-comparison.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-gradient-descent-and-regularization}
 \begin{frame}[t,fragile,label=slide-intercept-update]{Intercept update}
 With no penalty on the intercept,
@@ -125,7 +159,7 @@ Each denominator specifies a different reference group.
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-a-controlled-model-comparison}
 \begin{frame}[label=slide-training-loss-and-held-out-counts-figure]{Training loss and held-out counts}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{loss-and-confusion.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{loss-and-confusion.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-confusion-counts}
 \begin{frame}[t,fragile,label=slide-a-worked-confusion-matrix]{A worked confusion matrix}
 \[
@@ -145,5 +179,25 @@ The held-out comparison measures the consequences of the fitted functions, not d
 A fixed seed reproduces one random split and initialization.
 \pause{}
 It does not quantify variation over other samples. Repeated, properly separated experiments are needed to study that variation.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item For w = 2, b = \ensuremath{\mathchar"2200}1 and features x = [0, 0.5, 1], the logits are [\ensuremath{\mathchar"2200}1, 0, 1] and the sigmoid scores are approximately [0.269, 0.500, 0.731].\medskip \item With truths [0, 1, 1] and a score cutoff of at least 0.5, predictions are [0, 1, 1]. Raising it to 0.7 gives [0, 0, 1], adding one false negative.\medskip \item At the second sample, derivative of binary cross-entropy with respect to logit is p \ensuremath{\mathchar"2200} y = \ensuremath{\mathchar"2200}0.5; gradient descent pushes its logit up if optimizing that single term.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large At threshold 0.8 report positives, false negatives, and true negatives. Would this adjustment change the loss already computed from fixed scores?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-workshop]{Computer workshop}
+\vspace{.20cm}\StudioKicker{COMPUTER WORKSHOP} Hold the supplied split fixed. Compare a logistic baseline and the small network using a threshold set before evaluation. Check the network on a toy nonlinear pattern and report a held-out confusion table along with the tradeoff between false positives and false negatives.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} No predicted positives; false negatives 2 and true negatives 1. Probabilistic loss is unchanged because the scores did not change.\par\bigskip\StudioKicker{WATCH FOR} Do not tune a threshold, architecture, or epoch count on the test set and still call its score held out.
 \end{frame}
 \end{document}

@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{24313B}\definecolor{accent}{HTML}{145563}\definecolor{pale}{HTML}{F6FAFC}\definecolor{gold}{HTML}{69501C}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Computational Cardiology\hfill Lecture 1}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Circulatory models and parameter identifiability\par}\medskip
@@ -199,4 +209,6 @@ Zan Ahmad, Advanced Topics in Computational Cardiology syllabus, Fall 2024. PDF 
 Hoppensteadt and Peskin, Modeling and Simulation in Medicine and the Life Sciences, second edition. Printed pages 5--10; supplied PDF pages 18--23.
 
 \end{minipage}\par\medskip
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}Can a mean flow reveal both heart rate and stroke volume?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}A flow measurement is a curve, not a point}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small Two highlighted points on the 4.8 L/min contour differ in both rate and stroke volume.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item At 60 beats/min and 80 mL/beat, flow is 4800 mL/min; at 80 beats/min and 60 mL/beat it is also 4800 mL/min. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}At 4800 mL/min, what are two distinct plausible rate-and-stroke pairs? What second measurement would determine stroke volume?\StudioNote{NOTEBOOK LAB}Deliverable: Make a two-column table of three rate--stroke pairs at one fixed mean flow. Before coding: Predict how rate and stroke must change together to preserve flow. Choose the extra observable you would record before opening the demo. Run: Use the flow contour to check your pairs. Then estimate stroke volume under \ensuremath{\pm}2 beats/min error at nominal 80.\StudioNote{WORKSHOP CHECK}At 78 and 82 beats/min, 4.8 L/min implies 61.54 and 58.54 mL/beat. Rate error propagates to stroke-volume uncertainty.\StudioNote{SOLUTION}Examples: (60,80) and (80,60). Independent measurement of rate f gives stroke volume 4800/f mL.\StudioNote{CHECK YOUR REASONING}An accurate flow reading constrains a product, not either factor separately.
 \end{document}

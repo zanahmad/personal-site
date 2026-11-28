@@ -23,12 +23,46 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Computational Cardiology\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Image coordinates, pixel-cell meshes and geometric sensitivity},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{F0F3F7}\definecolor{accent}{HTML}{82DBC9}\definecolor{pale}{HTML}{202F48}\definecolor{gold}{HTML}{F1C889}\definecolor{board}{HTML}{122038}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\draw[step=.48cm,accent!7!board,line width=.25pt] (current page.south west) grid (current page.north east);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Computational Cardiology \quad Lecture 11}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Image coordinates, pixel-cell meshes and geometric sensitivity}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Fall 2024}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large Are pixels points, areas, or both, depending on the calculation?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{From array to physical mesh}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright The six-cell schematic shows why triangulation preserves the selected area without improving the original image resolution.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-intensity-arrays-and-spatial-metadata}
 \begin{frame}[t,fragile,label=slide-an-intensity-array-and-a-geometric-image]{An intensity array and a geometric image}
 \[I_{r,c}\in[0,1],\qquad x_{r,c}\in\mathbb R^2.\]\pause{} Intensities do not have length units. Spatial metadata determines physical positions.
@@ -55,10 +89,10 @@ The origin locates the center of pixel zero.\pause{} Corners use $(c\pm\tfrac12,
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-oriented-triangles-and-mask-area}
 \begin{frame}[label=slide-triangulating-the-selected-cells-panel-1]{Image +\allowbreak{} threshold mask}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/image-mesh-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/image-mesh-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-oriented-triangles-and-mask-area}
 \begin{frame}[label=slide-triangulating-the-selected-cells-panel-2]{Two triangles per cell}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/image-mesh-panel-2.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/image-mesh-panel-2.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-oriented-triangles-and-mask-area}
 \begin{frame}[t,fragile,label=slide-triangulating-the-selected-cells]{Triangulating the selected cells}
 Each foreground rectangle becomes two consistently oriented triangles with shared vertex indices.\pause{} This is a mesh of the pixel-cell union.
@@ -73,10 +107,10 @@ Each foreground rectangle becomes two consistently oriented triangles with share
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-threshold-sets-and-geometric-summaries}
 \begin{frame}[label=slide-threshold-sets-are-nested-panel-1]{Segmentation sensitivity}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/geometry-sensitivity-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/geometry-sensitivity-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-threshold-sets-and-geometric-summaries}
 \begin{frame}[label=slide-threshold-sets-are-nested-panel-2]{Equivalent-circle summary}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/geometry-sensitivity-panel-2.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/geometry-sensitivity-panel-2.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-threshold-sets-and-geometric-summaries}
 \begin{frame}[t,fragile,label=slide-threshold-sets-are-nested]{Threshold sets are nested}
 \[t_2>t_1\quad\Longrightarrow\quad M_{t_2}\subseteq M_{t_1}.\]\pause{} Area cannot increase, but component count need not be monotone.
@@ -100,5 +134,25 @@ Subdividing triangles inside the same selected cells leaves the represented boun
 \renewcommand{\notestarget}{notes.pdf\#note-resampling-and-geometric-provenance}
 \begin{frame}[t,fragile,label=slide-label-resampling]{Label resampling}
 Nearest-neighbor resampling preserves the set of label values.\pause{} It need not preserve thin connections, area or boundary position on a new target grid.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item With spacings 0.5 and 0.8 mm and a pure rotation, each pixel has area 0.4 mm\ensuremath{{}^{2}}. A selected 12-pixel mask represents 4.8 mm\ensuremath{{}^{2}}; splitting each cell into two triangles gives 24 triangles without changing area.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large Thresholding removes exactly 3 of those pixels. Find the new area and explain whether triangulating the remaining cells more finely restores it.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-workshop]{Computer workshop}
+\vspace{.20cm}\StudioKicker{COMPUTER WORKSHOP} Deliverable: Check the mask--mesh calculation under a threshold and a calibration edit. Before coding: Before running, predict which edit can change the number of selected pixels, and which can change physical area at fixed mask. Run: Compare mesh area with selected-pixel count \ensuremath{\times} physical area per pixel. Use two thresholds, then adjust a spacing with the index mask unchanged.\par\bigskip\StudioKicker{WHAT TO CHECK} Raising the threshold cannot add pixels for a fixed superlevel rule. Spacing changes physical area without affecting membership for a fixed index mask.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} Area is 9\ensuremath{\times}0.4=3.6 mm\ensuremath{{}^{2}}. Refinement preserves the existing mask region rather than restoring removed pixels.\par\bigskip\StudioKicker{WATCH FOR} Changing pixel calibration changes physical geometry; subdividing a cell does not add imaging resolution.
 \end{frame}
 \end{document}

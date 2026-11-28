@@ -23,12 +23,46 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Computational Cardiology\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Shape comparisons, deformation penalties and geometric matching},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{F0F3F7}\definecolor{accent}{HTML}{82DBC9}\definecolor{pale}{HTML}{202F48}\definecolor{gold}{HTML}{F1C889}\definecolor{board}{HTML}{122038}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\draw[step=.48cm,accent!7!board,line width=.25pt] (current page.south west) grid (current page.north east);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Computational Cardiology \quad Lecture 14}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Shape comparisons, deformation penalties and geometric matching}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Fall 2024}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large Which displacement is smoother if both move vertices by one millimeter RMS?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{Same RMS, three patterns}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright All three displacement sequences have the same RMS. The cyclic neighbor penalty distinguishes their oscillation.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-a-finite-cohort-and-its-comparison-rule}
 \begin{frame}[t,fragile,label=slide-a-comparison-requires-an-invariance-choice]{A comparison requires an invariance choice}
 Raw coordinate RMS includes pose, cyclic start and shape.\pause{} We remove proper rigid motion and cyclic start while retaining physical scale and traversal direction.
@@ -43,10 +77,10 @@ A is the reference; B is a rigid copy; C is $15\%$ larger; D has a local displac
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-cyclic-rigid-alignment}
 \begin{frame}[label=slide-enumerate-the-starting-index-panel-1]{Raw index RMS}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/cohort-distances-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/cohort-distances-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-cyclic-rigid-alignment}
 \begin{frame}[label=slide-enumerate-the-starting-index-panel-2]{Rigid +\allowbreak{} cyclic RMS}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/cohort-distances-panel-2.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/cohort-distances-panel-2.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-cyclic-rigid-alignment}
 \begin{frame}[t,fragile,label=slide-enumerate-the-starting-index]{Enumerate the starting index}
 For each $k$, center the arrays, solve the proper Procrustes problem, and retain the smallest residual.\pause{} The identity choice guarantees $d_{rc}\le d_{\rm RMS}$.
@@ -73,10 +107,10 @@ Rigid copies and cyclic reindexings can have zero aligned discrepancy.\pause{} S
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-fourier-interpretation-of-the-roughness-weight}
 \begin{frame}[label=slide-fourier-weights-of-roughness-panel-1]{Both RMS =\allowbreak{} 1 mm}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/displacement-cost-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/displacement-cost-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-fourier-interpretation-of-the-roughness-weight}
 \begin{frame}[label=slide-fourier-weights-of-roughness-panel-2]{Same size, different roughness}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/displacement-cost-panel-2.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/displacement-cost-panel-2.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-fourier-interpretation-of-the-roughness-weight}
 \begin{frame}[t,fragile,label=slide-fourier-weights-of-roughness]{Fourier weights of roughness}
 \[E_\lambda=\sum_k[1+4\lambda\sin^2(\pi k/n)]\|\widehat u_k\|^2.\]\pause{} Higher-frequency displacement patterns receive greater penalty.
@@ -100,5 +134,25 @@ Positions, geometric weights and tangent or normal directions define an endpoint
 \renewcommand{\notestarget}{notes.pdf\#note-invariant-comparisons-and-scientific-interpretation}
 \begin{frame}[t,fragile,label=slide-the-implemented-and-contextual-calculations]{The implemented and contextual calculations}
 The companion computes finite cyclic alignment and a quadratic displacement score.\pause{} Elastic surface paths and varifold registration remain research context, with additional geometry, optimization and numerical requirements.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item On a four-vertex cycle, (1,1,1,1) and (1,-1,1,-1) both have RMS 1 mm. Sum of squared cyclic neighbor differences is 0 and 16 mm\ensuremath{{}^{2}}, respectively.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large For displacement values (1,1,-1,-1) mm, compute the same cyclic neighbor penalty. Is the ordering consistent with the differences you see?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-workshop]{Computer workshop}
+\vspace{.20cm}\StudioKicker{COMPUTER WORKSHOP} Deliverable: Compare displacement magnitude with adjacency roughness. Before coding: Predict the score order for constant, two plateau, and alternating patterns with matched RMS. Run: Plot the three sampled profiles, change the number of equally spaced samples, and compare an unweighted difference penalty with a spacing-normalized derivative proxy.\par\bigskip\StudioKicker{WHAT TO CHECK} The raw finite difference sum is grid-dependent. To approximate the integral of squared derivative use the sum of squared differences divided by grid spacing on a periodic interval.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} Penalty is 8 mm\ensuremath{{}^{2}} because only two cyclic edges jump by 2 mm. It sits between constant and alternating patterns.\par\bigskip\StudioKicker{WATCH FOR} A finite cyclic roughness penalty depends on representation. It is not an elastic metric on arbitrary curves.
 \end{frame}
 \end{document}

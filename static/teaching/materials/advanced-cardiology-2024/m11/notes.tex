@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{24313B}\definecolor{accent}{HTML}{145563}\definecolor{pale}{HTML}{F6FAFC}\definecolor{gold}{HTML}{69501C}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Computational Cardiology\hfill Lecture 11}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Image coordinates, pixel-cell meshes and geometric sensitivity\par}\medskip
@@ -178,4 +188,6 @@ SimpleITK, Fundamental Concepts. Images; Resampling; Resampling---Common Errors.
 
 \url{https://simpleitk.readthedocs.io/en/master/fundamentalConcepts.html}
 \end{minipage}\par\medskip
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}Are pixels points, areas, or both, depending on the calculation?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}From array to physical mesh}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small The six-cell schematic shows why triangulation preserves the selected area without improving the original image resolution.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item With spacings 0.5 and 0.8 mm and a pure rotation, each pixel has area 0.4 mm\ensuremath{{}^{2}}. A selected 12-pixel mask represents 4.8 mm\ensuremath{{}^{2}}; splitting each cell into two triangles gives 24 triangles without changing area. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}Thresholding removes exactly 3 of those pixels. Find the new area and explain whether triangulating the remaining cells more finely restores it.\StudioNote{NOTEBOOK LAB}Deliverable: Check the mask--mesh calculation under a threshold and a calibration edit. Before coding: Before running, predict which edit can change the number of selected pixels, and which can change physical area at fixed mask. Run: Compare mesh area with selected-pixel count \ensuremath{\times} physical area per pixel. Use two thresholds, then adjust a spacing with the index mask unchanged.\StudioNote{WORKSHOP CHECK}Raising the threshold cannot add pixels for a fixed superlevel rule. Spacing changes physical area without affecting membership for a fixed index mask.\StudioNote{SOLUTION}Area is 9\ensuremath{\times}0.4=3.6 mm\ensuremath{{}^{2}}. Refinement preserves the existing mask region rather than restoring removed pixels.\StudioNote{CHECK YOUR REASONING}Changing pixel calibration changes physical geometry; subdividing a cell does not add imaging resolution.
 \end{document}

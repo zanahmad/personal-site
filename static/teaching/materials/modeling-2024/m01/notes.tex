@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{25382C}\definecolor{accent}{HTML}{246D62}\definecolor{pale}{HTML}{FEFBF3}\definecolor{gold}{HTML}{A04E34}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Mathematical Modeling\hfill Lecture 1}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Conservation of volume\par}\medskip
@@ -192,4 +202,6 @@ Zan Ahmad, Fall 2024 HEART syllabus. PDF pages 1--2.
 Hoppensteadt and Peskin, Modeling and Simulation in Medicine and the Life Sciences, second edition. Printed pages 5--8; PDF pages 18--21 in the supplied copy.
 
 \end{minipage}\par\medskip
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}A pump keeps drawing from a reservoir after it has run dry. At what moment does our equation stop describing the apparatus?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}The valve closes; the volume does not jump}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small A plot of the two exact slopes separates input changes from changes in the stored state.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item Draw a fixed boundary around a 100 mL chamber. The inlet is 30 mL/min and outlet is 50 mL/min, so the chamber loses 20 mL per minute. \item After two minutes it holds 60 mL. The inlet then closes; the same outlet drains the remaining 60 mL in 1.2 min. \item The first emptying is at 3.2 min. Volume is continuous at minute 2, but its slope jumps. The prescribed outflow must change at 3.2 min. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}Pairs reset the inflow to 40 mL/min before minute 2 and leave everything else fixed. Predict the volume and emptying time, then change one input in the notebook and mark both events on the plot.\StudioNote{SOLUTION}The first slope is -10 mL/min, so V(2)=80 mL. The second slope is -50 mL/min, so emptying occurs at 3.6 min. The slopes change, not the volume at the switch.\StudioNote{CHECK YOUR REASONING}Do not interpret negative reservoir volume as a model prediction; it marks continued use of an inadmissible outflow.
 \end{document}

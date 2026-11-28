@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{24313B}\definecolor{accent}{HTML}{745126}\definecolor{pale}{HTML}{FEF9EE}\definecolor{gold}{HTML}{764C20}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Scientific Computing in Python\hfill Lecture 4}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} ODE integration, root finding, and parameter estimation\par}\medskip
@@ -228,4 +238,6 @@ SciPy minimize\_scalar reference. Optional extension: bounded method, bounds and
 \end{minipage}\par\medskip
 Python source materials: Phillip Kerger (2023). Course adaptation and additional exposition: Zan Ahmad.
 
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}A sample crosses a cooling threshold between measurements. A plot, a numerical stepper, and an inverse fit answer three different questions about that event.\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}Three views of the same threshold}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small At the same threshold, the Euler, interpolated, and exact crossing times answer distinct computational questions.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item For ambient 20 \ensuremath{{}^{\circ}}C, initial 80 \ensuremath{{}^{\circ}}C, and k = 0.4/min, the temperature excess is 60 exp(\ensuremath{\mathchar"2200}0.4t). The 40 \ensuremath{{}^{\circ}}C threshold is at log(3)/0.4 = 2.75 min (rounded). \item With step h = 2 min, Euler multiplies the excess by 0.2 each step, so its estimate at 2 min is 32 \ensuremath{{}^{\circ}}C, while the exact model gives about 47 \ensuremath{{}^{\circ}}C. \item Interpolating between exact samples at 2 and 4 min gives about 2.94 min, a different approximation to the same threshold. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}Double the Euler step to 4 min. Predict whether the discrete solution is in the stable range and whether its first step stays above ambient.\StudioNote{NOTEBOOK LAB}Use solve\_ivp for forward simulation and brentq on T(t) \ensuremath{\mathchar"2200} 40 for a bracketed crossing. Halve the Euler step twice and check endpoint error. For optional extension, fit k from multiple observations and compare residual patterns, not just the fitted number.\StudioNote{SOLUTION}The multiplier is 1 \ensuremath{\mathchar"2200} 0.4 \ensuremath{\times} 4 = \ensuremath{\mathchar"2200}0.6: the magnitude decays but the sign alternates. The first predicted temperature is \ensuremath{\mathchar"2200}16 \ensuremath{{}^{\circ}}C, below ambient and unphysical here.\StudioNote{CHECK YOUR REASONING}Numerical stability only controls growth; it does not ensure monotonicity, positivity of the excess, or small error.
 \end{document}

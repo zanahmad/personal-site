@@ -23,12 +23,46 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Computational Cardiology\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Fourier-mode error analysis of a transport discretization},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{F0F3F7}\definecolor{accent}{HTML}{82DBC9}\definecolor{pale}{HTML}{202F48}\definecolor{gold}{HTML}{F1C889}\definecolor{board}{HTML}{122038}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\draw[step=.48cm,accent!7!board,line width=.25pt] (current page.south west) grid (current page.north east);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Computational Cardiology \quad Lecture 6}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Fourier-mode error analysis of a transport discretization}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Fall 2024}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large Why can mass stay exact while your numerical waveform becomes nonsense?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{A mode carries its own error}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright The grid-scale mode decays when the factor magnitude is below 1, but grows above 1.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-an-exact-periodic-solution-and-its-cell-averages}
 \begin{frame}[t,fragile,label=slide-a-continuum-transport-mode]{A continuum transport mode}
 \[c(x,t)=1+A e^{-Dk^2t}\sin(k(x-at)),\qquad k=2\pi/L.\]\pause{} Advection changes phase; diffusion changes amplitude.
@@ -63,10 +97,10 @@ Zan Ahmad\par\smallskip
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-the-symbol-of-the-spatial-operator}
 \begin{frame}[label=slide-exact-semi-discrete-evolution-panel-1]{Space: time error removed}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/separate-errors-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/separate-errors-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-the-symbol-of-the-spatial-operator}
 \begin{frame}[label=slide-exact-semi-discrete-evolution-panel-2]{Time: Euler at fixed grid}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/separate-errors-panel-2.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/separate-errors-panel-2.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-the-symbol-of-the-spatial-operator}
 \begin{frame}[t,fragile,label=slide-exact-semi-discrete-evolution]{Exact semi-discrete evolution}
 \[z(t)=e^{\lambda_h t}z(0).\]\pause{} Compare this with the continuum mode to isolate spatial error.
@@ -85,7 +119,7 @@ Zan Ahmad\par\smallskip
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-the-highest-frequency-diffusion-mode}
 \begin{frame}[label=slide-diffusive-amplification-figure]{Unstable diffusion steps amplify noise}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/stability-mode-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/stability-mode-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-the-highest-frequency-diffusion-mode}
 \begin{frame}[t,fragile,label=slide-diffusive-amplification]{Diffusive amplification}
 \[\varepsilon^{n+1}=(1-4\mu)\varepsilon^n.\]\pause{} For $\mu=.4$ the factor is $-.6$; for $\mu=.6$ it is $-1.4$.
@@ -97,5 +131,25 @@ The alternating mode remains mean-zero while its magnitude grows.\pause{}\[|1-4\
 \renewcommand{\notestarget}{notes.pdf\#note-limits-of-the-single-mode-analysis}
 \begin{frame}[t,fragile,label=slide-the-scope-of-fourier-analysis]{The scope of Fourier analysis}
 Constant coefficients and periodic translations make the modes independent.\pause{} A boundary, variable coefficient or nonlinear reaction introduces additional structure that this calculation does not analyze.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item For centered diffusion the highest-frequency mode has spatial eigenvalue -4D/\ensuremath{\Delta}x\ensuremath{{}^{2}}. Forward Euler at r=D\ensuremath{\Delta}t/\ensuremath{\Delta}x\ensuremath{{}^{2}}=0.6 multiplies it by 1-4r=-1.4; its size grows by 40 percent per step.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large At r=0.4, find amplification and decide whether the mode oscillates in sign and whether it grows.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-workshop]{Computer workshop}
+\vspace{.20cm}\StudioKicker{COMPUTER WORKSHOP} Deliverable: Make two convergence tables: vary the grid in one, vary the time step in the other. Before coding: Predict which test isolates the spatial stencil. Pick units and axes for both errors. Run: For spatial error compare exact semi-discrete evolution with the continuum reference; then hold the grid fixed and compare Euler with exact semi-discrete evolution.\par\bigskip\StudioKicker{WHAT TO CHECK} The second experiment can assess first-order time convergence only in the stable regime. Removing time error is important when measuring spatial error.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} Amplification is -0.6. The sign alternates but the amplitude decays by 40 percent per step.\par\bigskip\StudioKicker{WATCH FOR} Zero mean in an unstable mode leaves total concentration unchanged; conservation is not a stability test.
 \end{frame}
 \end{document}

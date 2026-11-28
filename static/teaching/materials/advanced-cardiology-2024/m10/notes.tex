@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{24313B}\definecolor{accent}{HTML}{145563}\definecolor{pale}{HTML}{F6FAFC}\definecolor{gold}{HTML}{69501C}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Computational Cardiology\hfill Lecture 10}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} A reduced cardiac reaction--diffusion wave\par}\medskip
@@ -212,4 +222,6 @@ Zan Ahmad, Action Potential Propagation in Branched Neuronal Cables. Current 8-p
 
 \url{https://zanahmad.com/files/AP_Propagation.pdf}
 \end{minipage}\par\medskip
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}What does a measured conduction speed depend on besides distance?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}Read a traveling front twice}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small The front is timed at the same voltage threshold at two fixed physical sensors.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item Upward crossings at 20 and 44 ms at sensors 12 mm apart give speed 12/24=0.5 mm/ms. Delaying the second crossing by 2 ms lowers the estimate to 0.462 mm/ms. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}At a sensor, values are 0.30 at 42 ms and 0.70 at 44 ms. With threshold 0.50, interpolate the crossing; pair it with 20 ms at the first sensor, 12 mm away.\StudioNote{NOTEBOOK LAB}Deliverable: Measure speed reproducibly on two numerical resolutions. Before coding: Mark fixed source support and sensor coordinates on a schematic; predict what a late second crossing does to speed. Run: Run a time refinement, then a separate spatial refinement. Keep sensor coordinates, crossing threshold, and physical source fixed; tabulate arrival times before speed.\StudioNote{WORKSHOP CHECK}Later second crossing at fixed first crossing lowers the measured speed. Separate threshold/sampling sensitivity from changes caused by moving the stimulation or sensors.\StudioNote{SOLUTION}Second crossing 43 ms, so speed is 12/23\ensuremath{\approx}0.522 mm/ms.\StudioNote{CHECK YOUR REASONING}Do not change the physical source, sensor locations or threshold when comparing numerical grids.
 \end{document}

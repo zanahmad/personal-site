@@ -23,19 +23,53 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Mathematical Modeling\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Crossbridge populations: transition kinetics and mechanical force},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{25382C}\definecolor{accent}{HTML}{246D62}\definecolor{pale}{HTML}{EDE7D6}\definecolor{gold}{HTML}{A04E34}\definecolor{board}{HTML}{F8F1E4}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\draw[gold!33!board,line width=.4pt] ([xshift=.48cm]current page.south west)--([xshift=.48cm]current page.north west);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Mathematical Modeling \quad Lecture 5}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Crossbridge populations: transition kinetics and mechanical force}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Fall 2024}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large Two muscles ultimately attach the same fraction of heads. Can one still build toward that level faster?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{Same endpoint, different relaxation}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright With both populations starting detached, the 0.25 s vertical marker cuts their traces at different occupancy.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-a-two-state-description-of-crossbridge-occupancy}
 \begin{frame}[t,fragile,label=slide-attached-and-detached-populations]{Attached and detached populations}
 $A+D=1$, with $A,D\in[0,1]$.\par\medskip A fixed population of heads changes category; filaments slide relative to one another.\pause{}\par\medskip Occupancy retains chemical state but discards displacement.
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-conservation-and-the-transition-generator}
 \begin{frame}[label=slide-transition-fluxes-figure]{Transition fluxes}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{state-balance.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{state-balance.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-conservation-and-the-transition-generator}
 \begin{frame}[t,fragile,label=slide-transition-fluxes]{Transition fluxes}
 \[J_{D\to A}=fD,\qquad J_{A\to D}=gA.\]\pause{} $[f]=[g]=\mathrm{s}^{-1}$; both fluxes are population fraction per second.\par\medskip A transition requires a head in its source category.
@@ -58,7 +92,7 @@ $A+D=1$, with $A,D\in[0,1]$.\par\medskip A fixed population of heads changes cat
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-equilibrium-relaxation-and-rate-identification}
 \begin{frame}[label=slide-endpoint-and-timescale-identify-different-parameters-figure]{Endpoint and timescale identify different parameters}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{occupancy-traces.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{occupancy-traces.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-equilibrium-relaxation-and-rate-identification}
 \begin{frame}[t,fragile,label=slide-endpoint-and-timescale-identify-different-parameters]{Endpoint and timescale identify different parameters}
 \[(f,g)\mapsto(cf,cg):\qquad A_\infty\mapsto A_\infty,\quad\tau\mapsto\tau/c.\]\pause{}\[f=A_\infty/\tau,\qquad g=(1-A_\infty)/\tau.\] An endpoint alone cannot identify both rates.
@@ -98,5 +132,20 @@ Compare $(f,g)=(3,1)$ and $(6,2)$.\par\medskip Check exact interval composition,
 \renewcommand{\notestarget}{notes.pdf\#note-computation-and-the-scope-of-a-force-measurement}
 \begin{frame}[t,fragile,label=slide-mechanical-and-chemical-power]{Mechanical and chemical power}
 \[P_{\mathrm{mechanical}}=Fv.\]\pause{} At $v=0$, force and transition fluxes may remain nonzero.\par\medskip ATP consumption requires chemical stoichiometry and free energy per cycle.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item For attachment f=3/s and detachment g=1/s, the attached equilibrium is f/(f+g)=0.75 with a time constant of 0.25 s.\medskip \item For f=6/s and g=2/s, equilibrium remains 0.75 while the time constant halves to 0.125 s.\medskip \item Starting detached, after 0.25 s the occupancies are 0.75(1\ensuremath{\mathchar"2200}e\textasciicircum{}(\ensuremath{\mathchar"2200}1))\ensuremath{\approx}0.474 and 0.75(1\ensuremath{\mathchar"2200}e\textasciicircum{}(\ensuremath{\mathchar"2200}2))\ensuremath{\approx}0.648. Endpoints cannot distinguish the systems; time-resolved observations can.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large Find rates producing equilibrium 0.60 and a time constant of 0.20 s. Then use the notebook to construct another rate pair with the same equilibrium but a visibly different transient, and name an observation that could distinguish them.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} The rate sum is 5/s, giving f=3/s and g=2/s. Doubling both rates gives the same equilibrium and half the time constant. A sample near 0.1--0.2 s after a common reset distinguishes the two ideal traces.\par\bigskip\StudioKicker{WATCH FOR} Do not identify equal occupancy with equal force unless the distribution of attached-head configurations, or a validated closure for it, is also specified.
 \end{frame}
 \end{document}

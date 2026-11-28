@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{25382C}\definecolor{accent}{HTML}{246D62}\definecolor{pale}{HTML}{FEFBF3}\definecolor{gold}{HTML}{A04E34}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Mathematical Modeling\hfill Lecture 8}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Osmotic water transport and cell volume\par}\medskip
@@ -192,4 +202,6 @@ Zan Ahmad, Fall 2024 HEART syllabus. PDF pages 1--2.
 Hoppensteadt and Peskin, Modeling and Simulation in Medicine and the Life Sciences, second edition. Printed pages 109--115; PDF pages 122--128 in the supplied copy.
 
 \end{minipage}\par\medskip
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}A cell takes on water without importing any solute. Which measured quantity changes, and why does the inflow slow?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}Water moves; retained solute stays put}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small A concentration versus volume graph falls as 1/V; the horizontal bath line intersects at the stable volume.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item An ideal membrane retains n=240 fmol. At V=0.8 pL, inside concentration is 300 mM, while the outside bath is 200 mM. \item With no hydrostatic counterpressure, the initial osmotic difference drives water inward. The volume where the difference vanishes is 240/200=1.2 pL. \item At V=1.0 pL the internal concentration is 240 mM. The concentration difference has fallen from 100 to 40 mM even though the internal amount remains 240 fmol. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}Predict what happens if the same fixed solute starts at V=1.6 pL. Simulate both starting volumes and mark the shared target. Try a step deliberately outside the notebook's monotone-step bound, then predict the unguarded first Euler update on paper.\StudioNote{SOLUTION}Initially 150 mM is below the 200 mM bath, so water leaves. Both continuous trajectories approach 1.2 pL from their starting side. At V=0.8 pL, conductance 0.002 pL/(mM s), and h=3 s, the unguarded update adds 0.6 pL and crosses the equilibrium. The notebook refuses that h; it cannot produce an overshoot plot with the guard in place.\StudioNote{CHECK YOUR REASONING}Isotonic equilibrium here means equal modeled osmotic driving concentrations without a pressure difference; it does not imply water exchange ceases microscopically or the cell actively regulates volume.
 \end{document}

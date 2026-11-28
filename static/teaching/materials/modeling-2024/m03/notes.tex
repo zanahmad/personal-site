@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{25382C}\definecolor{accent}{HTML}{246D62}\definecolor{pale}{HTML}{FEFBF3}\definecolor{gold}{HTML}{A04E34}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Mathematical Modeling\hfill Lecture 3}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} A mixed chamber: differential equations and numerical stability\par}\medskip
@@ -160,4 +170,6 @@ Zan Ahmad, Fall 2024 HEART syllabus. PDF pages 1--2.
 Hoppensteadt and Peskin, Modeling and Simulation in Medicine and the Life Sciences, second edition. Printed pages 39--41; PDF pages 52--54 in the supplied copy.
 
 \end{minipage}\par\medskip
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}If conservation is exact at every time step, can a simulation still produce negative tracer mass?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}One update, three kinds of behavior}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small Mark actual sample times and the equilibrium at 8 mg; exponential and Euler traces represent different update rules.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item A mixed chamber has tracer input r=2 mg/min and loss rate k=0.25/min, so its equilibrium is M*=8 mg. \item Starting empty, the exact mass is 8 times [1\ensuremath{\mathchar"2200}exp(\ensuremath{\mathchar"2200}t/4)]. At t=4 min it is about 5.06 mg. \item With Euler step h=4 min, the first update jumps to 8 mg because the multiplier 1\ensuremath{\mathchar"2200}hk is zero. It remains stable, yet it is inaccurate at the first observation. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}Compute the first three Euler values with h=5 then h=9 min. Predict the sign and magnitude behavior from 1\ensuremath{\mathchar"2200}hk, then check both against the exact trajectory.\StudioNote{SOLUTION}At h=5 the values are 10, 7.5 and 8.125 mg and the error alternates while shrinking. At h=9 they are 18, \ensuremath{\mathchar"2200}4.5 and 23.625 mg and the error alternates while growing. Halving a stable h tests accuracy separately.\StudioNote{CHECK YOUR REASONING}A positive error multiplier is not required for stability. Conversely, conservation and a stable multiplier do not establish positivity or accuracy at every step.
 \end{document}

@@ -23,12 +23,46 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Mathematical Modeling\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Pulsatile circulation: changing compliance and self-consistent valves},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{25382C}\definecolor{accent}{HTML}{246D62}\definecolor{pale}{HTML}{EDE7D6}\definecolor{gold}{HTML}{A04E34}\definecolor{board}{HTML}{F8F1E4}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\draw[gold!33!board,line width=.4pt] ([xshift=.48cm]current page.south west)--([xshift=.48cm]current page.north west);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Mathematical Modeling \quad Lecture 4}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Pulsatile circulation: changing compliance and self-consistent valves}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Fall 2024}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large A ventricular compartment suddenly becomes stiffer. Its volume has hardly changed; how can pressure rise enough to open a valve?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{From compliance to forward flow}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright A local fixed-volume approximation clarifies the valve threshold; the full solver updates both quantities.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-six-compartments-and-a-closed-volume-account}
 \begin{frame}[t,fragile,label=slide-conservation-storage-and-link-laws]{Conservation, storage, and link laws}
 \[\dot{\mathbf V}=B\mathbf Q,\qquad V_i=V_{d,i}+C_i(t)P_i.\]\pause{}\[Q_{\rm resistor}=G\Delta P,\qquad Q_{\rm valve}=G[\Delta P]_+.\]\par\medskip Dots use time $\tau$ in minutes; displayed seconds satisfy $t=60\tau$.
@@ -83,17 +117,17 @@ For $hG=1$,\[\begin{bmatrix}1.5&-1\\-1&2\end{bmatrix}\begin{bmatrix}P_1\\P_2\end
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-valve-flow-and-the-pressure-inequalities}
 \begin{frame}[label=slide-aortic-flow-and-pressure-crossing-panel-1]{Ventricular and arterial pressures}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/ventricular-arterial-pressure-panel.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/ventricular-arterial-pressure-panel.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-valve-flow-and-the-pressure-inequalities}
 \begin{frame}[label=slide-aortic-flow-and-pressure-crossing-panel-2]{Aortic valve flow at the same times}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/aortic-flow-panel.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/aortic-flow-panel.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-valve-flow-and-the-pressure-inequalities}
 \begin{frame}[t,fragile,label=slide-aortic-flow-and-pressure-crossing]{Aortic flow and pressure crossing}
 $Q_{\rm Ao}>0$ requires $P_{\rm LV}>P_{\rm SA}$.\pause{}\par The figure is a finite startup calculation, not a claim of exact periodicity.
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-matched-state-residuals-and-conservation}
 \begin{frame}[label=slide-discrete-total-volume-conservation-figure]{Discrete total-volume conservation}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{changing-storage.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{changing-storage.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-matched-state-residuals-and-conservation}
 \begin{frame}[t,fragile,label=slide-discrete-total-volume-conservation]{Discrete total-volume conservation}
 \[\mathbf1^TL_S=0\Rightarrow\sum_iC_i^{n+1}P_i^{n+1}=\sum_iC_i^nP_i^n.\]\pause{} Fixed unstressed volumes complete the volume total.
@@ -105,5 +139,20 @@ $Q_{\rm Ao}>0$ requires $P_{\rm LV}>P_{\rm SA}$.\pause{}\par The figure is a fin
 \renewcommand{\notestarget}{notes.pdf\#note-matched-state-residuals-and-conservation}
 \begin{frame}[t,fragile,label=slide-parameter-provenance-and-numerical-refinement]{Parameter provenance and numerical refinement}
 Baseline $R_s=17.86$; reference source $R_s=8$.\pause{}\par Halving the step tests time sensitivity. Changing resistance changes the physical model. Update $G_s=1/R_s$ consistently.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item Freeze the volume at 0.120 L and dead volume at 0.020 L while compliance falls from 0.010 to 0.002 L/mmHg. The pressure rises from 10 to 50 mmHg.\medskip \item With downstream pressure held at 40 mmHg and a valve resistance of 2 mmHg min/L, the valve has zero forward flow at 10 mmHg and 5 L/min at 50 mmHg.\medskip \item After opening, volume is no longer frozen. At 5 L/min, holding the flow just 0.06 s would transfer 0.005 L; the full implicit solve updates pressure and valve state together.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large Predict the direction of change in aortic opening over a beat if systemic-arterial pressure rises. In the fixed-rate baseline, compare plots before and after changing one parameter, and verify the valve condition against pressure difference at the same time samples.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} Holding the LV pressure trace fixed, increasing downstream pressure narrows the times with positive pressure difference. In the coupled simulation LV pressure also moves, so inspect the actual windows; do not assert the frozen-trace answer automatically. In either run positive aortic flow agrees with LV pressure greater than arterial pressure, and total volume stays fixed up to numerical error.\par\bigskip\StudioKicker{WATCH FOR} A closed circulation can have changing chamber volumes; fixed total volume is not fixed volume in each chamber. Convert seconds to minutes before multiplying by L/min.
 \end{frame}
 \end{document}

@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{24313B}\definecolor{accent}{HTML}{145563}\definecolor{pale}{HTML}{F6FAFC}\definecolor{gold}{HTML}{69501C}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Computational Cardiology\hfill Lecture 16}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Probability calibration and missing-modality evaluation\par}\medskip
@@ -185,4 +195,6 @@ scikit-learn, Common pitfalls and recommended practices. Sections 12.1, 12.2 and
 
 \url{https://scikit-learn.org/stable/common_pitfalls.html}
 \end{minipage}\par\medskip
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}If changing probabilities leaves all classifications unchanged, can it still make predictions better?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}Three questions for one score}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small Softening moves both probabilities toward 0.5 but leaves their ordering and hard decisions intact.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item For labels (1,0) and probabilities (0.9,0.6), mean Brier score is (0.01+0.36)/2=0.185. The softened pair (0.8,0.55) leaves both classifications and ranking unchanged but Brier becomes (0.04+0.3025)/2=0.17125. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}Compare probabilities (0.7,0.51) with the original pair. Do hard decisions change? What score changes, and by how much?\StudioNote{NOTEBOOK LAB}Deliverable: Evaluate modality loss without changing the comparison group. Before coding: Predict what temperature scaling changes at fixed probabilities versus what ranking leaves unchanged. Run: Fit temperature on validation groups only; compare AUC and Brier on fixed paired test groups with and without the modality, with preprocessing frozen.\StudioNote{WORKSHOP CHECK}AUC can stay unchanged under a strictly increasing score transform while Brier changes. A shifted prevalence or different groups would confound a missing-modality comparison.\StudioNote{SOLUTION}No. Brier becomes (0.09+0.2601)/2=0.17505, lower by 0.00995.\StudioNote{CHECK YOUR REASONING}A ranking or decision metric cannot substitute for probability evaluation; fit calibration using validation cases.
 \end{document}

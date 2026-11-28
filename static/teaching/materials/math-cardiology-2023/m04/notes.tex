@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{24313B}\definecolor{accent}{HTML}{275E57}\definecolor{pale}{HTML}{FEFBF3}\definecolor{gold}{HTML}{7E4736}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Mathematical Cardiology\hfill Lecture 4}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Membrane voltage and a traveling activation\par}\medskip
@@ -148,4 +158,6 @@ ten Tusscher, Noble, Noble and Panfilov (2004), A model for human ventricular ti
 
 \url{https://pubmed.ncbi.nlm.nih.gov/14656705/}
 \end{minipage}\par\medskip
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}Two electrodes see the same voltage peak at different times. Did the wave get weaker on the way?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}One waveform in two coordinates}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small At fixed x, an electrode records a time trace; at fixed t, the prescribed delay creates a spatial front.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item At a prescribed speed of 0.4 mm/ms, locations 20 and 44 mm activate at 20/0.4=50 and 44/0.4=110 ms. \item At clock time 90 ms the local ages are 40 ms and \ensuremath{\mathchar"2200}20 ms, so only the first site has activated. \item The second trace is translated by 60 ms; this model imposes identical local waveforms and thus does not imply amplitude loss. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}Give pairs two unnamed plots: voltage versus time at two fixed sites and voltage versus distance at one time. Ask which plot can read off arrival delay and which can reveal the position of the leading edge. Label all axes and units.\StudioNote{NOTEBOOK LAB}Plot wave at positions 20 and 44 over time, and plot wave over positions at time 90. Repeat at speed 0.2 mm/ms. Mark arrival or front locations rather than comparing peaks taken at different ages.\StudioNote{WORKSHOP CHECK}Halving speed doubles both arrival times; at 90 ms the front moves from 36 to 18 mm, so neither electrode has activated in the slower run.\StudioNote{SOLUTION}The time traces show a 60 ms delay between equal-age features; the spatial snapshot places the front at x=ct=36 mm at 90 ms. Neither plot is an ECG.\StudioNote{CHECK YOUR REASONING}Local age t\ensuremath{\mathchar"2200}x/c is a clock relative to activation, not a new speed. A negative local age means activation has not arrived.
 \end{document}

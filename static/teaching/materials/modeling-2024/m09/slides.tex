@@ -23,12 +23,46 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Mathematical Modeling\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Membrane currents and Hodgkin--Huxley gate kinetics},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{25382C}\definecolor{accent}{HTML}{246D62}\definecolor{pale}{HTML}{EDE7D6}\definecolor{gold}{HTML}{A04E34}\definecolor{board}{HTML}{F8F1E4}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\draw[gold!33!board,line width=.4pt] ([xshift=.48cm]current page.south west)--([xshift=.48cm]current page.north west);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Mathematical Modeling \quad Lecture 9}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Membrane currents and Hodgkin--Huxley gate kinetics}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Fall 2024}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large When does opening a sodium channel push membrane voltage down instead of up?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{The same open conductance can reverse current}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright Plot sodium current density in microamp/cm\ensuremath{{}^{2}} against voltage in mV; slope stays positive while current changes sign.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-membrane-capacitance-and-the-sign-of-current}
 \begin{frame}[t,fragile,label=slide-membrane-charge-balance]{Membrane charge balance}
 \[V=\phi_{\mathrm{in}}-\phi_{\mathrm{out}},\qquad C\dot V=I_{\mathrm{app}}-I_{\mathrm{ion}}.\]\pause{} Applied current is positive inward; ionic current is positive outward.
@@ -51,7 +85,7 @@ Zan Ahmad\par\smallskip
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-gate-kinetics-and-the-voltage-clamp-solution}
 \begin{frame}[label=slide-voltage-clamp-relaxation-figure]{Voltage-clamp relaxation}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{voltage-clamp.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{voltage-clamp.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-gate-kinetics-and-the-voltage-clamp-solution}
 \begin{frame}[t,fragile,label=slide-voltage-clamp-relaxation]{Voltage-clamp relaxation}
 \[s_\infty=\frac\alpha{\alpha+\beta},\quad\tau_s=\frac1{\alpha+\beta}.\]\pause{}\[s(t)=s_\infty+(s_0-s_\infty)e^{-t/\tau_s}.\]
@@ -82,7 +116,7 @@ Depolarization increases sodium activation, which can increase inward current.\p
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-rest-feedback-and-the-pulse-experiment}
 \begin{frame}[label=slide-current-driven-pulse-experiments-figure]{Current-driven pulse experiments}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{pulse-and-gates.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{pulse-and-gates.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-rest-feedback-and-the-pulse-experiment}
 \begin{frame}[t,fragile,label=slide-current-driven-pulse-experiments]{Current-driven pulse experiments}
 Pulse interval: $[1,2)\,\mathrm{ms}$.\par Amplitudes: $2$ and $10\,\mu\mathrm A/\mathrm{cm}^2$.\pause{}\par\medskip A small excursion and a spike are two specified experiments, not a universal threshold measurement.
@@ -110,5 +144,20 @@ Freeze $V=V^k$ during $\Delta t$:\[s^{k+1}=s_\infty(V^k)+[s^k-s_\infty(V^k)]e^{-
 \renewcommand{\notestarget}{notes.pdf\#note-gate-preserving-integration-of-the-coupled-system}
 \begin{frame}[t,fragile,label=slide-accuracy-of-the-coupled-membrane-calculation]{Accuracy of the coupled membrane calculation}
 Exact substeps do not imply an exact coupled solution.\pause{}\par\medskip Check rest, gate bounds, rate limits, and common-time refinement.\par\medskip The sequential split is generally first order in the full state; voltage alone may show higher apparent order in a specific experiment.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item Use outward-positive ionic current. With an effective sodium conductance of 0.2 mS/cm\ensuremath{{}^{2}} and E\_Na=50 mV, at V=\ensuremath{\mathchar"2200}60 mV the sodium current density is 0.2(\ensuremath{\mathchar"2200}110)=\ensuremath{\mathchar"2200}22 microamp/cm\ensuremath{{}^{2}} (inward).\medskip \item At V=60 mV, the same open conductance gives +2 microamp/cm\ensuremath{{}^{2}} (outward). At 50 mV it gives zero net current without closing the channel.\medskip \item The membrane equation subtracts outward-positive current. Holding other terms fixed, the first current raises V while the second lowers V.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large At fixed clamp voltage, a gate has alpha=0.3/ms, beta=0.2/ms and starts at 0. Calculate its long-time value and value after 2 ms. Then compare with the directly plotted gate trace or compute the exact constant-rate update.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} The equilibrium is 0.6 and the time constant is 2 ms. After 2 ms the gate is 0.6(1\ensuremath{\mathchar"2200}e\textasciicircum{}(\ensuremath{\mathchar"2200}1))\ensuremath{\approx}0.379. Clamp fixes the driving voltage while the gate still relaxes.\par\bigskip\StudioKicker{WATCH FOR} Current sign and gate size are different quantities. Space clamp removes spatial gradients; voltage clamp prescribes V with applied current.
 \end{frame}
 \end{document}

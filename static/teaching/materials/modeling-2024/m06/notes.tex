@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{25382C}\definecolor{accent}{HTML}{246D62}\definecolor{pale}{HTML}{FEFBF3}\definecolor{gold}{HTML}{A04E34}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Mathematical Modeling\hfill Lecture 6}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Population transfers: SIR dynamics, thresholds, and numerical conservation\par}\medskip
@@ -179,4 +189,6 @@ Zan Ahmad, Fall 2024 HEART syllabus. PDF pages 1--2.
 Hoppensteadt and Peskin, Modeling and Simulation in Medicine and the Life Sciences, second edition. Printed pages 300--304; PDF pages 311--315 in the supplied copy.
 
 \end{minipage}\par\medskip
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}How can the infectious count start falling while susceptible people are still getting infected?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}Infection and recovery compete for I}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small Arrows are transfer rates, not amounts; the infectious compartment changes by their difference.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item Use a synthetic N=1000, with S=800, I=100, R=100, beta=0.30/day and gamma=0.20/day. Infections are 24/day; recoveries are 20/day. Thus I initially rises at 4/day. \item The infectious growth changes sign at S=N gamma/beta\ensuremath{\approx}667 people, provided I is still positive. This threshold is not the number eventually infected. \item At S=600 and I=100 the rates are 18 and 20/day, so infectious prevalence declines although new infection incidence remains positive. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}Make one 0.5-day Euler step from the initial state by tracking each transfer once. Then reduce beta to 0.20/day in the notebook; predict whether I peaks after the start and verify, keeping initial counts unchanged.\StudioNote{SOLUTION}The half-step transfers 12 from S to I and 10 from I to R: (788,102,110) still sums to 1000. With beta=gamma=0.20/day and S(0)=800<N, dI/dt starts negative and cannot turn positive as S declines, so the deterministic peak is at t=0.\StudioNote{CHECK YOUR REASONING}Incidence is the entry rate into the infectious compartment; prevalence is the amount currently there, and its slope also depends on departures.
 \end{document}

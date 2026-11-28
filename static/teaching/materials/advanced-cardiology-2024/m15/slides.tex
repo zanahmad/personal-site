@@ -23,12 +23,46 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Computational Cardiology\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Repeated observations, group leakage and predictive baselines},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{F0F3F7}\definecolor{accent}{HTML}{82DBC9}\definecolor{pale}{HTML}{202F48}\definecolor{gold}{HTML}{F1C889}\definecolor{board}{HTML}{122038}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\draw[step=.48cm,accent!7!board,line width=.25pt] (current page.south west) grid (current page.north east);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Computational Cardiology \quad Lecture 15}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Repeated observations, group leakage and predictive baselines}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Fall 2024}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large What would a classifier learn if training and testing each contained visits from the same patients?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{Split the group, not the row}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright Keep all repeated observations from each patient in a single partition when evaluating new-patient prediction.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-prediction-for-a-new-group}
 \begin{frame}[t,fragile,label=slide-repeated-rows-share-a-latent-group]{Repeated rows share a latent group}
 \[x_{gr}=s(y_g)+a_g+\epsilon_{gr}.\]\pause{} A stable fingerprint $a_g$ can identify a known group even when it is independent of its outcome across the population.
@@ -39,10 +73,10 @@ Another row from a known group and the first row from a new group contain differ
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-row-disjointness-and-group-disjointness}
 \begin{frame}[label=slide-the-new-group-condition-panel-1]{Unseen-group protocol}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/group-protocol-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/group-protocol-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-row-disjointness-and-group-disjointness}
 \begin{frame}[label=slide-the-new-group-condition-panel-2]{Seen-group contamination}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/group-protocol-panel-2.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/group-protocol-panel-2.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-row-disjointness-and-group-disjointness}
 \begin{frame}[t,fragile,label=slide-the-new-group-condition]{The new-group condition}
 \[G_{train}\cap G_{test}=\varnothing.\]\pause{} Disjoint row indices do not imply this stronger condition.
@@ -81,7 +115,7 @@ The same forty test rows are retained while training includes earlier repeats fr
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-confusion-matrices-and-class-conditional-error}
 \begin{frame}[label=slide-balanced-accuracy-figure]{Accuracy on same 40 cases}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/baseline-comparison-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/baseline-comparison-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-confusion-matrices-and-class-conditional-error}
 \begin{frame}[t,fragile,label=slide-balanced-accuracy]{Balanced accuracy}
 \[\mathrm{BA}=\frac12\left(\frac{TN}{TN+FP}+\frac{TP}{TP+FN}\right).\]\pause{} Both classes must be present.
@@ -97,5 +131,25 @@ The contaminated nearest neighbor attains perfect accuracy on this constructed s
 \renewcommand{\notestarget}{notes.pdf\#note-the-scope-of-the-estimated-prediction-risk}
 \begin{frame}[t,fragile,label=slide-the-target-distribution-remains-an-assumption]{The target distribution remains an assumption}
 Holding out people does not automatically hold out sites, calendar periods or acquisition devices.\pause{} Prediction-time availability and the group-generating distribution remain part of the statistical problem.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item A test set has 30 positives and 10 negatives. Always positive predicts 75 percent accuracy, but sensitivity 1 and specificity 0 give balanced accuracy 0.5.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large A model gets 24/30 positives and 8/10 negatives right. Find accuracy and balanced accuracy; decide how to split repeated patient measurements for new-patient evaluation.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-workshop]{Computer workshop}
+\vspace{.20cm}\StudioKicker{COMPUTER WORKSHOP} Deliverable: Perform a leakage audit with three data partitions. Before coding: Predict which baseline benefits most if patient-specific repeated rows leak into testing, before checking the data. Run: Hold evaluation cases fixed when comparing the two training situations. Report majority baseline, logistic score, and neighbor score with ordinary and balanced accuracy.\par\bigskip\StudioKicker{WHAT TO CHECK} An improvement under seen-group contamination can reflect recognition. Report the legal grouping rule and keep standardization training-only.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} Both metrics are 0.8. Assign entire patients to train, validation and test; fit preprocessing on training data only.\par\bigskip\StudioKicker{WATCH FOR} A row split can leak identity even if no exact row is duplicated.
 \end{frame}
 \end{document}

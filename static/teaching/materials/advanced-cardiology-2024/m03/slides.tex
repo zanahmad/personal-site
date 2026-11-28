@@ -23,12 +23,46 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Computational Cardiology\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Implicit pressure equations and ideal-valve complementarity},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{F0F3F7}\definecolor{accent}{HTML}{82DBC9}\definecolor{pale}{HTML}{202F48}\definecolor{gold}{HTML}{F1C889}\definecolor{board}{HTML}{122038}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\draw[step=.48cm,accent!7!board,line width=.25pt] (current page.south west) grid (current page.north east);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Computational Cardiology \quad Lecture 3}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Implicit pressure equations and ideal-valve complementarity}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Fall 2024}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large Can a perfectly conservative numerical solution still permit blood to move backward through an ideal valve?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{Check the pressure jump}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright Negative pressure jumps produce zero flow. A positive jump of 1 mmHg yields 0.5 in the chosen flow units.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-differentiating-the-constitutive-storage-law}
 \begin{frame}[t,fragile,label=slide-the-stored-quantity]{The stored quantity}
 \[V=V_d+CP,\qquad \dot V=C\dot P+\dot CP.\]\pause{} Omitting $\dot CP$ removes pressure generation by changing compliance.
@@ -64,10 +98,10 @@ Choose valve labels, solve the coupled pressure system, then evaluate new pressu
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-a-two-compartment-active-set-calculation}
 \begin{frame}[label=slide-a-rejected-closed-candidate-panel-1]{A guessed valve state must be checked}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/valve-trace-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/valve-trace-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-a-two-compartment-active-set-calculation}
 \begin{frame}[label=slide-a-rejected-closed-candidate-panel-2]{Conservation alone cannot choose the valve}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/valve-trace-panel-2.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/valve-trace-panel-2.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-a-two-compartment-active-set-calculation}
 \begin{frame}[t,fragile,label=slide-a-rejected-closed-candidate]{A rejected closed candidate}
 Old stressed volumes are $(.24,.12)$ L; new compliances are $(.01,.04)$ L/mmHg.\pause{}\[P_{\rm closed}=(24,3)\ \mathrm{mmHg}.\] Total volume is correct, but $24-3>0$ contradicts closure.
@@ -91,7 +125,7 @@ For a forward pressure difference $d(0)\ge0$,
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-exact-relaxation-and-backward-euler-error}
 \begin{frame}[label=slide-backward-euler-and-the-exact-factor-figure]{An implicit conservative update still has time error}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/implicit-refinement-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/implicit-refinement-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-exact-relaxation-and-backward-euler-error}
 \begin{frame}[t,fragile,label=slide-backward-euler-and-the-exact-factor]{Backward Euler and the exact factor}
 \[d_{n+1}=\frac{d_n}{1+h\lambda},\qquad d(t+h)=e^{-h\lambda}d(t).\]\pause{} Stability does not make the two factors equal.
@@ -99,5 +133,25 @@ For a forward pressure difference $d(0)\ge0$,
 \renewcommand{\notestarget}{notes.pdf\#note-extension-to-the-six-compartment-circuit}
 \begin{frame}[t,fragile,label=slide-conservation-and-admissibility]{Conservation and admissibility}
 A step is accepted only when the storage equations and all valve inequalities hold together.\pause{} Constant-compliance relaxation supplies an exact reference; switching and changing compliance require their own error analysis.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item For a closed guess with isolated pressures 8 and 4 mmHg, the positive upstream-minus-downstream pressure violates closure. For an open candidate with updated pressures 6.5 and 5.5, R=2 gives forward Q=0.5.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large Two candidate active-set solutions yield pressure jumps -2 and +1 mmHg, each with R=2. For each jump state the admissible flow.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-workshop]{Computer workshop}
+\vspace{.20cm}\StudioKicker{COMPUTER WORKSHOP} Deliverable: Make an admissibility and a volume table for both guessed valve states. Before coding: Mark the sign required by each active set before doing arithmetic. Predict what halves when the time step halves. Run: Run two values of the implicit step size. Compare conservation residual and deviation from the exact two-compartment relaxation factor.\par\bigskip\StudioKicker{WHAT TO CHECK} For first-order global error over a fixed time, halving a small step approximately halves temporal error. Conservation should hold to solver accuracy independently.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} At -2, Q=0; at +1, Q=0.5 in consistent flow units. Reverse flow is forbidden.\par\bigskip\StudioKicker{WATCH FOR} Backward Euler handles the time step; it does not itself enforce the valve inequality.
 \end{frame}
 \end{document}

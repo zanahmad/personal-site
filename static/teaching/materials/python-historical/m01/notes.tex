@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{24313B}\definecolor{accent}{HTML}{745126}\definecolor{pale}{HTML}{FEF9EE}\definecolor{gold}{HTML}{764C20}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Scientific Computing in Python\hfill Lecture 1}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Python and sampled measurements\par}\medskip
@@ -228,4 +238,6 @@ Original Python Lecture 0. PDF pages 15--21 and 38--43.
 \end{minipage}\par\medskip
 Python source materials: Phillip Kerger (2023). Course adaptation and additional exposition: Zan Ahmad.
 
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}A temperature logger reports a drop of 12. Is that a rapid change? The answer depends on units, elapsed time, and which samples we compare.\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}Three observations, two local rates}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small Use equally scaled time, not equally spaced points; the first drop has the steeper secant.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item Take the paired observations (0 s, 48 \ensuremath{{}^{\circ}}C), (60 s, 42 \ensuremath{{}^{\circ}}C), and (180 s, 36 \ensuremath{{}^{\circ}}C). Subtract the endpoints: the change is \ensuremath{\mathchar"2200}12 \ensuremath{{}^{\circ}}C over 180 s. \item Divide to get \ensuremath{\mathchar"2200}1/15 \ensuremath{{}^{\circ}}C/s, or \ensuremath{\mathchar"2200}4 \ensuremath{{}^{\circ}}C/min. The two rates describe the same change; adding 273.15 to each temperature does not affect the difference. \item Now trace dT = T[-1] - T[0]. If T[0] is later edited to 50, dT remains \ensuremath{\mathchar"2200}12 until the calculation runs again; the new result is \ensuremath{\mathchar"2200}14. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}Compute both interval rates by hand before coding. Put a labeled gap at the middle observation if it is missing, then explain what change can still be computed.\StudioNote{NOTEBOOK LAB}In the starter notebook, store times in seconds and temperatures in Celsius; plot markers before lines. Convert the axes to minutes and kelvin, recalculate both local rates, change the first sample, and use a clean rerun to explain what needs recomputing.\StudioNote{SOLUTION}The interval rates are \ensuremath{\mathchar"2200}6 \ensuremath{{}^{\circ}}C/min and \ensuremath{\mathchar"2200}3 \ensuremath{{}^{\circ}}C/min. With the middle value missing, the endpoint average is still \ensuremath{\mathchar"2200}4 \ensuremath{{}^{\circ}}C/min; neither adjacent rate is supported.\StudioNote{CHECK YOUR REASONING}Relabeling an axis without converting its numbers silently changes the physical claim. Re-run from a fresh kernel to catch stale assignments.
 \end{document}

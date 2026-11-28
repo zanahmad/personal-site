@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{24313B}\definecolor{accent}{HTML}{145563}\definecolor{pale}{HTML}{F6FAFC}\definecolor{gold}{HTML}{69501C}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Computational Cardiology\hfill Lecture 12}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Local convolutional segmentation and geometric error\par}\medskip
@@ -188,4 +198,6 @@ Ronneberger, Fischer and Brox, U-Net: Convolutional Networks for Biomedical Imag
 
 \url{https://arxiv.org/abs/1505.04597}
 \end{minipage}\par\medskip
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}Could a segmentation score above 0.99 still hide a geometrically important mistake?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}Small error, broken bridge}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small The schematic depicts one bridge with four pixels, whose removal splits the selected region.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item If a reference has 1000 positives and a prediction deletes four bridge pixels only, intersection=996, union=1000, Jaccard=0.996 and Dice=1992/1996\ensuremath{\approx}0.998. The reference can have one component while prediction has two. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}Prediction retains all 1000 reference pixels but adds 10 isolated false positives. Find Jaccard and name a complementary geometric check.\StudioNote{NOTEBOOK LAB}Deliverable: Make a small evaluation table that contains an overlap and a geometric failure mode. Before coding: Sketch a bridge cut and isolated islands; predict which failure overlap may barely notice. Run: Compare threshold and learned outputs on held-out synthetic images. Record Dice, number of components and physical boundary error, then inspect one failed image.\StudioNote{WORKSHOP CHECK}Near-perfect overlap can mask a connectivity change. A boundary error needs consistent physical coordinates and a stated empty-set convention.\StudioNote{SOLUTION}Jaccard is 1000/1010\ensuremath{\approx}0.990. Check component count and/or boundary distances, especially if isolated islands matter.\StudioNote{CHECK YOUR REASONING}Overlap scores count area; they do not guarantee connectivity or a small physical boundary error.
 \end{document}

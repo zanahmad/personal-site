@@ -23,12 +23,46 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Computational Cardiology\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Probability calibration and missing-modality evaluation},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{F0F3F7}\definecolor{accent}{HTML}{82DBC9}\definecolor{pale}{HTML}{202F48}\definecolor{gold}{HTML}{F1C889}\definecolor{board}{HTML}{122038}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\draw[step=.48cm,accent!7!board,line width=.25pt] (current page.south west) grid (current page.north east);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Computational Cardiology \quad Lecture 16}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Probability calibration and missing-modality evaluation}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Fall 2024}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large If changing probabilities leaves all classifications unchanged, can it still make predictions better?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{Three questions for one score}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright Softening moves both probabilities toward 0.5 but leaves their ordering and hard decisions intact.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-group-level-scores-and-prediction-tasks}
 \begin{frame}[t,fragile,label=slide-three-properties-of-a-score]{Three properties of a score}
 Ranking concerns ordering, classification concerns a threshold, and probability prediction concerns numerical event probabilities.\pause{} Improving one need not improve all three.
@@ -67,10 +101,10 @@ The training median, means and scales are reused for validation and testing.\pau
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-proper-probability-scores-and-reliability-bins}
 \begin{frame}[label=slide-the-brier-score-panel-1]{Sharpened AB scores}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/calibration-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/calibration-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-proper-probability-scores-and-reliability-bins}
 \begin{frame}[label=slide-the-brier-score-panel-2]{Validation-calibrated AB}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/calibration-panel-2.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/calibration-panel-2.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-proper-probability-scores-and-reliability-bins}
 \begin{frame}[t,fragile,label=slide-the-brier-score]{The Brier score}
 \[\mathrm{Brier}=\frac1N\sum_i(p_i-y_i)^2.\]\pause{} It evaluates probabilities, not only the chosen classification threshold.
@@ -85,7 +119,7 @@ Each bin compares its mean forecast with its observed event fraction.\pause{} Co
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-a-paired-missing-modality-intervention}
 \begin{frame}[label=slide-remove-b-while-retaining-the-same-groups-figure]{Brier score (lower is better)}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/missing-modality-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/missing-modality-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-a-paired-missing-modality-intervention}
 \begin{frame}[t,fragile,label=slide-remove-b-while-retaining-the-same-groups]{Remove B while retaining the same groups}
 Replace B by the frozen missing-data rule and retain every test outcome.\pause{} The change measures sensitivity to this particular information-loss intervention.
@@ -97,5 +131,25 @@ Positive temperature leaves AUC unchanged while changing Brier score and likelih
 \renewcommand{\notestarget}{notes.pdf\#note-calibration-and-distribution-dependence}
 \begin{frame}[t,fragile,label=slide-distribution-dependent-calibration]{Distribution-dependent calibration}
 \[P_{future}(Y=1\mid z)\ne P_{validation}(Y=1\mid z)\]\pause{} can invalidate a fitted calibration map even when the implementation is unchanged.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item For labels (1,0) and probabilities (0.9,0.6), mean Brier score is (0.01+0.36)/2=0.185. The softened pair (0.8,0.55) leaves both classifications and ranking unchanged but Brier becomes (0.04+0.3025)/2=0.17125.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large Compare probabilities (0.7,0.51) with the original pair. Do hard decisions change? What score changes, and by how much?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-workshop]{Computer workshop}
+\vspace{.20cm}\StudioKicker{COMPUTER WORKSHOP} Deliverable: Evaluate modality loss without changing the comparison group. Before coding: Predict what temperature scaling changes at fixed probabilities versus what ranking leaves unchanged. Run: Fit temperature on validation groups only; compare AUC and Brier on fixed paired test groups with and without the modality, with preprocessing frozen.\par\bigskip\StudioKicker{WHAT TO CHECK} AUC can stay unchanged under a strictly increasing score transform while Brier changes. A shifted prevalence or different groups would confound a missing-modality comparison.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} No. Brier becomes (0.09+0.2601)/2=0.17505, lower by 0.00995.\par\bigskip\StudioKicker{WATCH FOR} A ranking or decision metric cannot substitute for probability evaluation; fit calibration using validation cases.
 \end{frame}
 \end{document}

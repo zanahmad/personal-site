@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{24313B}\definecolor{accent}{HTML}{745126}\definecolor{pale}{HTML}{FEF9EE}\definecolor{gold}{HTML}{764C20}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Scientific Computing in Python\hfill Lecture 3}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} NumPy arrays and linear inverse problems\par}\medskip
@@ -221,4 +231,6 @@ Original Python Lecture 3. PDF pp. 4--13: shapes, linear systems, least squares 
 \end{minipage}\par\medskip
 Python source materials: Phillip Kerger (2023). Course adaptation and additional exposition: Zan Ahmad.
 
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}Adding a second detector sounds like twice the information. What if it is almost a copy of the first?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}When two detector equations nearly coincide}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small The identical +0.01 perturbation shifts the recovered concentrations farther when the detector equations are closer to redundant. The hollow circle denotes the unperturbed solution.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item For A = [[1, 0.25], [0.20, 1.20]], concentrations (2, 4) predict (3, 5.2) by A @ c. Eliminate cA: 5.2 \ensuremath{\mathchar"2200} 0.20 \ensuremath{\times} 3 = 1.15 \ensuremath{\times} cB, so cB = 4 and cA = 2. \item With nearly redundant A = [[1, 1], [1, 1.01]], true (2, 4) gives (6, 6.04). Change only the second reading to 6.05; the exact solve becomes (1, 5), despite zero residual. \item The small difference of two readings is divided by 0.01. Near redundancy, not a bad call to solve, amplified the noise. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}Repeat the perturbation for A = [[1, 1], [1, 1.1]]. Compare component changes and verify the new residual.\StudioNote{NOTEBOOK LAB}Use np.linalg.solve for both calibrations, scatter the two solutions, and compare np.linalg.norm(A @ c\_hat - y) with np.linalg.norm(c\_hat - c). Make the second rows identical and explain the resulting singular solve.\StudioNote{SOLUTION}The true signals are (6, 6.4), and increasing the second by 0.01 gives (1.9, 4.1). The residual is zero to rounding; sensitivity is about ten times smaller.\StudioNote{CHECK YOUR REASONING}Elementwise multiplication is not matrix multiplication; a small residual tests fit to these signals, not reliability of recovered concentrations.
 \end{document}

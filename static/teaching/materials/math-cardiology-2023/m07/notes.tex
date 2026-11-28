@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{24313B}\definecolor{accent}{HTML}{275E57}\definecolor{pale}{HTML}{FEFBF3}\definecolor{gold}{HTML}{7E4736}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Mathematical Cardiology\hfill Lecture 7}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Fetal pathways and signed junction balances\par}\medskip
@@ -147,4 +157,6 @@ US Food and Drug Administration, Pediatric Advisory Committee briefing, 2023. Se
 
 \url{https://www.fda.gov/media/172183/download}
 \end{minipage}\par\medskip
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}Can the same connection reverse flow without drawing a new edge? Can a patent connection have zero flow?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}Opposite flows under one sign convention}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small The reference direction stays fixed. A negative label indicates actual aorta-to-pulmonary transfer and the same conservation equations still apply.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item Take the positive ductus direction from pulmonary artery to aorta, with resistance 0.20 mmHg min/mL. At pressures 22 and 30 mmHg, Qd=(22\ensuremath{\mathchar"2200}30)/0.2=\ensuremath{\mathchar"2200}40 mL/min: actual flow goes from aorta to pulmonary artery. \item With Qp=220 and Qf=15 mL/min, the balances give right pump QR=180 and left pump QL=235. \item Grouped systemic Qs=QL+Qd=195, independently QR+Qf=195 mL/min. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}In pairs, do not erase the signed arrow. Set both shunt flows to zero while keeping Qp fixed at 220. Compute the balances. Then name two different reasons why measured ductus flow could be zero.\StudioNote{NOTEBOOK LAB}Evaluate ductus\_flow at pressure pairs (22,30), (30,30), (38,30) with resistance 0.2 and both conducting states. Compare to foramen\_flow when atrial pressure ordering reverses and check balanced\_flows for the worked reversal.\StudioNote{WORKSHOP CHECK}The conducting ductus gives \ensuremath{\mathchar"2200}40, 0, +40 mL/min; the closed ductus gives zero in all three cases. A one-way foramen model clips reverse pressure gradients to zero.\StudioNote{SOLUTION}QR=QL=Qs=220 mL/min in this grouped steady model. Zero ductus flow can result from zero pressure drop even with a conducting connection, or from a closed edge with zero conductance.\StudioNote{CHECK YOUR REASONING}Negative flow is not a failed conservation calculation. It says the physical direction disagrees with the reference arrow.
 \end{document}

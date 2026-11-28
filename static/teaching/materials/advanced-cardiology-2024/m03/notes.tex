@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{24313B}\definecolor{accent}{HTML}{145563}\definecolor{pale}{HTML}{F6FAFC}\definecolor{gold}{HTML}{69501C}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Computational Cardiology\hfill Lecture 3}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Implicit pressure equations and ideal-valve complementarity\par}\medskip
@@ -219,4 +229,6 @@ Zan Ahmad, Advanced Topics in Computational Cardiology syllabus, Fall 2024. PDF 
 Hoppensteadt and Peskin, Modeling and Simulation in Medicine and the Life Sciences, second edition. Printed pages 48--51 and 55--58; supplied PDF pages 61--64 and 68--71.
 
 \end{minipage}\par\medskip
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}Can a perfectly conservative numerical solution still permit blood to move backward through an ideal valve?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}Check the pressure jump}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small Negative pressure jumps produce zero flow. A positive jump of 1 mmHg yields 0.5 in the chosen flow units.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item For a closed guess with isolated pressures 8 and 4 mmHg, the positive upstream-minus-downstream pressure violates closure. For an open candidate with updated pressures 6.5 and 5.5, R=2 gives forward Q=0.5. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}Two candidate active-set solutions yield pressure jumps -2 and +1 mmHg, each with R=2. For each jump state the admissible flow.\StudioNote{NOTEBOOK LAB}Deliverable: Make an admissibility and a volume table for both guessed valve states. Before coding: Mark the sign required by each active set before doing arithmetic. Predict what halves when the time step halves. Run: Run two values of the implicit step size. Compare conservation residual and deviation from the exact two-compartment relaxation factor.\StudioNote{WORKSHOP CHECK}For first-order global error over a fixed time, halving a small step approximately halves temporal error. Conservation should hold to solver accuracy independently.\StudioNote{SOLUTION}At -2, Q=0; at +1, Q=0.5 in consistent flow units. Reverse flow is forbidden.\StudioNote{CHECK YOUR REASONING}Backward Euler handles the time step; it does not itself enforce the valve inequality.
 \end{document}

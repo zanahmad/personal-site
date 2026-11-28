@@ -23,12 +23,46 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Mathematical Modeling\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Cable equations and propagation through a branch},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{25382C}\definecolor{accent}{HTML}{246D62}\definecolor{pale}{HTML}{EDE7D6}\definecolor{gold}{HTML}{A04E34}\definecolor{board}{HTML}{F8F1E4}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\draw[gold!33!board,line width=.4pt] ([xshift=.48cm]current page.south west)--([xshift=.48cm]current page.north west);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Mathematical Modeling \quad Lecture 10}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Cable equations and propagation through a branch}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Fall 2024}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large Must an electrical signal split equally at a branch? What would unequal daughter geometry change?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{A branch is one node with unequal loads}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright At equal voltage drops and lengths, daughter current follows cross-sectional area; junction storage is a separate term.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-axial-conduction-and-local-charge-conservation}
 \begin{frame}[t,fragile,label=slide-axial-ohm-law]{Axial Ohm law}
 \[I_a=-\frac{\pi a^2}{\rho}\partial_xV.\]\pause{} Cross-sectional area determines axial conduction; membrane area determines capacitive and ionic currents.
@@ -87,14 +121,14 @@ Eliminate a leaf $i$ attached to parent $p$:\[d_p\leftarrow d_p-K_{ip}^2/d_i,\qq
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-a-branched-neuronal-experiment}
 \begin{frame}[label=slide-the-synthetic-branched-experiment-figure]{The synthetic branched experiment}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{branched-probes.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{branched-probes.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-a-branched-neuronal-experiment}
 \begin{frame}[t,fragile,label=slide-the-synthetic-branched-experiment]{The synthetic branched experiment}
 Trunk $3\,\mathrm{mm}$; daughters $2\,\mathrm{mm}$ each.\par Radii: $5,5,3.5\,\mu\mathrm m$.\pause{}\par\medskip One shared junction, $71$ nodes, input $0.006\,\mu\mathrm A$ on $[1,2)\,\mathrm{ms}$.
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-a-branched-neuronal-experiment}
 \begin{frame}[label=slide-time-traces-and-spatial-snapshots-figure]{Time traces and spatial snapshots}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{traveling-profiles.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{traveling-profiles.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-a-branched-neuronal-experiment}
 \begin{frame}[t,fragile,label=slide-time-traces-and-spatial-snapshots]{Time traces and spatial snapshots}
 A trace fixes position; a snapshot fixes time.\pause{}\par\medskip Both path panels share the same trunk.\par Snapshots: $2.5$, $3.5$, $4.5\,\mathrm{ms}$.\par\medskip Local ionic feedback regenerates the signal as axial current spreads.
@@ -114,5 +148,20 @@ Tree solve versus dense solve: algebra.\par Passive cosine versus continuum solu
 \renewcommand{\notestarget}{notes.pdf\#note-arrival-measurements-and-independent-numerical-checks}
 \begin{frame}[t,fragile,label=slide-model-evidence-for-a-propagated-signal]{Model evidence for a propagated signal}
 Geometry, stimulus, channel laws, and recording locations determine the experiment.\pause{}\par\medskip Measured waveforms are needed for biological validation.\par\medskip The current model omits extracellular gradients and holds reversal potentials fixed.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item Take a frozen snapshot with a common junction at \ensuremath{\mathchar"2200}40 mV and both adjacent daughter nodes at \ensuremath{\mathchar"2200}60 mV. Let equal-length daughters have radii 5 and 3.5 micrometers and equal resistivity.\medskip \item At the same voltage drop, axial conductance scales as radius squared. The thin-to-wide current ratio is (3.5/5)\textasciicircum{}2=0.49; the wider daughter carries about 67\% of the total daughter outflow.\medskip \item The snapshot describes one local split. It cannot by itself determine subsequent arrival times, because voltage, ionic currents, capacitance, and loading evolve.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large Check the junction budget for inflow 3.0 nA, daughter outflows 1.6 and 0.8 nA, and total outward membrane current 0.4 nA. Then vary only one daughter radius in the supplied cable demo and record arrival at equal distances before and after a time-step refinement.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} Net charging current is 3.0\ensuremath{\mathchar"2200}1.6\ensuremath{\mathchar"2200}0.8\ensuremath{\mathchar"2200}0.4=+0.2 nA; junction voltage increases at that instant. Numerical arrival shifts should be reported with the threshold and time step, and failure to arrive should be labeled rather than imputed.\par\bigskip\StudioKicker{WATCH FOR} Axial current is a total current across a link. A membrane current density must be multiplied by its associated surface area before entering the shared junction budget.
 \end{frame}
 \end{document}

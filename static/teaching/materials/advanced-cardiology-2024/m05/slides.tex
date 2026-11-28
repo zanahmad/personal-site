@@ -23,12 +23,46 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Computational Cardiology\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Finite-volume advection and diffusion},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{F0F3F7}\definecolor{accent}{HTML}{82DBC9}\definecolor{pale}{HTML}{202F48}\definecolor{gold}{HTML}{F1C889}\definecolor{board}{HTML}{122038}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\draw[step=.48cm,accent!7!board,line width=.25pt] (current page.south west) grid (current page.north east);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Computational Cardiology \quad Lecture 5}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Finite-volume advection and diffusion}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Fall 2024}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large Do you track the concentration in one cell or the amount crossing the faces?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{The same flux is seen twice}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright Individual cell averages change after the update; both equal-volume periodic states have sum 6.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-control-volumes-and-the-boundary-budget}
 \begin{frame}[t,fragile,label=slide-the-represented-concentration]{The represented concentration}
 \[\bar c_i=\frac1{\Delta x}\int_{x_{i-1/2}}^{x_{i+1/2}}c(x,t)\,\mathrm dx.\]\pause{} The unknown is a cell average, not a value at an arbitrary point.
@@ -43,7 +77,7 @@ Zan Ahmad\par\smallskip
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-advective-and-diffusive-fluxes}
 \begin{frame}[label=slide-constitutive-transport-flux-figure]{Transport redistributes a conserved amount}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/transport-pulse-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/transport-pulse-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-advective-and-diffusive-fluxes}
 \begin{frame}[t,fragile,label=slide-constitutive-transport-flux]{Constitutive transport flux}
 \[J=ac-Dc_x,\qquad [a]=\mathrm{m/s},\quad[D]=\mathrm{m^2/s}.\]\pause{}\[c_t=-ac_x+Dc_{xx}.\]
@@ -70,10 +104,10 @@ If $\nu+2\mu\le1$, all three coefficients are nonnegative and sum to one.\pause{
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-an-open-boundary-calculation}
 \begin{frame}[label=slide-an-open-boundary-step-panel-1]{Internal transfers cancel}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/flux-budget-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/flux-budget-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-an-open-boundary-calculation}
 \begin{frame}[label=slide-an-open-boundary-step-panel-2]{Boundary flux sets the change}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/flux-budget-panel-2.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/flux-budget-panel-2.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-an-open-boundary-calculation}
 \begin{frame}[t,fragile,label=slide-an-open-boundary-step]{An open-boundary step}
 \[c^n=(1,2,1),\quad \Delta x=.5,\quad\Delta t=.2.\]\pause{} Four prescribed face fluxes $(.3,.5,.2,.1)$ give $c^{n+1}=(.92,2.12,1.04)$.
@@ -97,5 +131,25 @@ For smooth pure advection with $a>0$, the leading modified equation is\[c_t+ac_x
 \renewcommand{\notestarget}{notes.pdf\#note-physical-and-numerical-diffusion}
 \begin{frame}[t,fragile,label=slide-transport-mechanisms-and-model-interpretation]{Transport mechanisms and model interpretation}
 A tracer requires a justified velocity field and inlet conditions. An activation model requires reaction kinetics.\pause{} The same balance structure can support these models, but the scalar pulse does not supply their missing physics.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item For periodic 1D upwind advection with CFL 0.5 and cell averages (2,4,0), each cell averages its own and its upstream neighbor: new values (1,3,2). Both sums equal 6.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large Repeat for CFL 1.0. State what a negative concentration at CFL 1.2 would tell you even if total mass is correct.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-workshop]{Computer workshop}
+\vspace{.20cm}\StudioKicker{COMPUTER WORKSHOP} Deliverable: Check redistribution and the ledger separately. Before coding: Before computing, identify which two cell updates share the same interior face flux. Predict the open-system change from the two boundary fluxes only. Run: Run an equal-width periodic experiment below and above the CFL limit; then compare with an open boundary and record min, max and mass change.\par\bigskip\StudioKicker{WHAT TO CHECK} Below the limit the periodic upwind update is a convex combination; above it nonphysical overshoots can occur. Boundary input, not redistribution, determines net mass.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} At 1.0 the state is (0,2,4). At 1.2 a negative value signals loss of the maximum principle; global conservation alone did not prevent it.\par\bigskip\StudioKicker{WATCH FOR} Do not infer positivity or stability from conservation.
 \end{frame}
 \end{document}

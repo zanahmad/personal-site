@@ -23,12 +23,46 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Computational Cardiology\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Spectral attenuation surrogates and graph-basis limitations},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{F0F3F7}\definecolor{accent}{HTML}{82DBC9}\definecolor{pale}{HTML}{202F48}\definecolor{gold}{HTML}{F1C889}\definecolor{board}{HTML}{122038}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\draw[step=.48cm,accent!7!board,line width=.25pt] (current page.south west) grid (current page.north east);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Computational Cardiology \quad Lecture 18}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Spectral attenuation surrogates and graph-basis limitations}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Fall 2024}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large Can a surrogate learn the attenuation of a mode that never varies in training?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{One coefficient at a time}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright Two nonzero inputs determine the least-squares gain; the fitted line gives the estimated output at amplitude 3.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-the-research-operator-and-the-finite-baseline}
 \begin{frame}[t,fragile,label=slide-a-three-parameter-fixed-time-map]{A three-parameter fixed-time map}
 \[\widehat\Phi_T[u]=a_0+\sum_{k=1}^3q_k a_k\cos(k\pi x/L).\]\pause{} The mean passes through unchanged; three gains are fitted.
@@ -55,10 +89,10 @@ Zan Ahmad\par\smallskip
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-least-squares-identification-of-modal-gains}
 \begin{frame}[label=slide-the-fitted-attenuation-panel-1]{An exactly representable fit}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/spectral-baseline-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/spectral-baseline-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-least-squares-identification-of-modal-gains}
 \begin{frame}[label=slide-the-fitted-attenuation-panel-2]{Reuse on a finer sampling grid}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/spectral-baseline-panel-2.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/spectral-baseline-panel-2.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-least-squares-identification-of-modal-gains}
 \begin{frame}[t,fragile,label=slide-the-fitted-attenuation]{The fitted attenuation}
 \[\widehat q=\frac{\sum_ja_jb_j}{\sum_ja_j^2}.\]\pause{} A positive denominator gives a unique minimizer.
@@ -77,10 +111,10 @@ The same continuous coefficients are projected and reconstructed on a new midpoi
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-resolved-grid-reuse-and-omitted-input-modes}
 \begin{frame}[label=slide-an-omitted-fourth-mode-panel-1]{Changed diffusivity}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/transfer-failures-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/transfer-failures-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-resolved-grid-reuse-and-omitted-input-modes}
 \begin{frame}[label=slide-an-omitted-fourth-mode-panel-2]{An omitted input mode}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/transfer-failures-panel-2.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/transfer-failures-panel-2.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-resolved-grid-reuse-and-omitted-input-modes}
 \begin{frame}[t,fragile,label=slide-an-omitted-fourth-mode]{An omitted fourth mode}
 \[E_{RMS}=\frac{|a_4|}{\sqrt2}e^{-\kappa(4\pi/L)^2T}.\]\pause{} The mean can remain exact while this nonconstant output is missing.
@@ -100,5 +134,25 @@ The same continuous coefficients are projected and reconstructed on a new midpoi
 \renewcommand{\notestarget}{notes.pdf\#note-fixed-time-maps-and-learned-generators}
 \begin{frame}[t,fragile,label=slide-the-research-scope-remains-broader]{The research scope remains broader}
 GFuNK learns graph-spectral nonlinear generators and integrates trajectories across specified geometry and diffusion families.\pause{} The three-gain companion is a fixed-time baseline, not that architecture.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item For one spectral gain, training pairs with inputs (1,2) and outputs (0.5,1.0) give least-squares gain (0.5+2)/(1+4)=0.5. If every input amplitude is zero the denominator vanishes and the data do not identify that gain.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large Use inputs (1,2) and outputs (0.4,1.0). Compute the fit and predict the output at amplitude 3.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-workshop]{Computer workshop}
+\vspace{.20cm}\StudioKicker{COMPUTER WORKSHOP} Deliverable: Find one condition where the spectral surrogate succeeds and one where it must fail. Before coding: Predict whether a transfer that only refines the measurement grid is the same as a transfer that adds an untrained mode. Run: Test baseline and finer grids within the resolved basis, then substitute an omitted mode; finally vary diffusivity keeping the learned gains fixed.\par\bigskip\StudioKicker{WHAT TO CHECK} Resolved-grid success can be exact under representability. The omitted mode cannot be reconstructed, and different diffusivity changes the gains.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} Gain = (0.4+2)/(1+4)=0.48; prediction 1.44. This says nothing about performance on omitted modes.\par\bigskip\StudioKicker{WATCH FOR} Grid resampling success in a resolved basis does not guarantee transfer to new diffusivity or omitted modes.
 \end{frame}
 \end{document}

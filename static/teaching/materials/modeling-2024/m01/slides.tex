@@ -23,12 +23,46 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Mathematical Modeling\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Conservation of volume},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{25382C}\definecolor{accent}{HTML}{246D62}\definecolor{pale}{HTML}{EDE7D6}\definecolor{gold}{HTML}{A04E34}\definecolor{board}{HTML}{F8F1E4}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\draw[gold!33!board,line width=.4pt] ([xshift=.48cm]current page.south west)--([xshift=.48cm]current page.north west);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Mathematical Modeling \quad Lecture 1}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Conservation of volume}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Fall 2024}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large A pump keeps drawing from a reservoir after it has run dry. At what moment does our equation stop describing the apparatus?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{The valve closes; the volume does not jump}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright A plot of the two exact slopes separates input changes from changes in the stored state.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-a-circulation-diagram-determines-an-accounting-boundary}
 \begin{frame}[t,fragile,label=slide-compartment-volume-and-boundary-flux]{Compartment volume and boundary flux}
 $V(t)$ is stored volume. $Q_{\rm in}(t)$ and $Q_{\rm out}(t)$ are volume per time.\pause{}\[\text{Question: determine }V(t)\text{ from }V(0)\text{ and the two inputs.}\]Pressure and particle identity are not yet state variables.
@@ -39,7 +73,7 @@ Right heart $\to$ lungs $\to$ left heart $\to$ systemic tissues $\to$ right hear
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-a-circulation-diagram-determines-an-accounting-boundary}
 \begin{frame}[label=slide-the-reservoir-boundary-figure]{The reservoir boundary}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/reservoir.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/reservoir.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-a-circulation-diagram-determines-an-accounting-boundary}
 \begin{frame}[t,fragile,label=slide-the-reservoir-boundary]{The reservoir boundary}
 Assume incompressible fluid and no unrecorded transfer. The arrows prescribe rates.\pause{}\[ [V]=\mathrm{mL},\qquad [Q]=\mathrm{mL}/\mathrm{min}.\]What additional relation would be needed to calculate the flows themselves?
@@ -70,10 +104,10 @@ At $t=3$, change the outflow to $120\ \mathrm{mL}/\mathrm{min}$.\pause{}\[V(t)=5
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-an-exact-switched-flow-experiment}
 \begin{frame}[label=slide-piecewise-linear-storage-panel-1]{Prescribed inflow and outflow}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/flow-input-panel.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/flow-input-panel.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-an-exact-switched-flow-experiment}
 \begin{frame}[label=slide-piecewise-linear-storage-panel-2]{The resulting stored volume}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/volume-storage-panel.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/volume-storage-panel.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-an-exact-switched-flow-experiment}
 \begin{frame}[t,fragile,label=slide-piecewise-linear-storage]{Piecewise-linear storage}
 \[\dot V=+20\quad(t<3),\qquad \dot V=-20\quad(t>3).\]\pause{} A finite rate jump changes slope. A finite volume jump would require an impulsive transfer.
@@ -109,5 +143,20 @@ For each constant-rate interval:\[\Delta V_k=(Q_{{\rm in},k}-Q_{{\rm out},k})\De
 \renewcommand{\notestarget}{notes.pdf\#note-exact-interval-updates-and-evidence-for-the-model}
 \begin{frame}[t,fragile,label=slide-model-discrepancy]{Model discrepancy}
 Predict $V(t)$ using independently measured flows.\pause{}\[e(t)=V^{\rm obs}(t)-V^{\rm pred}(t).\]Inspect the time pattern, the measurement uncertainty, and the first violated assumption.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item Draw a fixed boundary around a 100 mL chamber. The inlet is 30 mL/min and outlet is 50 mL/min, so the chamber loses 20 mL per minute.\medskip \item After two minutes it holds 60 mL. The inlet then closes; the same outlet drains the remaining 60 mL in 1.2 min.\medskip \item The first emptying is at 3.2 min. Volume is continuous at minute 2, but its slope jumps. The prescribed outflow must change at 3.2 min.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large Pairs reset the inflow to 40 mL/min before minute 2 and leave everything else fixed. Predict the volume and emptying time, then change one input in the notebook and mark both events on the plot.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} The first slope is -10 mL/min, so V(2)=80 mL. The second slope is -50 mL/min, so emptying occurs at 3.6 min. The slopes change, not the volume at the switch.\par\bigskip\StudioKicker{WATCH FOR} Do not interpret negative reservoir volume as a model prediction; it marks continued use of an inadmissible outflow.
 \end{frame}
 \end{document}

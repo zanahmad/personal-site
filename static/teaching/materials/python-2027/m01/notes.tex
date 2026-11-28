@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{292544}\definecolor{accent}{HTML}{4F4387}\definecolor{pale}{HTML}{FAF9FE}\definecolor{gold}{HTML}{915044}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Scientific Computing in Python / 2027\hfill Lecture 1}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Coordinates, sampled motion, and Python expressions\par}\medskip
@@ -219,4 +229,6 @@ Original Python Lecture 0. PDF pages 15--21 and 38--43.
 \end{minipage}\par\medskip
 Python source materials: Phillip Kerger (2023). Course adaptation and additional exposition: Zan Ahmad.
 
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}One cart ends farther down the ruler. The other travels farther. Draft a data representation that can tell those statements apart.\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}Which cart moved farther?}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small Both trajectories use the same axes. Contrast vertical endpoints with the change from each cart's own starting point.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item Use the lecture records: times [0, 2, 4, 6, 8] s; A has positions [10, 14, 18, 22, 26] mm and B [0, 6, 12, 18, 24] mm. A ends 2 mm farther along the ruler. \item Displacements are 16 mm and 24 mm; B has the greater average velocity, 3 mm/s versus 2 mm/s. A shift of +100 mm changes positions, not displacements or velocities. \item Converting to cm and minutes, A's velocity is 12 cm/min and B's is 18 cm/min. The number changes; the motion does not. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}For positions [3, 8, 3] mm observed at [0, 1, 3] s, compute displacement, sampled path length, and average velocity. Change the origin to +10 mm and repeat.\StudioNote{NOTEBOOK LAB}Build a function-free notebook first. Define the units next to the data; compute using the first and last elements, then add interval distances. Compare translation and unit conversion with a numerical tolerance.\StudioNote{SOLUTION}Displacement is 0 mm, total sampled length 10 mm, and average velocity 0 mm/s. All three are unchanged by translation. Sub-sample movement cannot be recovered from these samples.\StudioNote{CHECK YOUR REASONING}Position is not displacement, and absolute endpoint difference is not path length. Do not infer a straight path merely because it is drawn.
 \end{document}

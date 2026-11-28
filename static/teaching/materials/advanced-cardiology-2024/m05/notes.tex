@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{24313B}\definecolor{accent}{HTML}{145563}\definecolor{pale}{HTML}{F6FAFC}\definecolor{gold}{HTML}{69501C}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Computational Cardiology\hfill Lecture 5}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Finite-volume advection and diffusion\par}\medskip
@@ -200,4 +210,6 @@ Zan Ahmad, Advanced Topics in Computational Cardiology syllabus, Fall 2024. PDF 
 Hoppensteadt and Peskin, Modeling and Simulation in Medicine and the Life Sciences, second edition. Printed pages 313--315; supplied PDF pages 323--325 (random-walk conservation and diffusion bridge).
 
 \end{minipage}\par\medskip
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}Do you track the concentration in one cell or the amount crossing the faces?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}The same flux is seen twice}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small Individual cell averages change after the update; both equal-volume periodic states have sum 6.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item For periodic 1D upwind advection with CFL 0.5 and cell averages (2,4,0), each cell averages its own and its upstream neighbor: new values (1,3,2). Both sums equal 6. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}Repeat for CFL 1.0. State what a negative concentration at CFL 1.2 would tell you even if total mass is correct.\StudioNote{NOTEBOOK LAB}Deliverable: Check redistribution and the ledger separately. Before coding: Before computing, identify which two cell updates share the same interior face flux. Predict the open-system change from the two boundary fluxes only. Run: Run an equal-width periodic experiment below and above the CFL limit; then compare with an open boundary and record min, max and mass change.\StudioNote{WORKSHOP CHECK}Below the limit the periodic upwind update is a convex combination; above it nonphysical overshoots can occur. Boundary input, not redistribution, determines net mass.\StudioNote{SOLUTION}At 1.0 the state is (0,2,4). At 1.2 a negative value signals loss of the maximum principle; global conservation alone did not prevent it.\StudioNote{CHECK YOUR REASONING}Do not infer positivity or stability from conservation.
 \end{document}

@@ -23,12 +23,46 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Computational Cardiology\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={A periodically forced circulation},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{F0F3F7}\definecolor{accent}{HTML}{82DBC9}\definecolor{pale}{HTML}{202F48}\definecolor{gold}{HTML}{F1C889}\definecolor{board}{HTML}{122038}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\draw[step=.48cm,accent!7!board,line width=.25pt] (current page.south west) grid (current page.north east);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Computational Cardiology \quad Lecture 2}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} A periodically forced circulation}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Fall 2024}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large When do two pressure traces actually represent two different beats?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{The one-beat return map}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright The markers on the pressure trace lie one beat apart and at the same prescribed phase.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-pressure-volume-coordinates-and-cardiac-phase}
 \begin{frame}[t,fragile,label=slide-stored-volumes-as-state-variables]{Stored volumes as state variables}
 \[x_i=V_i-V_{d,i}=C_i(\phi)P_i.\]\pause{}\[\dot x=Bq,\qquad P=D_C(\phi)^{-1}x.\] Pressure requires both stored volume and phase.
@@ -51,10 +85,10 @@ The regions are LV, systemic arteries, systemic veins, RV, pulmonary arteries an
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-periodic-forcing-and-the-return-map}
 \begin{frame}[label=slide-a-periodically-forced-state-panel-1]{Pressure (mmHg)}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/baseline-state-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/baseline-state-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-periodic-forcing-and-the-return-map}
 \begin{frame}[label=slide-a-periodically-forced-state-panel-2]{Ventricular volume (mL)}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/baseline-state-panel-2.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/baseline-state-panel-2.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-periodic-forcing-and-the-return-map}
 \begin{frame}[t,fragile,label=slide-a-periodically-forced-state]{A periodically forced state}
 Pressures and compartment volumes change throughout a beat. Total volume remains constant.\pause{}\[P(t+T_b)\simeq P(t)\] describes periodicity, not a stationary pressure.
@@ -77,10 +111,10 @@ Pressures and compartment volumes change throughout a beat. Total volume remains
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-the-discrete-volume-invariant}
 \begin{frame}[label=slide-reconstruct-volume-at-the-saved-phase-panel-1]{Total blood volume (L)}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/volume-audit-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/volume-audit-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-the-discrete-volume-invariant}
 \begin{frame}[label=slide-reconstruct-volume-at-the-saved-phase-panel-2]{Total-volume drift (nL)}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/volume-audit-panel-2.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/volume-audit-panel-2.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-the-discrete-volume-invariant}
 \begin{frame}[t,fragile,label=slide-reconstruct-volume-at-the-saved-phase]{Reconstruct volume at the saved phase}
 \[\varepsilon_V(t)=\sum_i[V_{d,i}+C_i(\phi(t))P_i(t)]-V_{\rm tot}(0).\]\pause{} A fixed phase-zero compliance would measure a different quantity.
@@ -100,5 +134,25 @@ Pressures and compartment volumes change throughout a beat. Total volume remains
 \renewcommand{\notestarget}{notes.pdf\#note-constitutive-consistency-and-parameter-dependence}
 \begin{frame}[t,fragile,label=slide-implicit-coupling]{Implicit coupling}
 New compliances and new pressures enter the hydraulic balance together.\pause{} The pressure solve must also satisfy the ideal-valve inequalities; an algebraically conserved state can still have inconsistent valve labels.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item An 0.8 s beat defines phase fraction t/0.8 modulo 1. Samples at 0.20 and 1.00 s both have phase 0.25; samples at 0.20 and 1.04 s do not.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large Compare samples t=0.60 s and t=2.20 s for T=0.8 s. If measured pressures differ by 2 mmHg, what residual is this and does it imply volume drift?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-workshop]{Computer workshop}
+\vspace{.20cm}\StudioKicker{COMPUTER WORKSHOP} Deliverable: Put two phase-aligned pressure and total-volume residuals next to each other. Before coding: Use the stored-time phase, not the display index. Predict whether a resistance change can move the state without changing the total volume. Run: In the demo compare the same phase one beat apart before and after changing resistance. Check the separate ledger for total volume.\par\bigskip\StudioKicker{WHAT TO CHECK} Pressure/volume of individual compartments can change while summed volume remains conserved. A beat residual is not a volume-drift residual.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} Both have phase 0.75. It is a phase-aligned beat-to-beat pressure residual; total-volume drift must be evaluated separately.\par\bigskip\StudioKicker{WATCH FOR} Comparing after an arbitrary time increment can mistake the normal waveform for nonperiodicity.
 \end{frame}
 \end{document}

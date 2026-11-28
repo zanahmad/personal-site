@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{292544}\definecolor{accent}{HTML}{4F4387}\definecolor{pale}{HTML}{FAF9FE}\definecolor{gold}{HTML}{915044}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Scientific Computing in Python / 2027\hfill Lecture 5}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Neural-network gradients and spatial filters\par}\medskip
@@ -211,4 +221,6 @@ Original derivation and executable checks in this lesson. Sections 2--5 and demo
 \end{minipage}\par\medskip
 Python source materials: Phillip Kerger (2023). Course adaptation and additional exposition: Zan Ahmad.
 
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}A fixed edge filter and a learned weight both multiply numbers. Follow the gradients and the index map to see what is shared and what is fitted.\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}One fixed filter, three image patches}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small For the displayed patches, the filter adds the top row and subtracts the bottom row. A polarity reversal flips the sign; transposing the first patch gives zero.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item Take a 2\ensuremath{\times}2 patch [[1,1],[0,0]] and filter [[1,1],[\ensuremath{\mathchar"2200}1,\ensuremath{\mathchar"2200}1]]. Cross-correlation without flipping gives response 2. The transpose patch [[1,0],[1,0]] gives response 0. \item For an 8\ensuremath{\times}8 image, this 2\ensuremath{\times}2 unit-stride valid filter yields a 7\ensuremath{\times}7 map with the same four coefficients shared at all 49 sites. \item For logit z = w\ensuremath{\cdot}x + b and binary loss, take z = 0 and y = 1. Its derivative with respect to z is 0.5\ensuremath{\mathchar"2200}1 = \ensuremath{\mathchar"2200}0.5. If x\_j = 2, the corresponding w\_j derivative is \ensuremath{\mathchar"2200}1. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}Compute the cross-correlation response on [[0,0],[1,1]]. If class evidence depends on orientation but not contrast polarity, propose a simple feature and one check.\StudioNote{NOTEBOOK LAB}Compute one response with slices and with nested loops, verify output dimensions, and compare analytical and centered finite-difference gradients. Evaluate one held-out stripe polarity or position without adapting to those same examples.\StudioNote{SOLUTION}Response is \ensuremath{\mathchar"2200}2. The absolute response treats both horizontal-edge polarities alike; test that the transposed patch still produces zero for this filter.\StudioNote{CHECK YOUR REASONING}Convolution convention flips a kernel, while spatial cross-correlation here does not. A finite-difference gradient check validates one local implementation, not generalization.
 \end{document}

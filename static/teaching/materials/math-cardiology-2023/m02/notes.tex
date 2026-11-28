@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{24313B}\definecolor{accent}{HTML}{275E57}\definecolor{pale}{HTML}{FEFBF3}\definecolor{gold}{HTML}{7E4736}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Mathematical Cardiology\hfill Lecture 2}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Resistance, compliance, and the reservoir equation\par}\medskip
@@ -151,4 +161,6 @@ Zan Ahmad, Fall 2023 HEART syllabus. Public PDF pp. 1--2, Course Topics and Cour
 Hoppensteadt and Peskin, Modeling and Simulation in Medicine and the Life Sciences, second edition. Printed pp. 8--10; PDF pp. 21--23, section 1.3.
 
 \end{minipage}\par\medskip
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}Two reservoirs are fed by the same pump, but one is more compliant. Which ends higher, and which responds faster?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}One level, two time scales}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small Both synthetic trajectories approach 17 mmHg; the guide at 8 s shows the faster reservoir has moved farther toward its limit.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item Take inflow 3 mL/s, resistance 4 mmHg s/mL and outlet pressure 5 mmHg. At equilibrium outflow matches inflow, so pressure is 5+4(3)=17 mmHg. \item A compliance of 2 mL/mmHg gives a time constant of 8 s; doubling compliance gives 16 s without changing equilibrium. \item Starting at 5 mmHg, after 8 s the respective pressures are 17\ensuremath{\mathchar"2200}12 exp(\ensuremath{\mathchar"2200}1)\ensuremath{\approx}12.59 and 17\ensuremath{\mathchar"2200}12 exp(\ensuremath{\mathchar"2200}1/2)\ensuremath{\approx}9.72 mmHg. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}From the 8 s time constant, classify three forward-Euler time steps, 4, 12 and 20 s, as monotone decay of the error, alternating decay, or growing error. Compare these predictions with the exact trajectory.\StudioNote{NOTEBOOK LAB}Edit compliance in reservoir(t, inflow=3, resistance=4, compliance=C, outlet=5, initial=5). Add a numerical recurrence on the same axes and label the traces as exact or Euler.\StudioNote{WORKSHOP CHECK}At t=0 both exact traces equal 5 and their limit is 17. A visibly alternating Euler trace does not indicate a physical oscillator.\StudioNote{SOLUTION}The error factors 1\ensuremath{\mathchar"2200}h/8 are 0.5, \ensuremath{\mathchar"2200}0.5 and \ensuremath{\mathchar"2200}1.5. The exact solution approaches equilibrium monotonically; the last two patterns are numerical artifacts.\StudioNote{CHECK YOUR REASONING}A more compliant reservoir does not raise its equilibrium pressure under the same flux and resistance. Changing compliance and changing resistance are different experiments.
 \end{document}

@@ -23,12 +23,46 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Computational Cardiology\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Planar viscous flow and boundary-value discretization},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{F0F3F7}\definecolor{accent}{HTML}{82DBC9}\definecolor{pale}{HTML}{202F48}\definecolor{gold}{HTML}{F1C889}\definecolor{board}{HTML}{122038}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\draw[step=.48cm,accent!7!board,line width=.25pt] (current page.south west) grid (current page.north east);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Computational Cardiology \quad Lecture 7}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Planar viscous flow and boundary-value discretization}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Fall 2024}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large Can every node be right while the reported channel flow is wrong?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{Velocity is not flux}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright The quadrature interpolant and exact quadratic hit the same three nodes yet enclose different areas.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-incompressibility-and-the-missing-momentum-equation}
 \begin{frame}[t,fragile,label=slide-the-incompressible-balance]{The incompressible balance}
 \[\nabla\cdot\boldsymbol u=0,\qquad\int_{\partial\Omega}\boldsymbol u\cdot n\,\mathrm dS=0.\]\pause{} These equations constrain volume transport, not its magnitude.
@@ -55,7 +89,7 @@ For stationary walls,\[u_{\max}=\frac{GH^2}{8\mu},\qquad q=\frac{GH^3}{12\mu},\q
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-pressure-driven-and-moving-wall-flow}
 \begin{frame}[label=slide-a-synthetic-channel-figure]{Boundary values determine the velocity profile}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/channel-profiles-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/channel-profiles-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-pressure-driven-and-moving-wall-flow}
 \begin{frame}[t,fragile,label=slide-a-synthetic-channel]{A synthetic channel}
 \[H=.002\ \mathrm m,\quad \mu=.004\ \mathrm{Pa\,s},\quad G=100\ \mathrm{Pa/m}.\]\pause{}\[u_{\max}=.0125\ \mathrm{m/s},\qquad q=1.6667\times10^{-5}\ \mathrm{m^2/s}.\]
@@ -78,7 +112,7 @@ For stationary walls,\[u_{\max}=\frac{GH^2}{8\mu},\qquad q=\frac{GH^3}{12\mu},\q
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-exact-nodal-values-and-inexact-quadrature}
 \begin{frame}[label=slide-the-integral-is-a-separate-operation-figure]{An exact nodal profile can have an inexact integral}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/channel-flux-error-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/channel-flux-error-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-exact-nodal-values-and-inexact-quadrature}
 \begin{frame}[t,fragile,label=slide-the-integral-is-a-separate-operation]{The integral is a separate operation}
 \[q_h=h\left[\frac{u_0+u_N}{2}+\sum_{j=1}^{N-1}u_j\right].\]\pause{} Straight segments under a concave parabola underestimate its area.
@@ -94,5 +128,25 @@ For stationary walls,\[u_{\max}=\frac{GH^2}{8\mu},\qquad q=\frac{GH^3}{12\mu},\q
 \renewcommand{\notestarget}{notes.pdf\#note-linearity-boundary-data-and-physical-scope}
 \begin{frame}[t,fragile,label=slide-the-limits-of-the-reduction]{The limits of the reduction}
 The calculation assumes a long straight channel, fixed viscosity and fully developed flow.\pause{} It does not solve an entrance region, moving curved boundaries or general pressure--velocity coupling.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item For u(y)=y(1-y), integral over [0,1] is 1/6. On y=(0,1/2,1), exact nodal values are (0,1/4,0). Composite trapezoid gives 1/8.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large Use the same nodes with Simpson's weights. What physical quantity does this particular quadrature improve?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-workshop]{Computer workshop}
+\vspace{.20cm}\StudioKicker{COMPUTER WORKSHOP} Deliverable: Compare exact nodal values and integrated flow in a channel. Before coding: Sketch the profile after raising one wall velocity; identify the linear contribution without re-solving the quadratic forcing. Run: Use two grids, keep pressure forcing fixed, and compare centerline values with both trapezoid and exact flux. Record separate error columns.\par\bigskip\StudioKicker{WHAT TO CHECK} For constant forcing, centered differences recover a quadratic at grid points when boundary data are exact. Trapezoid error remains; the linear Couette term integrates exactly by trapezoid.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} Simpson gives (1/6)(0+4(1/4)+0)=1/6; it improves integrated flow per unit width, not the already exact pointwise solution.\par\bigskip\StudioKicker{WATCH FOR} A spatial stencil and a quadrature rule have separate errors.
 \end{frame}
 \end{document}

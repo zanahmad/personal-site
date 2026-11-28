@@ -23,12 +23,46 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Mathematical Modeling\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={A mixed chamber: differential equations and numerical stability},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{25382C}\definecolor{accent}{HTML}{246D62}\definecolor{pale}{HTML}{EDE7D6}\definecolor{gold}{HTML}{A04E34}\definecolor{board}{HTML}{F8F1E4}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\draw[gold!33!board,line width=.4pt] ([xshift=.48cm]current page.south west)--([xshift=.48cm]current page.north west);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Mathematical Modeling \quad Lecture 3}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} A mixed chamber: differential equations and numerical stability}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Fall 2024}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large If conservation is exact at every time step, can a simulation still produce negative tracer mass?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{One update, three kinds of behavior}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright Mark actual sample times and the equilibrium at 8 mg; exponential and Euler traces represent different update rules.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-concentration-and-the-removal-law}
 \begin{frame}[t,fragile,label=slide-mixing-and-mass-outflow]{Mixing and mass outflow}
 \[c=M/W,\qquad Qc=(Q/W)M.\]\pause{} Define $k=Q/W$ and mass input $r$.\[\dot M=r-kM.\]
@@ -59,7 +93,7 @@ $M_n=4$, $r=2$, $k=.25$, $h=.5$.\[M_{n+1}=4+.5(2-.25\cdot4)=4.5.\]\pause{}\[M(t+
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-forward-euler-as-a-quadrature-approximation}
 \begin{frame}[label=slide-continuous-and-discrete-filling-figure]{Continuous and discrete filling}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/filling.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/filling.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-forward-euler-as-a-quadrature-approximation}
 \begin{frame}[t,fragile,label=slide-continuous-and-discrete-filling]{Continuous and discrete filling}
 \[M(t)=8(1-e^{-.25t}),\qquad M_n=8(1-.75^n)\quad(h=1).\]\pause{} The equilibrium agrees; finite-time trajectories differ.
@@ -78,7 +112,7 @@ $M_n=4$, $r=2$, $k=.25$, $h=.5$.\[M_{n+1}=4+.5(2-.25\cdot4)=4.5.\]\pause{}\[M(t+
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-large-step-trajectories-and-time-refinement}
 \begin{frame}[label=slide-large-step-failure-modes-figure]{Large-step failure modes}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/step-size.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/step-size.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-large-step-trajectories-and-time-refinement}
 \begin{frame}[t,fragile,label=slide-large-step-failure-modes]{Large-step failure modes}
 $h=5$: $a=-.25$, sequence $0,10,7.5,8.125$.\pause{}\par $h=9$: $a=-1.25$, sequence $0,18,-4.5,23.625$.
@@ -98,5 +132,20 @@ $k=0$ gives $M=M_0+rt$.\pause{}\par Near zero evaluate $M_0e^{-kt}+r[-\operatorn
 \renewcommand{\notestarget}{notes.pdf\#note-a-conserved-discrete-account-can-conceal-instability}
 \begin{frame}[t,fragile,label=slide-numerical-and-physical-discrepancies]{Numerical and physical discrepancies}
 Compare first with the exact equation solution, then with independent observations.\pause{}\par A small numerical error does not establish the mixing or proportional-removal assumptions.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item A mixed chamber has tracer input r=2 mg/min and loss rate k=0.25/min, so its equilibrium is M*=8 mg.\medskip \item Starting empty, the exact mass is 8 times [1\ensuremath{\mathchar"2200}exp(\ensuremath{\mathchar"2200}t/4)]. At t=4 min it is about 5.06 mg.\medskip \item With Euler step h=4 min, the first update jumps to 8 mg because the multiplier 1\ensuremath{\mathchar"2200}hk is zero. It remains stable, yet it is inaccurate at the first observation.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large Compute the first three Euler values with h=5 then h=9 min. Predict the sign and magnitude behavior from 1\ensuremath{\mathchar"2200}hk, then check both against the exact trajectory.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} At h=5 the values are 10, 7.5 and 8.125 mg and the error alternates while shrinking. At h=9 they are 18, \ensuremath{\mathchar"2200}4.5 and 23.625 mg and the error alternates while growing. Halving a stable h tests accuracy separately.\par\bigskip\StudioKicker{WATCH FOR} A positive error multiplier is not required for stability. Conversely, conservation and a stable multiplier do not establish positivity or accuracy at every step.
 \end{frame}
 \end{document}

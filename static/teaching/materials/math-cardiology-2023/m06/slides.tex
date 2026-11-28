@@ -23,12 +23,46 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Mathematical Cardiology\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Feedback, stability, and hydrostatic pressure},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{FBF3E7}\definecolor{accent}{HTML}{A9E0D5}\definecolor{pale}{HTML}{273F3B}\definecolor{gold}{HTML}{F5BB9B}\definecolor{board}{HTML}{222C2B}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\draw[gold!35!board,line width=.45pt] ([xshift=.22cm,yshift=.22cm]current page.south west) rectangle ([xshift=-.22cm,yshift=-.22cm]current page.north east);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Mathematical Cardiology \quad Lecture 6}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Feedback, stability, and hydrostatic pressure}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Fall 2023}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large Can a controller that responds in the right direction still overshoot or fail to reach the target?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{Fast correction, overshoot, and saturation}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright With R=10 both gains converge in the unsaturated model. With R=4 and rate limits, saturation makes the target unattainable.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-closing-the-pressure-loop}
 \begin{frame}[t,fragile,label=slide-pressure-as-a-function-of-rate]{Pressure as a function of rate}
 With fixed stroke volume,
@@ -56,7 +90,7 @@ This error is the input to the next correction.
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-a-discrete-correction-rule}
 \begin{frame}[label=slide-a-measured-error-changes-the-next-rate-figure]{A measured error changes the next rate}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{feedback-and-height.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{feedback-and-height.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-a-discrete-correction-rule}
 \begin{frame}[t,fragile,label=slide-a-measured-error-changes-the-next-rate]{A measured error changes the next rate}
 \[H_{n+1}=H_n+k(P_*-P_n),\qquad P_n=P_v+aH_n.\]
@@ -111,7 +145,7 @@ Convergence requires $|r|<1$.
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-equilibrium-and-the-error-multiplier}
 \begin{frame}[label=slide-the-actual-pressure-sequence-figure]{The actual pressure sequence}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{feedback-response.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{feedback-response.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-equilibrium-and-the-error-multiplier}
 \begin{frame}[t,fragile,label=slide-the-actual-pressure-sequence]{The actual pressure sequence}
 For $ka=0.5$, $H_0-H_*=-30$.
@@ -167,5 +201,25 @@ Around a loop returning to its starting height,
 \[\sum \Delta z=0\quad\Longrightarrow\quad\sum(-\rho g\Delta z)=0.\]
 \pause{}
 The displayed controller contains no height input, venous pooling, or posture-dependent stroke volume.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item Use venous pressure 5 mmHg, stroke volume 100 mL/beat, resistance 10 mmHg min/L, and starting heart rate 60 beats/min. Then pressure is 5+60=65 mmHg.\medskip \item With target 95 and gain 0.5 beats/min per mmHg, the next rate is 60+0.5(30)=75 and the next pressure is 80.\medskip \item Gain 1.5 instead changes the next rate to 105 and pressure to 110, overshooting. In the unsaturated model both runs have error magnitude multiplier 0.5 but opposite signs.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large Keep target at 95 and cap the rate at 160 beats/min. Lower resistance to 4 and decide whether any gain can remove the eventual tracking error. Then distinguish that limitation from the overshoot case.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-workshop]{Computer workshop}
+\vspace{.20cm}\StudioKicker{COMPUTER WORKSHOP} Run the supplied simulate at (resistance,gain)=(10,0.5) and (4,0.5). Its built-in guard disallows gains with k RVs/1000 > 1, so add a four-step hand table or separate recurrence for (10,1.5), not a modification of the validated function. Overlay pressures with a dashed target and plot rates separately with the cap.\par\bigskip\StudioKicker{WHAT TO CHECK} At the first update the baseline run reaches 80, the separate overshoot calculation reaches 110, and the low-resistance run reaches 42.2 mmHg. The latter reaches rate 160 and pressure 69 with enough steps.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} Here pressure is 5+0.4H. The required H=(95\ensuremath{\mathchar"2200}5)/0.4=225 exceeds the cap. Maximum pressure is 69 mmHg, leaving a 26 mmHg error regardless of gain.\par\bigskip\StudioKicker{WATCH FOR} The hydrostatic term compares heights, not a free pump pressure around a closed loop. A larger feedback gain also does not change the actuator range.
 \end{frame}
 \end{document}

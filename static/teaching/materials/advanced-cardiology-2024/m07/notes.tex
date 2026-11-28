@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{24313B}\definecolor{accent}{HTML}{145563}\definecolor{pale}{HTML}{F6FAFC}\definecolor{gold}{HTML}{69501C}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Computational Cardiology\hfill Lecture 7}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Planar viscous flow and boundary-value discretization\par}\medskip
@@ -205,4 +215,6 @@ DOE NETL MFiX, FLD01: Steady, 2D Poiseuille flow. Sections 3.1.1 and 3.1.3; equa
 
 \url{https://mfix.netl.doe.gov/doc/vvuq-manual/main/html/fluid/fld-01.html}
 \end{minipage}\par\medskip
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}Can every node be right while the reported channel flow is wrong?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}Velocity is not flux}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small The quadrature interpolant and exact quadratic hit the same three nodes yet enclose different areas.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item For u(y)=y(1-y), integral over [0,1] is 1/6. On y=(0,1/2,1), exact nodal values are (0,1/4,0). Composite trapezoid gives 1/8. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}Use the same nodes with Simpson's weights. What physical quantity does this particular quadrature improve?\StudioNote{NOTEBOOK LAB}Deliverable: Compare exact nodal values and integrated flow in a channel. Before coding: Sketch the profile after raising one wall velocity; identify the linear contribution without re-solving the quadratic forcing. Run: Use two grids, keep pressure forcing fixed, and compare centerline values with both trapezoid and exact flux. Record separate error columns.\StudioNote{WORKSHOP CHECK}For constant forcing, centered differences recover a quadratic at grid points when boundary data are exact. Trapezoid error remains; the linear Couette term integrates exactly by trapezoid.\StudioNote{SOLUTION}Simpson gives (1/6)(0+4(1/4)+0)=1/6; it improves integrated flow per unit width, not the already exact pointwise solution.\StudioNote{CHECK YOUR REASONING}A spatial stencil and a quadrature rule have separate errors.
 \end{document}

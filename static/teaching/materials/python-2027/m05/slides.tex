@@ -23,12 +23,46 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Scientific Computing in Python / 2027\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Neural-network gradients and spatial filters},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{292544}\definecolor{accent}{HTML}{4F4387}\definecolor{pale}{HTML}{E3DFF2}\definecolor{gold}{HTML}{915044}\definecolor{board}{HTML}{F1EFF9}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\fill[accent!23!board] (current page.south west) rectangle ([yshift=.1cm]current page.south east);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Scientific Computing in Python / 2027 \quad Lecture 5}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Neural-network gradients and spatial filters}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Proposed 2027; calendar dates pending}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large A fixed edge filter and a learned weight both multiply numbers. Follow the gradients and the index map to see what is shared and what is fitted.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{One fixed filter, three image patches}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright For the displayed patches, the filter adds the top row and subtracts the bottom row. A polarity reversal flips the sign; transposing the first patch gives zero.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-images-as-arrays}
 \begin{frame}[t,fragile,label=slide-images-as-arrays]{Images as arrays}
 \[
@@ -80,10 +114,10 @@ Let $D=(p-y)/n$. Then
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-local-cross-correlation}
 \begin{frame}[label=slide-filters-panel-1]{Vertical stripe: directional filter responses}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/filters-vertical.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/filters-vertical.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-local-cross-correlation}
 \begin{frame}[label=slide-filters-panel-2]{Horizontal stripe: directional filter responses}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/filters-horizontal.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/filters-horizontal.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-backpropagation}
 \begin{frame}[t,fragile,label=slide-a-finite-difference-gradient-check]{A finite-difference gradient check}
 For a parameter coordinate $\theta_j$,
@@ -131,7 +165,7 @@ For a signed edge filter, these operations therefore treat opposite edge orienta
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-baselines-and-generalization}
 \begin{frame}[label=slide-learning-and-baselines-figure]{Learning and baselines}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/learning-and-baselines.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/learning-and-baselines.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-local-cross-correlation}
 \begin{frame}[t,fragile,label=slide-parameter-sharing]{Parameter sharing}
 The same $3\times3$ coefficients act at every valid image position.
@@ -152,5 +186,25 @@ A higher-capacity model is useful only if it improves the relevant task.
 A test set drawn from the same generator checks interpolation within that experiment.
 \pause{}
 A changed generator tests a different claim. Specify which image transformations and noise changes are included before evaluating robustness.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item Take a 2\ensuremath{\times}2 patch [[1,1],[0,0]] and filter [[1,1],[\ensuremath{\mathchar"2200}1,\ensuremath{\mathchar"2200}1]]. Cross-correlation without flipping gives response 2. The transpose patch [[1,0],[1,0]] gives response 0.\medskip \item For an 8\ensuremath{\times}8 image, this 2\ensuremath{\times}2 unit-stride valid filter yields a 7\ensuremath{\times}7 map with the same four coefficients shared at all 49 sites.\medskip \item For logit z = w\ensuremath{\cdot}x + b and binary loss, take z = 0 and y = 1. Its derivative with respect to z is 0.5\ensuremath{\mathchar"2200}1 = \ensuremath{\mathchar"2200}0.5. If x\_j = 2, the corresponding w\_j derivative is \ensuremath{\mathchar"2200}1.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large Compute the cross-correlation response on [[0,0],[1,1]]. If class evidence depends on orientation but not contrast polarity, propose a simple feature and one check.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-workshop]{Computer workshop}
+\vspace{.20cm}\StudioKicker{COMPUTER WORKSHOP} Compute one response with slices and with nested loops, verify output dimensions, and compare analytical and centered finite-difference gradients. Evaluate one held-out stripe polarity or position without adapting to those same examples.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} Response is \ensuremath{\mathchar"2200}2. The absolute response treats both horizontal-edge polarities alike; test that the transposed patch still produces zero for this filter.\par\bigskip\StudioKicker{WATCH FOR} Convolution convention flips a kernel, while spatial cross-correlation here does not. A finite-difference gradient check validates one local implementation, not generalization.
 \end{frame}
 \end{document}

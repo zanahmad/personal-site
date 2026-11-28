@@ -23,12 +23,46 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Computational Cardiology\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Surrogate error, amortized cost and training-step bias},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{F0F3F7}\definecolor{accent}{HTML}{82DBC9}\definecolor{pale}{HTML}{202F48}\definecolor{gold}{HTML}{F1C889}\definecolor{board}{HTML}{122038}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\draw[step=.48cm,accent!7!board,line width=.25pt] (current page.south west) grid (current page.north east);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Computational Cardiology \quad Lecture 19}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Surrogate error, amortized cost and training-step bias}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Fall 2024}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large When is a cheaper model actually cheaper once setup is counted?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{When the faster method pays off}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright Setup puts the surrogate above the reference at small query counts. The two costs tie at 20 queries.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-reference-error-and-approximation-error}
 \begin{frame}[t,fragile,label=slide-three-solutions-in-an-error-budget]{Three solutions in an error budget}
 \[\|u_{sur}-u\|\le\|u_{sur}-u_{ref}\|+\|u_{ref}-u\|.\]\pause{} Surrogate agreement and reference accuracy are separate terms.
@@ -55,10 +89,10 @@ A basis constructed for each geometry is a recurring cost when geometries change
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-matched-timing-and-accuracy-comparisons}
 \begin{frame}[label=slide-a-cost-error-comparison-panel-1]{Measured CPU cost}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/cost-error-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/cost-error-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-matched-timing-and-accuracy-comparisons}
 \begin{frame}[label=slide-a-cost-error-comparison-panel-2]{Error against analytic truth}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/cost-error-panel-2.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/cost-error-panel-2.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-matched-timing-and-accuracy-comparisons}
 \begin{frame}[t,fragile,label=slide-a-cost-error-comparison]{A cost--error comparison}
 Compare admissible pairs $(C,E)$ rather than cost alone.\pause{} On the heat fixture, analytic spectral evolution is a competing baseline.
@@ -81,10 +115,10 @@ Compare admissible pairs $(C,E)$ rather than cost alone.\pause{} On the heat fix
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-training-resolution-and-inference-resolution}
 \begin{frame}[label=slide-refine-inference-while-holding-the-fit-fixed-panel-1]{A step-coupled fitted generator}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/learned-step-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/learned-step-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-training-resolution-and-inference-resolution}
 \begin{frame}[label=slide-refine-inference-while-holding-the-fit-fixed-panel-2]{Smaller steps need not help}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/learned-step-panel-2.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/learned-step-panel-2.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-training-resolution-and-inference-resolution}
 \begin{frame}[t,fragile,label=slide-refine-inference-while-holding-the-fit-fixed]{Refine inference while holding the fit fixed}
 \[(1+ha_\Delta)^{T/h}\longrightarrow e^{Ta_\Delta}\quad(h\to0).\]\pause{} The limit solves the learned equation more accurately.
@@ -100,5 +134,25 @@ For $\lambda=2$, $\Delta=.1$, $T=.5$,\[e^{Ta_\Delta}\approx.403998,\qquad e^{-\l
 \renewcommand{\notestarget}{notes.pdf\#note-the-domain-of-a-computational-replacement-claim}
 \begin{frame}[t,fragile,label=slide-an-admissible-computational-replacement]{An admissible computational replacement}
 The surrogate must meet the stated error tolerance over the intended input regime and query workload.\pause{} Lower per-query cost alone does not establish that claim.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item If the reference is 0.80 s per run, a surrogate 0.05 s per run and setup 15 s, then 15+0.05N<0.80N only at N>20. Twenty runs tie; twenty-one save time.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large If a geometry change requires 9 s additional setup, recompute the strictly cheaper count and say what test still matters beyond runtime.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-workshop]{Computer workshop}
+\vspace{.20cm}\StudioKicker{COMPUTER WORKSHOP} Deliverable: Build a cost-versus-error table for a realistic query budget. Before coding: Decide whether setup changes for new geometries, and write the break-even equation before timing runs. Run: Estimate per-query and setup cost separately. For the scalar fit, hold the fitted generator fixed while refining inference steps and compare to analytic truth.\par\bigskip\StudioKicker{WHAT TO CHECK} Smaller inference steps can converge to the wrong continuous generator when training identified a step-coupled rate. Fast does not mean acceptable.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} 24/0.75=32 is a tie; at least 33 uses. Check that error is acceptable against a suitable reference or independent truth.\par\bigskip\StudioKicker{WATCH FOR} Do not conflate lower step error in inference with retraining a step-dependent fitted generator.
 \end{frame}
 \end{document}

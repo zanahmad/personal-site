@@ -23,22 +23,56 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Computational Cardiology\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Field errors, conserved moments and correlation invariance},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{F0F3F7}\definecolor{accent}{HTML}{82DBC9}\definecolor{pale}{HTML}{202F48}\definecolor{gold}{HTML}{F1C889}\definecolor{board}{HTML}{122038}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\draw[step=.48cm,accent!7!board,line width=.25pt] (current page.south west) grid (current page.north east);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Computational Cardiology \quad Lecture 20}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Field errors, conserved moments and correlation invariance}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Fall 2024}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large Can a forecast have perfect field correlation and still fail both conservation and absolute accuracy?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{Three views of one field}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright The three nonconstant series have the same Pearson pattern agreement, yet differ in means or RMS errors.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-equations-and-observables-in-a-scientific-argument}
 \begin{frame}[t,fragile,label=slide-an-observable-selects-part-of-a-solution]{An observable selects part of a solution}
 Mean flow, total volume, arrival time and correlation summarize different features.\pause{} Agreement in one does not determine the complete state or field.
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-field-error-and-aggregate-summaries}
 \begin{frame}[label=slide-two-explicit-candidate-fields-panel-1]{A field metric sees both failures}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/evidence-audit-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/evidence-audit-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-field-error-and-aggregate-summaries}
 \begin{frame}[label=slide-two-explicit-candidate-fields-panel-2]{Correlation can miss a bias}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/evidence-audit-panel-2.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/evidence-audit-panel-2.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-field-error-and-aggregate-summaries}
 \begin{frame}[t,fragile,label=slide-two-explicit-candidate-fields]{Two explicit candidate fields}
 \[p_{bias}(x,t)=u(x,t)+.2,\qquad p_{mean}(x,t)=\overline u(t).\]\pause{} The exact sealed heat trajectory supplies a common reference.
@@ -77,10 +111,10 @@ If $p_i=\bar y$ for every $i$, its mean is correct but its centered norm is zero
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-conservation-and-prescribed-initial-data}
 \begin{frame}[label=slide-conservation-relative-to-the-initial-prediction-panel-1]{Three different field claims}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/field-and-moment-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/field-and-moment-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-conservation-and-prescribed-initial-data}
 \begin{frame}[label=slide-conservation-relative-to-the-initial-prediction-panel-2]{Conserved does not mean correct}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/field-and-moment-panel-2.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/field-and-moment-panel-2.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-conservation-and-prescribed-initial-data}
 \begin{frame}[t,fragile,label=slide-conservation-relative-to-the-initial-prediction]{Conservation relative to the initial prediction}
 \[r_{drift}(t)=\overline p(t)-\overline p(0).\]\pause{} An offset candidate can have zero drift throughout the trajectory.
@@ -100,5 +134,25 @@ A mean constraint controls one component of the field error.\pause{} Every nonco
 \renewcommand{\notestarget}{notes.pdf\#note-synthesis-across-models-and-representations}
 \begin{frame}[t,fragile,label=slide-a-precise-synthesis]{A precise synthesis}
 Conservation constrains balances; alignment constrains allowed pose; arrival times constrain events; field norms constrain amplitudes.\pause{} The mathematical claim should match the observable actually established.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item For truth (1,2,3) and prediction (4,6,8)=2 truth+2, Pearson r is 1, but mean is 6 rather than 2 and RMS error \ensuremath{\surd}((9+16+25)/3)\ensuremath{\approx}4.08.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large For prediction (0,2,4), find mean, correlation, and RMS error versus (1,2,3). Which check detects the remaining error?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-workshop]{Computer workshop}
+\vspace{.20cm}\StudioKicker{COMPUTER WORKSHOP} Deliverable: Design a three-column acceptance test for a field prediction. Before coding: Predict which metrics would spot a global offset, rescaling, or local spatial error before opening a plot. Run: Use a mean test for prescribed mass, Pearson correlation for pattern, and RMS for error magnitude on synthetic candidates. State the constant-field convention.\par\bigskip\StudioKicker{WHAT TO CHECK} Pearson correlation is undefined for a constant reference or prediction. A model may conserve its own wrong initial mean and still fail the prescribed problem.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} Mean 2, correlation 1, RMS \ensuremath{\surd}(2/3)\ensuremath{\approx}0.816. Absolute error detects the overscaled deviations around the correct mean.\par\bigskip\StudioKicker{WATCH FOR} A well-matched mean and perfect positive correlation do not imply the field is right pointwise.
 \end{frame}
 \end{document}

@@ -23,12 +23,46 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Scientific Computing in Python\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Least squares, principal components, and clustering},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{F8EBDC}\definecolor{accent}{HTML}{F6BC74}\definecolor{pale}{HTML}{3F3228}\definecolor{gold}{HTML}{D8D69B}\definecolor{board}{HTML}{2B2520}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\fill[gold!30!board] (current page.south west) rectangle ([xshift=.075cm]current page.north west);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Scientific Computing in Python \quad Lecture 5}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Least squares, principal components, and clustering}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Winter 2026}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large The same array can be used to predict a response, compress predictors, or group observations. Which problem calls for which loss?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{One array, three different objectives}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright Use three distinct marks: vertical residual, orthogonal projection segment, and labeled centroid.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-linear-least-squares}
 \begin{frame}[t,fragile,label=slide-linear-least-squares]{Linear least squares}
 \[
@@ -81,7 +115,7 @@ The leading eigenvector supplies the first principal direction.
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-linear-least-squares}
 \begin{frame}[label=slide-fitted-response-and-held-out-residuals-figure]{Fitted response and held-out residuals}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{regression-and-residuals.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{regression-and-residuals.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-principal-component-directions}
 \begin{frame}[t,fragile,label=slide-projection-and-reconstruction]{Projection and reconstruction}
 \[
@@ -119,7 +153,7 @@ c_i=\arg\min_k\|x_i-\mu_k\|_2^2,\qquad
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-scaling-and-distance}
 \begin{frame}[label=slide-effect-of-feature-units-figure]{Effect of feature units}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{scale-projection-groups.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{scale-projection-groups.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-the-k-means-objective}
 \begin{frame}[t,fragile,label=slide-group-labels]{Group labels}
 Permuting the center labels leaves the objective unchanged.
@@ -142,5 +176,25 @@ y_pred = A_test @ beta
 rmse = np.sqrt(np.mean((y_test-y_pred)**2))
 \end{verbatim}
 No test response enters the coefficient solve.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item Fit y on x using training points (0,1), (1,3), and (2,5). Least squares gives yhat = 1 + 2x; at the held-out (3,8), residual y \ensuremath{\mathchar"2200} yhat is 1.\medskip \item To see PCA without a response, take centered predictor points (\ensuremath{\mathchar"2200}2,\ensuremath{\mathchar"2200}1), (0,0), (2,1). They lie on the unit direction (2,1)/sqrt(5), so projection onto that axis has zero reconstruction error.\medskip \item To see clustering, initialize centroids \ensuremath{\mathchar"2200}2 and 2 for one-dimensional values [\ensuremath{\mathchar"2200}2, \ensuremath{\mathchar"2200}1, 2, 4]. Assign by distance, then recompute means \ensuremath{\mathchar"2200}1.5 and 3.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large Repeat the clustering with 0 appended. State a tie rule, perform one assignment/update, and report why numeric cluster labels are arbitrary.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-workshop]{Computer workshop}
+\vspace{.20cm}\StudioKicker{COMPUTER WORKSHOP} Run one demo for each objective. Multiply a predictor by 100, then contrast raw and standardized PCA or distance clustering. Fit the scaler exclusively on the training rows when a held-out evaluation is involved.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} With ties assigned to the left center, the clusters are [\ensuremath{\mathchar"2200}2, \ensuremath{\mathchar"2200}1, 0] and [2, 4], hence new means \ensuremath{\mathchar"2200}1 and 3. Swapping labels preserves the partition.\par\bigskip\StudioKicker{WATCH FOR} Preprocessing must be fit on training data when you plan to evaluate generalization; a PCA coordinate or cluster ID is not a measured class.
 \end{frame}
 \end{document}

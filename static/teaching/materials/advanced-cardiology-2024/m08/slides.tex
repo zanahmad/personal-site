@@ -23,12 +23,46 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Computational Cardiology\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Streamfunctions on a mapped chamber domain},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{F0F3F7}\definecolor{accent}{HTML}{82DBC9}\definecolor{pale}{HTML}{202F48}\definecolor{gold}{HTML}{F1C889}\definecolor{board}{HTML}{122038}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\draw[step=.48cm,accent!7!board,line width=.25pt] (current page.south west) grid (current page.north east);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Computational Cardiology \quad Lecture 8}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Streamfunctions on a mapped chamber domain}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Fall 2024}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large Do inlet and outlet flows tell you whether fluid circulates inside?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{Same port flow, different interior}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright The pointwise profiles differ, but their areas under the curves, and therefore net cross-section fluxes, coincide.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-prescribed-kinematics-and-the-unresolved-momentum-balance}
 \begin{frame}[t,fragile,label=slide-incompressibility-as-a-kinematic-constraint]{Incompressibility as a kinematic constraint}
 \[\nabla\cdot\boldsymbol u=0.\]\pause{} A streamfunction enforces this constraint without supplying a momentum equation or pressure field.
@@ -55,10 +89,10 @@ Zan Ahmad\par\smallskip
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-streamfunction-construction-in-mapped-coordinates}
 \begin{frame}[label=slide-the-physical-velocity-panel-1]{A: through-flow $\alpha$ =\allowbreak{} 0}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/synthetic-chamber-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/synthetic-chamber-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-streamfunction-construction-in-mapped-coordinates}
 \begin{frame}[label=slide-the-physical-velocity-panel-2]{B: circulation $\alpha$ =\allowbreak{} 24}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/synthetic-chamber-panel-2.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/synthetic-chamber-panel-2.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-streamfunction-construction-in-mapped-coordinates}
 \begin{frame}[t,fragile,label=slide-the-physical-velocity]{The physical velocity}
 \[u=\frac{\psi_\eta}{H},\qquad v=-\psi_x+\frac{\eta H^{\prime}}H\psi_\eta.\]\pause{} Omitting the map term changes the field.
@@ -77,10 +111,10 @@ Zan Ahmad\par\smallskip
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-cell-fluxes-and-derivative-reconstruction}
 \begin{frame}[label=slide-sampled-derivatives-form-a-different-calculation-panel-1]{Derivative refinement}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/chamber-verification-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/chamber-verification-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-cell-fluxes-and-derivative-reconstruction}
 \begin{frame}[label=slide-sampled-derivatives-form-a-different-calculation-panel-2]{Input sensitivity}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/chamber-verification-panel-2.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/chamber-verification-panel-2.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-cell-fluxes-and-derivative-reconstruction}
 \begin{frame}[t,fragile,label=slide-sampled-derivatives-form-a-different-calculation]{Sampled derivatives form a different calculation}
 \[\nabla\cdot u=u_x|_\eta-\frac{\eta H^{\prime}}H u_\eta+\frac1H v_\eta.\]\pause{} Derivative reconstruction has a mesh error even when corner fluxes cancel exactly.
@@ -102,5 +136,25 @@ Here $\mathcal Q(\psi)=\psi(x,H(x))-\psi(x,0)$ is flux per unit width; total flo
 \renewcommand{\notestarget}{notes.pdf\#note-prescribed-kinematics-and-the-unresolved-momentum-balance}
 \begin{frame}[t,fragile,label=slide-the-missing-dynamical-constraint]{The missing dynamical constraint}
 A viscous-flow calculation also requires pressure, acceleration, stress and compatible forcing or boundary data.\pause{} The streamfunction fixture supplies exact kinematics, not a solved atrial CFD model.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item With u=\ensuremath{\partial}\ensuremath{\psi}/\ensuremath{\partial}y and \ensuremath{\psi}=0 on the bottom wall and \ensuremath{\psi}=6 on the top wall, cross-section flux is 6 per unit depth. Add any smooth perturbation zero on both walls: the flux is unchanged though its derivative can change the interior velocity.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large On y in [0,1], compare \ensuremath{\psi}=6y and \ensuremath{\psi}=6y+3y(1-y). Calculate u at y=0.25 and net flux for each.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-workshop]{Computer workshop}
+\vspace{.20cm}\StudioKicker{COMPUTER WORKSHOP} Deliverable: Build two velocity plots that give the same measured flow. Before coding: Predict what happens to net flux when the streamfunction perturbation is zero on both side walls. Predict one local velocity change. Run: Plot velocity vectors for positive and zero perturbation. At two cross-sections, compare integrated normal flow and an interior sample, using physical coordinates.\par\bigskip\StudioKicker{WHAT TO CHECK} Flux is a boundary difference; one bulk observation may not distinguish recirculation. Numerically sampled derivative discrepancies do not invalidate the analytic identity.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} At y=0.25, u is 6 and 7.5, respectively; both integrated fluxes are 6.\par\bigskip\StudioKicker{WATCH FOR} A streamfunction can satisfy incompressibility and boundary flux while still failing the momentum equations.
 \end{frame}
 \end{document}

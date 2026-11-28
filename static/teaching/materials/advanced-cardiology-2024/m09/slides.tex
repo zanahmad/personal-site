@@ -23,12 +23,46 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Computational Cardiology\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Membrane current balance and voltage-dependent gates},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{F0F3F7}\definecolor{accent}{HTML}{82DBC9}\definecolor{pale}{HTML}{202F48}\definecolor{gold}{HTML}{F1C889}\definecolor{board}{HTML}{122038}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\draw[step=.48cm,accent!7!board,line width=.25pt] (current page.south west) grid (current page.north east);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Computational Cardiology \quad Lecture 9}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Membrane current balance and voltage-dependent gates}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Fall 2024}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large How can a time step preserve an admissible gate fraction without clipping?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{One fixed-voltage step}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright The exact frozen-rate gate stays within bounds; the illustration connects the start and a single Euler update outside the admissible interval.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-charge-balance-signs-and-current-densities}
 \begin{frame}[t,fragile,label=slide-membrane-charge-balance]{Membrane charge balance}
 \[C\dot V=I_{\rm stim}-\sum_jg_j(V-E_j).\]\pause{} Outward ionic current is positive; applied inward current is positive.
@@ -39,10 +73,10 @@ Zan Ahmad\par\smallskip
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-conductances-and-gate-relaxation}
 \begin{frame}[label=slide-voltage-driving-forces-and-conductances-panel-1]{Equal-duration neuronal pulses}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/neuronal-cell-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/neuronal-cell-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-conductances-and-gate-relaxation}
 \begin{frame}[label=slide-voltage-driving-forces-and-conductances-panel-2]{Bounded gate fractions}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/neuronal-cell-panel-2.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/neuronal-cell-panel-2.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-conductances-and-gate-relaxation}
 \begin{frame}[t,fragile,label=slide-voltage-driving-forces-and-conductances]{Voltage driving forces and conductances}
 \[g_{Na}=120m^3h,\qquad g_K=36n^4,\qquad g_L=.3.\]\pause{}\[(E_{Na},E_K,E_L)=(45,-82,-59)\ \mathrm{mV}.\]
@@ -77,10 +111,10 @@ If $\alpha_s=\beta_s=0$, then $\dot s=0$ and $s^{n+1}=s^n$.\pause{} No equilibri
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-exponential-gate-and-voltage-substeps}
 \begin{frame}[label=slide-an-exact-frozen-conductance-voltage-step-panel-1]{First-order coupled error}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/gate-and-time-checks-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/gate-and-time-checks-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-exponential-gate-and-voltage-substeps}
 \begin{frame}[label=slide-an-exact-frozen-conductance-voltage-step-panel-2]{Frozen-rate gate check}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/gate-and-time-checks-panel-2.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/gate-and-time-checks-panel-2.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-exponential-gate-and-voltage-substeps}
 \begin{frame}[t,fragile,label=slide-an-exact-frozen-conductance-voltage-step]{An exact frozen-conductance voltage step}
 \[V^{n+1}=V_\infty+(V^n-V_\infty)e^{-G\Delta t/C}.\]\pause{} The two exact substeps form a first-order coupled method.
@@ -100,5 +134,25 @@ Pulse amplitude, duration, initial voltage and initial gates jointly determine t
 \renewcommand{\notestarget}{notes.pdf\#note-neuronal-and-reduced-cardiac-model-identities}
 \begin{frame}[t,fragile,label=slide-model-identity]{Model identity}
 These neuronal kinetics describe a specific $V,m,h,n$ system.\pause{} A reduced cardiac model changes both the variables and the equations; it is not obtained by relabeling a neuronal trace.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item At frozen voltage with \ensuremath{\alpha}=2 and \ensuremath{\beta}=3 per second, the steady fraction is 0.4 and time constant 0.2 s. Starting at 0 with a 0.2 s step gives 0.4(1-e\ensuremath{{}^{-1}})\ensuremath{\approx}0.253.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large Start at 1 with the same rates and time step. Compare a frozen-voltage result with Euler using a 0.5 s step.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-workshop]{Computer workshop}
+\vspace{.20cm}\StudioKicker{COMPUTER WORKSHOP} Deliverable: Stress-test a gating update without modifying the voltage trace. Before coding: Predict the effect of doubling the step on the exact scalar update versus Euler under held rates. Run: Start near both ends of [0,1]. Compare scalar gate updates for two step sizes; then run the coupled model to see what was not tested by frozen voltage.\par\bigskip\StudioKicker{WHAT TO CHECK} The exact frozen-rate gate is a convex combination of initial gate and equilibrium. Even with bounded gates, coupling and excitation errors can remain.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} Exact at 0.2 s is 0.4+0.6e\ensuremath{{}^{-1}}\ensuremath{\approx}0.621. Euler at 0.5 s gives 1-1.5=-0.5, outside [0,1].\par\bigskip\StudioKicker{WATCH FOR} An exact substep at frozen voltage does not make the coupled voltage--gate algorithm exact.
 \end{frame}
 \end{document}

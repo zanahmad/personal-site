@@ -23,12 +23,46 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Scientific Computing in Python\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Python and sampled measurements},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{F8EBDC}\definecolor{accent}{HTML}{F6BC74}\definecolor{pale}{HTML}{3F3228}\definecolor{gold}{HTML}{D8D69B}\definecolor{board}{HTML}{2B2520}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\fill[gold!30!board] (current page.south west) rectangle ([xshift=.075cm]current page.north west);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Scientific Computing in Python \quad Lecture 1}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Python and sampled measurements}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Winter 2026}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large A temperature logger reports a drop of 12. Is that a rapid change? The answer depends on units, elapsed time, and which samples we compare.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{Three observations, two local rates}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright Use equally scaled time, not equally spaced points; the first drop has the steeper secant.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-values-and-assignment}
 \begin{frame}[t,fragile,label=slide-values-and-assignment]{Values and assignment}
 \begin{verbatim}
@@ -84,7 +118,7 @@ t_{\rm min}=\frac{t_{\rm s}}{60},\qquad T_K=T_C+273.15.
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-paired-observations}
 \begin{frame}[label=slide-the-sampled-temperature-record-figure]{The sampled temperature record}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/temperature-record.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/temperature-record.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-units-and-affine-changes-of-scale}
 \begin{frame}[t,fragile,label=slide-the-same-change-in-two-units]{The same change in two units}
 \[
@@ -130,7 +164,7 @@ A useful comparison has the form
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-units-and-affine-changes-of-scale}
 \begin{frame}[label=slide-celsius-and-kelvin-figure]{Celsius and kelvin}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{temperature-scales.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{temperature-scales.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-floating-point-arithmetic}
 \begin{frame}[t,fragile,label=slide-scale-in-an-error-tolerance]{Scale in an error tolerance}
 The absolute term controls comparisons near zero. The relative term scales with the reference magnitude.
@@ -155,5 +189,25 @@ g(t)=c\prod_{i=0}^{4}(t-t_i)
 vanishes at all five sample times.
 \pause{}
 Additional assumptions are required to infer behavior between observations.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item Take the paired observations (0 s, 48 \ensuremath{{}^{\circ}}C), (60 s, 42 \ensuremath{{}^{\circ}}C), and (180 s, 36 \ensuremath{{}^{\circ}}C). Subtract the endpoints: the change is \ensuremath{\mathchar"2200}12 \ensuremath{{}^{\circ}}C over 180 s.\medskip \item Divide to get \ensuremath{\mathchar"2200}1/15 \ensuremath{{}^{\circ}}C/s, or \ensuremath{\mathchar"2200}4 \ensuremath{{}^{\circ}}C/min. The two rates describe the same change; adding 273.15 to each temperature does not affect the difference.\medskip \item Now trace dT = T[-1] - T[0]. If T[0] is later edited to 50, dT remains \ensuremath{\mathchar"2200}12 until the calculation runs again; the new result is \ensuremath{\mathchar"2200}14.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large Compute both interval rates by hand before coding. Put a labeled gap at the middle observation if it is missing, then explain what change can still be computed.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-workshop]{Computer workshop}
+\vspace{.20cm}\StudioKicker{COMPUTER WORKSHOP} In the starter notebook, store times in seconds and temperatures in Celsius; plot markers before lines. Convert the axes to minutes and kelvin, recalculate both local rates, change the first sample, and use a clean rerun to explain what needs recomputing.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} The interval rates are \ensuremath{\mathchar"2200}6 \ensuremath{{}^{\circ}}C/min and \ensuremath{\mathchar"2200}3 \ensuremath{{}^{\circ}}C/min. With the middle value missing, the endpoint average is still \ensuremath{\mathchar"2200}4 \ensuremath{{}^{\circ}}C/min; neither adjacent rate is supported.\par\bigskip\StudioKicker{WATCH FOR} Relabeling an axis without converting its numbers silently changes the physical claim. Re-run from a fresh kernel to catch stale assignments.
 \end{frame}
 \end{document}

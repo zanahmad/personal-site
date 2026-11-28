@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{24313B}\definecolor{accent}{HTML}{145563}\definecolor{pale}{HTML}{F6FAFC}\definecolor{gold}{HTML}{69501C}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Computational Cardiology\hfill Lecture 15}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Repeated observations, group leakage and predictive baselines\par}\medskip
@@ -171,4 +181,6 @@ scikit-learn, Cross-validation: evaluating estimator performance. Sections 3.1.2
 
 \url{https://scikit-learn.org/stable/modules/cross_validation.html}
 \end{minipage}\par\medskip
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}What would a classifier learn if training and testing each contained visits from the same patients?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}Split the group, not the row}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small Keep all repeated observations from each patient in a single partition when evaluating new-patient prediction.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item A test set has 30 positives and 10 negatives. Always positive predicts 75 percent accuracy, but sensitivity 1 and specificity 0 give balanced accuracy 0.5. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}A model gets 24/30 positives and 8/10 negatives right. Find accuracy and balanced accuracy; decide how to split repeated patient measurements for new-patient evaluation.\StudioNote{NOTEBOOK LAB}Deliverable: Perform a leakage audit with three data partitions. Before coding: Predict which baseline benefits most if patient-specific repeated rows leak into testing, before checking the data. Run: Hold evaluation cases fixed when comparing the two training situations. Report majority baseline, logistic score, and neighbor score with ordinary and balanced accuracy.\StudioNote{WORKSHOP CHECK}An improvement under seen-group contamination can reflect recognition. Report the legal grouping rule and keep standardization training-only.\StudioNote{SOLUTION}Both metrics are 0.8. Assign entire patients to train, validation and test; fit preprocessing on training data only.\StudioNote{CHECK YOUR REASONING}A row split can leak identity even if no exact row is duplicated.
 \end{document}

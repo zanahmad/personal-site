@@ -23,12 +23,46 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Computational Cardiology\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={A reduced cardiac reaction--diffusion wave},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{F0F3F7}\definecolor{accent}{HTML}{82DBC9}\definecolor{pale}{HTML}{202F48}\definecolor{gold}{HTML}{F1C889}\definecolor{board}{HTML}{122038}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\draw[step=.48cm,accent!7!board,line width=.25pt] (current page.south west) grid (current page.north east);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Computational Cardiology \quad Lecture 10}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} A reduced cardiac reaction--diffusion wave}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Fall 2024}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large What does a measured conduction speed depend on besides distance?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{Read a traveling front twice}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright The front is timed at the same voltage threshold at two fixed physical sensors.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-the-scaled-cardiac-reaction-system}
 \begin{frame}[t,fragile,label=slide-a-scaled-cardiac-reaction-system]{A scaled cardiac reaction system}
 \[v_t=\frac{hv^2(1-v)}{\tau_{in}}-\frac v{\tau_{out}}+I+Dv_{xx}.\]\pause{} $v,h$ are dimensionless; time is ms and distance is cm.
@@ -67,10 +101,10 @@ Below threshold, $h^*=1+(h^n-1)e^{-\Delta t/\tau_{open}}$.\pause{} Above thresho
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-a-fixed-physical-stimulus-and-sensor-geometry}
 \begin{frame}[label=slide-a-fixed-spatial-source-panel-1]{Reduced cardiac front}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/cardiac-wave-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/cardiac-wave-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-a-fixed-physical-stimulus-and-sensor-geometry}
 \begin{frame}[label=slide-a-fixed-spatial-source-panel-2]{Two physical sensors}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/cardiac-wave-panel-2.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/cardiac-wave-panel-2.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-a-fixed-physical-stimulus-and-sensor-geometry}
 \begin{frame}[t,fragile,label=slide-a-fixed-spatial-source]{A fixed spatial source}
 \[I_i=I_0\frac{|K_i\cap[0,\ell_s]|}{\Delta x}.\]\pause{} Fractional overlap preserves the source width under mesh refinement.
@@ -89,10 +123,10 @@ Below threshold, $h^*=1+(h^n-1)e^{-\Delta t/\tau_{open}}$.\pause{} Above thresho
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-component-analysis-and-coupled-refinement}
 \begin{frame}[label=slide-timing-error-propagates-into-speed-panel-1]{Refine space}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/wave-refinement-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/wave-refinement-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-component-analysis-and-coupled-refinement}
 \begin{frame}[label=slide-timing-error-propagates-into-speed-panel-2]{Refine time}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/wave-refinement-panel-2.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/wave-refinement-panel-2.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-component-analysis-and-coupled-refinement}
 \begin{frame}[t,fragile,label=slide-timing-error-propagates-into-speed]{Timing error propagates into speed}
 \[\frac{\delta c}{c}\simeq-\frac{\delta\Delta t_s}{\Delta t_s}\] for fixed sensor separation.\pause{} Spatial and temporal refinement must retain the same stimulus and sensor definitions.
@@ -100,5 +134,25 @@ Below threshold, $h^*=1+(h^n-1)e^{-\Delta t/\tau_{open}}$.\pause{} Above thresho
 \renewcommand{\notestarget}{notes.pdf\#note-component-analysis-and-coupled-refinement}
 \begin{frame}[t,fragile,label=slide-scope-of-the-propagation-result]{Scope of the propagation result}
 The homogeneous sealed strand omits anisotropy, branching and extracellular potential.\pause{} Bounded states and a plausible speed do not establish a tissue-specific physiological calibration.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item Upward crossings at 20 and 44 ms at sensors 12 mm apart give speed 12/24=0.5 mm/ms. Delaying the second crossing by 2 ms lowers the estimate to 0.462 mm/ms.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large At a sensor, values are 0.30 at 42 ms and 0.70 at 44 ms. With threshold 0.50, interpolate the crossing; pair it with 20 ms at the first sensor, 12 mm away.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-workshop]{Computer workshop}
+\vspace{.20cm}\StudioKicker{COMPUTER WORKSHOP} Deliverable: Measure speed reproducibly on two numerical resolutions. Before coding: Mark fixed source support and sensor coordinates on a schematic; predict what a late second crossing does to speed. Run: Run a time refinement, then a separate spatial refinement. Keep sensor coordinates, crossing threshold, and physical source fixed; tabulate arrival times before speed.\par\bigskip\StudioKicker{WHAT TO CHECK} Later second crossing at fixed first crossing lowers the measured speed. Separate threshold/sampling sensitivity from changes caused by moving the stimulation or sensors.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} Second crossing 43 ms, so speed is 12/23\ensuremath{\approx}0.522 mm/ms.\par\bigskip\StudioKicker{WATCH FOR} Do not change the physical source, sensor locations or threshold when comparing numerical grids.
 \end{frame}
 \end{document}

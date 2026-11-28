@@ -23,19 +23,53 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Mathematical Modeling\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Finite-population genetics: inheritance, drift, and fixation},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{25382C}\definecolor{accent}{HTML}{246D62}\definecolor{pale}{HTML}{EDE7D6}\definecolor{gold}{HTML}{A04E34}\definecolor{board}{HTML}{F8F1E4}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\draw[gold!33!board,line width=.4pt] ([xshift=.48cm]current page.south west)--([xshift=.48cm]current page.north west);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Mathematical Modeling \quad Lecture 7}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Finite-population genetics: inheritance, drift, and fixation}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Fall 2024}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large If neutral allele frequency has the same average generation after generation, how can alleles disappear?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{Same average, different one-step spread}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright The larger population yields a narrower next-generation distribution. Divide each probability mass by its frequency-grid spacing so the two grids can be compared on a common density scale.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-allele-counts-and-genotype-frequencies}
 \begin{frame}[t,fragile,label=slide-diploid-accounting]{Diploid accounting}
 \[n_{AA}+n_{AB}+n_{BB}=N,\qquad p=\frac{2n_{AA}+n_{AB}}{2N}.\]\pause{} Every heterozygote contributes one $A$ copy and one $B$ copy.
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-random-pairing-and-hardy-weinberg-probabilities}
 \begin{frame}[label=slide-independent-gamete-pairing-figure]{Independent gamete pairing}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{genotype-probabilities.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{genotype-probabilities.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-random-pairing-and-hardy-weinberg-probabilities}
 \begin{frame}[t,fragile,label=slide-independent-gamete-pairing]{Independent gamete pairing}
 \[\Pr(AA)=p^2,\quad \Pr(AB)=2p(1-p),\quad\Pr(BB)=(1-p)^2.\]\pause{} The heterozygote combines two ordered outcomes.
@@ -70,7 +104,7 @@ At $p=0.30$:\[\sigma_{25}=\sqrt{0.21/50}\simeq0.06481,\qquad\sigma_{250}=\sqrt{0
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-conditional-moments-and-accumulation-of-drift}
 \begin{frame}[label=slide-a-constant-ensemble-mean-figure]{A constant ensemble mean}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{neutral-drift.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{neutral-drift.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-conditional-moments-and-accumulation-of-drift}
 \begin{frame}[t,fragile,label=slide-a-constant-ensemble-mean]{A constant ensemble mean}
 \[\mathbb E[p_{n+1}]=\mathbb E[\mathbb E[p_{n+1}\mid p_n]]=\mathbb E[p_n]=p_0.\]\pause{} The plotted dashed line is $p_0$, not the mean of eight displayed runs.
@@ -98,5 +132,20 @@ Check integer counts, the $1/(2N)$ frequency grid, bounds, and absorbing states.
 \renewcommand{\notestarget}{notes.pdf\#note-simulation-reproducibility-and-stochastic-verification}
 \begin{frame}[t,fragile,label=slide-mean-dynamics-and-individual-populations]{Mean dynamics and individual populations}
 \[p_{n+1}=p_n\] reproduces the neutral expectation but removes all sampling variation.\pause{}\par\medskip Drift, loss, and fixation require the distributional model.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item For N=10 diploids and current p=0.30, the next A-copy count is X\textasciitilde{}Binomial(20,0.30), so its mean is 6, while Var(X)=4.2.\medskip \item Frequency is X/20, with conditional mean 0.30 and standard deviation sqrt(0.0105)\ensuremath{\approx}0.102. One path is free to move even when the ensemble mean does not.\medskip \item The chance of zero copies in the very next generation is 0.70\textasciicircum{}20\ensuremath{\approx}0.00080. Once the state reaches 0 or 1, no mutation or migration means it cannot leave.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large Change only population size to N=40 at the same initial p. Compute the new one-step standard deviation, then simulate repeated paths for both N and compare spread without relying on a single realization.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} The new variance is 0.30(0.70)/80=0.002625 and the standard deviation is about 0.0512, half as large. Simulated sample means fluctuate around 0.30. The smaller population has larger typical generation-to-generation fluctuations.\par\bigskip\StudioKicker{WATCH FOR} Hardy--Weinberg genotype probabilities and the next-generation allele-count distribution describe different random objects; a neutral mean does not mean individual paths are flat.
 \end{frame}
 \end{document}

@@ -37,6 +37,6 @@
 
 Course creator and instructor: Zan Ahmad. This proposed six-lesson pathway has no confirmed 2027 meeting dates or assessment policy.
 
-[Earlier Python course and original materials](/teaching/scientific-python/)
+[Winter 2026 Python course and original materials](/teaching/scientific-python/)
 
 Historical Python background sources retain the Phillip Kerger (2023) and Zan Ahmad attributions. Technical references appear with each lecture.

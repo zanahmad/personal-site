@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{25382C}\definecolor{accent}{HTML}{246D62}\definecolor{pale}{HTML}{FEFBF3}\definecolor{gold}{HTML}{A04E34}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Mathematical Modeling\hfill Lecture 5}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Crossbridge populations: transition kinetics and mechanical force\par}\medskip
@@ -180,4 +190,6 @@ Zan Ahmad, Fall 2024 HEART syllabus. PDF pages 1--2.
 Hoppensteadt and Peskin, Modeling and Simulation in Medicine and the Life Sciences, second edition. Printed pages 171--175; PDF pages 184--188 in the supplied copy.
 
 \end{minipage}\par\medskip
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}Two muscles ultimately attach the same fraction of heads. Can one still build toward that level faster?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}Same endpoint, different relaxation}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small With both populations starting detached, the 0.25 s vertical marker cuts their traces at different occupancy.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item For attachment f=3/s and detachment g=1/s, the attached equilibrium is f/(f+g)=0.75 with a time constant of 0.25 s. \item For f=6/s and g=2/s, equilibrium remains 0.75 while the time constant halves to 0.125 s. \item Starting detached, after 0.25 s the occupancies are 0.75(1\ensuremath{\mathchar"2200}e\textasciicircum{}(\ensuremath{\mathchar"2200}1))\ensuremath{\approx}0.474 and 0.75(1\ensuremath{\mathchar"2200}e\textasciicircum{}(\ensuremath{\mathchar"2200}2))\ensuremath{\approx}0.648. Endpoints cannot distinguish the systems; time-resolved observations can. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}Find rates producing equilibrium 0.60 and a time constant of 0.20 s. Then use the notebook to construct another rate pair with the same equilibrium but a visibly different transient, and name an observation that could distinguish them.\StudioNote{SOLUTION}The rate sum is 5/s, giving f=3/s and g=2/s. Doubling both rates gives the same equilibrium and half the time constant. A sample near 0.1--0.2 s after a common reset distinguishes the two ideal traces.\StudioNote{CHECK YOUR REASONING}Do not identify equal occupancy with equal force unless the distribution of attached-head configurations, or a validated closure for it, is also specified.
 \end{document}

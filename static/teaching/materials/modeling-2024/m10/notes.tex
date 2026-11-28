@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{25382C}\definecolor{accent}{HTML}{246D62}\definecolor{pale}{HTML}{FEFBF3}\definecolor{gold}{HTML}{A04E34}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Mathematical Modeling\hfill Lecture 10}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Cable equations and propagation through a branch\par}\medskip
@@ -209,4 +219,6 @@ Zan Ahmad, Action Potential Propagation in Branched Neuronal Cables. Current rep
 Hoppensteadt and Peskin, Modeling and Simulation in Medicine and the Life Sciences, second edition. Printed page 126 and pages 313--317; supplied PDF page 139 and pages 323--327.
 
 \end{minipage}\par\medskip
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}Must an electrical signal split equally at a branch? What would unequal daughter geometry change?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}A branch is one node with unequal loads}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small At equal voltage drops and lengths, daughter current follows cross-sectional area; junction storage is a separate term.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item Take a frozen snapshot with a common junction at \ensuremath{\mathchar"2200}40 mV and both adjacent daughter nodes at \ensuremath{\mathchar"2200}60 mV. Let equal-length daughters have radii 5 and 3.5 micrometers and equal resistivity. \item At the same voltage drop, axial conductance scales as radius squared. The thin-to-wide current ratio is (3.5/5)\textasciicircum{}2=0.49; the wider daughter carries about 67\% of the total daughter outflow. \item The snapshot describes one local split. It cannot by itself determine subsequent arrival times, because voltage, ionic currents, capacitance, and loading evolve. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}Check the junction budget for inflow 3.0 nA, daughter outflows 1.6 and 0.8 nA, and total outward membrane current 0.4 nA. Then vary only one daughter radius in the supplied cable demo and record arrival at equal distances before and after a time-step refinement.\StudioNote{SOLUTION}Net charging current is 3.0\ensuremath{\mathchar"2200}1.6\ensuremath{\mathchar"2200}0.8\ensuremath{\mathchar"2200}0.4=+0.2 nA; junction voltage increases at that instant. Numerical arrival shifts should be reported with the threshold and time step, and failure to arrive should be labeled rather than imputed.\StudioNote{CHECK YOUR REASONING}Axial current is a total current across a link. A membrane current density must be multiplied by its associated surface area before entering the shared junction budget.
 \end{document}

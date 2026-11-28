@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{25382C}\definecolor{accent}{HTML}{246D62}\definecolor{pale}{HTML}{FEFBF3}\definecolor{gold}{HTML}{A04E34}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Mathematical Modeling\hfill Lecture 7}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Finite-population genetics: inheritance, drift, and fixation\par}\medskip
@@ -174,4 +184,6 @@ Zan Ahmad, Fall 2024 HEART syllabus. PDF pages 1--2.
 Hoppensteadt and Peskin, Modeling and Simulation in Medicine and the Life Sciences, second edition. Printed pages 269--276; PDF pages 280--287 in the supplied copy.
 
 \end{minipage}\par\medskip
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}If neutral allele frequency has the same average generation after generation, how can alleles disappear?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}Same average, different one-step spread}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small The larger population yields a narrower next-generation distribution. Divide each probability mass by its frequency-grid spacing so the two grids can be compared on a common density scale.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item For N=10 diploids and current p=0.30, the next A-copy count is X\textasciitilde{}Binomial(20,0.30), so its mean is 6, while Var(X)=4.2. \item Frequency is X/20, with conditional mean 0.30 and standard deviation sqrt(0.0105)\ensuremath{\approx}0.102. One path is free to move even when the ensemble mean does not. \item The chance of zero copies in the very next generation is 0.70\textasciicircum{}20\ensuremath{\approx}0.00080. Once the state reaches 0 or 1, no mutation or migration means it cannot leave. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}Change only population size to N=40 at the same initial p. Compute the new one-step standard deviation, then simulate repeated paths for both N and compare spread without relying on a single realization.\StudioNote{SOLUTION}The new variance is 0.30(0.70)/80=0.002625 and the standard deviation is about 0.0512, half as large. Simulated sample means fluctuate around 0.30. The smaller population has larger typical generation-to-generation fluctuations.\StudioNote{CHECK YOUR REASONING}Hardy--Weinberg genotype probabilities and the next-generation allele-count distribution describe different random objects; a neutral mean does not mean individual paths are flat.
 \end{document}

@@ -23,12 +23,46 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Computational Cardiology\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Local convolutional segmentation and geometric error},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{F0F3F7}\definecolor{accent}{HTML}{82DBC9}\definecolor{pale}{HTML}{202F48}\definecolor{gold}{HTML}{F1C889}\definecolor{board}{HTML}{122038}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\draw[step=.48cm,accent!7!board,line width=.25pt] (current page.south west) grid (current page.north east);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Computational Cardiology \quad Lecture 12}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Local convolutional segmentation and geometric error}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Fall 2024}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large Could a segmentation score above 0.99 still hide a geometrically important mistake?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{Small error, broken bridge}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright The schematic depicts one bridge with four pixels, whose removal splits the selected region.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-pixelwise-prediction-and-comparison-units}
 \begin{frame}[t,fragile,label=slide-the-output-of-segmentation]{The output of segmentation}
 \[I\longmapsto\widehat M\in\{0,1\}^{H\times W}.\]\pause{} A spatial mask contains boundary and connectivity information absent from one image-level label.
@@ -63,16 +97,16 @@ The rule uses only a $3\times3$ neighborhood. Reflect padding supplies border co
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-image-level-splitting-and-model-selection}
 \begin{frame}[label=slide-the-unit-of-separation-panel-1]{Synthetic test image}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/segmentation-comparison-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/segmentation-comparison-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-image-level-splitting-and-model-selection}
 \begin{frame}[label=slide-the-unit-of-separation-panel-2]{Generator reference}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/segmentation-comparison-panel-2.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/segmentation-comparison-panel-2.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-image-level-splitting-and-model-selection}
 \begin{frame}[label=slide-the-unit-of-separation-panel-3]{Fixed threshold 0.5}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/segmentation-comparison-panel-3.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/segmentation-comparison-panel-3.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-image-level-splitting-and-model-selection}
 \begin{frame}[label=slide-the-unit-of-separation-panel-4]{Learned 3$\times$3 +\allowbreak{} sigmoid}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/segmentation-comparison-panel-4.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/segmentation-comparison-panel-4.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-image-level-splitting-and-model-selection}
 \begin{frame}[t,fragile,label=slide-the-unit-of-separation]{The unit of separation}
 Complete generated images remain in one split.\pause{} Neighboring patches from one image share both pixels and geometry; splitting pixels would answer an easier prediction problem.
@@ -91,10 +125,10 @@ Two empty masks have Dice one in this implementation. One empty mask has Dice ze
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-overlap-boundary-distance-and-topology}
 \begin{frame}[label=slide-a-nearly-perfect-overlap-can-sever-a-bridge-panel-1]{Reference: 1 component}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/connectivity-failure-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/connectivity-failure-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-overlap-boundary-distance-and-topology}
 \begin{frame}[label=slide-a-nearly-perfect-overlap-can-sever-a-bridge-panel-2]{Four missing pixels: 2 components}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/connectivity-failure-panel-2.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/connectivity-failure-panel-2.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-overlap-boundary-distance-and-topology}
 \begin{frame}[t,fragile,label=slide-a-nearly-perfect-overlap-can-sever-a-bridge]{A nearly perfect overlap can sever a bridge}
 \[|R|=824,\quad|P|=820,\quad\operatorname{Dice}=\frac{1640}{1644}\approx.99757.\]\pause{} Four deleted bridge pixels change one connected component into two.
@@ -106,5 +140,25 @@ Two empty masks have Dice one in this implementation. One empty mask has Dice ze
 \renewcommand{\notestarget}{notes.pdf\#note-the-geometric-consequence-of-a-segmentation-error}
 \begin{frame}[t,fragile,label=slide-the-downstream-geometric-requirement]{The downstream geometric requirement}
 A transport model depends on the paths and boundaries of its domain.\pause{} An overlap score cannot by itself certify preservation of those paths.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item If a reference has 1000 positives and a prediction deletes four bridge pixels only, intersection=996, union=1000, Jaccard=0.996 and Dice=1992/1996\ensuremath{\approx}0.998. The reference can have one component while prediction has two.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large Prediction retains all 1000 reference pixels but adds 10 isolated false positives. Find Jaccard and name a complementary geometric check.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-workshop]{Computer workshop}
+\vspace{.20cm}\StudioKicker{COMPUTER WORKSHOP} Deliverable: Make a small evaluation table that contains an overlap and a geometric failure mode. Before coding: Sketch a bridge cut and isolated islands; predict which failure overlap may barely notice. Run: Compare threshold and learned outputs on held-out synthetic images. Record Dice, number of components and physical boundary error, then inspect one failed image.\par\bigskip\StudioKicker{WHAT TO CHECK} Near-perfect overlap can mask a connectivity change. A boundary error needs consistent physical coordinates and a stated empty-set convention.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} Jaccard is 1000/1010\ensuremath{\approx}0.990. Check component count and/or boundary distances, especially if isolated islands matter.\par\bigskip\StudioKicker{WATCH FOR} Overlap scores count area; they do not guarantee connectivity or a small physical boundary error.
 \end{frame}
 \end{document}

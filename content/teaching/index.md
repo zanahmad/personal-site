@@ -27,7 +27,7 @@ description: "Courses I've designed, instructed, and assisted (organized by inst
 
 - [**EN.553.285 Introduction to Scientific Programming in Python**](/teaching/scientific-python/) – Winter 2026
 
-  Six lessons with PDF notes, slides, code and practice.
+  Six revised lessons with PDF notes, slides, code, and practice.
 
 - **EN.553.285 Introduction to Scientific Programming in Python** – Winter 2025
 

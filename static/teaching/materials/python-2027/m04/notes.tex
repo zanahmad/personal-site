@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{292544}\definecolor{accent}{HTML}{4F4387}\definecolor{pale}{HTML}{FAF9FE}\definecolor{gold}{HTML}{915044}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Scientific Computing in Python / 2027\hfill Lecture 4}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Regression, classification, and multivariate data\par}\medskip
@@ -224,4 +234,6 @@ Scikit-learn common pitfalls guide. Sections 12.1--12.2.1: preprocessing and dat
 \end{minipage}\par\medskip
 Python source materials: Phillip Kerger (2023). Course adaptation and additional exposition: Zan Ahmad.
 
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}A lab wants a yield estimate and a go/no-go decision. The target yield and the classifier's score cutoff are two separate thresholds.\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}A target threshold is not a decision threshold}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small The 80-unit line defines observed success; the 0.6 line turns classifier scores into actions. The third observation is above the first line and below the second.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item Treat yield at least 80 units as success. For true yields [77,80,83] and regression predictions [79,81,78], residuals true minus predicted are [\ensuremath{\mathchar"2200}2,\ensuremath{\mathchar"2200}1,5]. The mean squared error is (4+1+25)/3 = 10. \item The event labels are [0,1,1]. A separate classifier with scores [0.4,0.6,0.55] and score cutoff 0.6 gives [0,1,0]: one true positive, one false negative, one true negative. \item A lower cutoff of 0.5 changes the decisions but neither the definition of success nor the regression error. PCA and clustering use predictors independently of these event labels. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}Which variables may be used if the decision is made before the experiment? Show how to standardize a future temperature of 36 \ensuremath{{}^{\circ}}C when the training mean is 30 \ensuremath{{}^{\circ}}C and the training standard deviation is 4 \ensuremath{{}^{\circ}}C.\StudioNote{NOTEBOOK LAB}Change cutoff before looking at final evaluation, keep the train/test split fixed, and report regression RMSE alongside confusion counts. Fit PCA/scaling on training predictors and transform held-out rows using the same fitted map.\StudioNote{SOLUTION}Use variables known before running the experiment (such as a planned temperature and duration), not its measured yield. The standardized input is (36\ensuremath{\mathchar"2200}30)/4 = 1.5 with training parameters fixed.\StudioNote{CHECK YOUR REASONING}Correctly separated rows are not enough: preprocessing and model choice must avoid peeking at the test set, and predictor availability must match prediction time.
 \end{document}

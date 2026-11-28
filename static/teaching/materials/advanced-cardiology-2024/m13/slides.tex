@@ -23,12 +23,46 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Computational Cardiology\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Rigid alignment and arclength representations of closed curves},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{F0F3F7}\definecolor{accent}{HTML}{82DBC9}\definecolor{pale}{HTML}{202F48}\definecolor{gold}{HTML}{F1C889}\definecolor{board}{HTML}{122038}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\draw[step=.48cm,accent!7!board,line width=.25pt] (current page.south west) grid (current page.north east);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Computational Cardiology \quad Lecture 13}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Rigid alignment and arclength representations of closed curves}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Fall 2024}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large If two point arrays trace the same contour, why can their pointwise RMS be nonzero?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{What disappears in alignment?}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright Both arrays trace the same square. After reindexing, corresponding vertices coincide.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-ordered-polygonal-representations}
 \begin{frame}[t,fragile,label=slide-a-cyclic-polygon-in-physical-coordinates]{A cyclic polygon in physical coordinates}
 \[X=(x_0,\ldots,x_{n-1}),\qquad x_j\in\mathbb R^2\ \mathrm{mm}.\]\pause{} The final edge joins $x_{n-1}$ to $x_0$ without duplicating the first row.
@@ -55,10 +89,10 @@ Zan Ahmad\par\smallskip
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-the-proper-orthogonal-procrustes-problem}
 \begin{frame}[label=slide-enforce-a-proper-rotation-panel-1]{Before alignment}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/pose-alignment-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/pose-alignment-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-the-proper-orthogonal-procrustes-problem}
 \begin{frame}[label=slide-enforce-a-proper-rotation-panel-2]{Proper rigid alignment}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/pose-alignment-panel-2.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/pose-alignment-panel-2.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-the-proper-orthogonal-procrustes-problem}
 \begin{frame}[t,fragile,label=slide-enforce-a-proper-rotation]{Enforce a proper rotation}
 \[R=U\operatorname{diag}(1,\det(UV^{\mathsf T}))V^{\mathsf T}.\]\pause{} The determinant correction excludes a mirror transformation.
@@ -81,10 +115,10 @@ Equal-length arrays can sample different positions along the same curve.\pause{}
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-equal-arclength-resampling}
 \begin{frame}[label=slide-interpolate-within-an-edge-panel-1]{Same analytic contour}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/sampling-artifact-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/sampling-artifact-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-equal-arclength-resampling}
 \begin{frame}[label=slide-interpolate-within-an-edge-panel-2]{Sampling artifact}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/sampling-artifact-panel-2.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/sampling-artifact-panel-2.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-equal-arclength-resampling}
 \begin{frame}[t,fragile,label=slide-interpolate-within-an-edge]{Interpolate within an edge}
 \[\alpha=\frac{q-s_k}{s_{k+1}-s_k},\qquad x(q)=(1-\alpha)p_k+\alpha p_{k+1}.\]\pause{} Interpolation cannot recover an unresolved bend.
@@ -100,5 +134,25 @@ A degenerate cross-product matrix can make the minimizing rotation nonunique.\pa
 \renewcommand{\notestarget}{notes.pdf\#note-correspondence-and-the-meaning-of-a-residual}
 \begin{frame}[t,fragile,label=slide-residual-components]{Residual components}
 After pose removal, a discrepancy may reflect size, local deformation, sampling or segmentation.\pause{} Arclength fractions supply boundary positions, not validated landmarks.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item The same unit square ordered (0,0),(1,0),(1,1),(0,1) and shifted by one vertex has pair distance 1 at every raw index. Correct cyclic shift recovers zero without altering the shape.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large A landmark polygon is multiplied by 1.1. Can translation and a proper rotation exactly recover the original? Which preprocessing operation would remove the difference?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-workshop]{Computer workshop}
+\vspace{.20cm}\StudioKicker{COMPUTER WORKSHOP} Deliverable: Build a correspondence sanity check for the same densely and sparsely sampled contour. Before coding: Predict which transformations an equal-arclength resample and a proper rotation remove; do not treat them as a single operation. Run: Measure raw index RMS, equal-arclength RMS and centered rigid residual; test different starting vertices and a scaled contour separately.\par\bigskip\StudioKicker{WHAT TO CHECK} Reindexing can recover exact correspondence for a simple cyclic shift; resampling need not remove an origin mismatch and rigid alignment cannot remove scale.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} No for a nondegenerate polygon: lengths change. Explicit scale normalization would remove that particular size difference.\par\bigskip\StudioKicker{WATCH FOR} Equal-arclength resampling reduces density differences, not all pairing ambiguity; registration cannot erase physical scale unless permitted.
 \end{frame}
 \end{document}

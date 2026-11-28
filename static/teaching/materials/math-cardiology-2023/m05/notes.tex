@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{24313B}\definecolor{accent}{HTML}{275E57}\definecolor{pale}{HTML}{FEFBF3}\definecolor{gold}{HTML}{7E4736}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Mathematical Cardiology\hfill Lecture 5}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Parallel circulation, shunt flow, and oxygen delivery\par}\medskip
@@ -151,4 +161,6 @@ Rychik et al. (2019), Evaluation and Management of the Child and Adult With Font
 
 \url{https://www.ahajournals.org/doi/10.1161/CIR.0000000000000696}
 \end{minipage}\par\medskip
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}If a change raises arterial oxygen content in this model, must it also raise the oxygen delivered to the systemic bed?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}Better mixed content, lower systemic delivery}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small Compare content in mL O2/L and delivery in mL O2/min in separate panels; the two values must not share an unlabelled axis.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item At total flow 6 L/min, let Rp=20 and Rs=10 mmHg min/L. Equal branch pressure drops plus Qp+Qs=6 give Qp=2, Qs=4 and a common drop of 40 mmHg. \item Prescribe return contents 210 and 120 mL O2/L; the mixed content is (2\ensuremath{\cdot}210+4\ensuremath{\cdot}120)/6=150 mL O2/L. \item Systemic delivery is 4\ensuremath{\cdot}150=600 mL O2/min, not 150 and not 6\ensuremath{\cdot}150. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}Lower Rp to 10 while fixing total flow and both return contents. Predict the change in each branch flow, mixed content, and systemic delivery. Then identify an assumption that prevents clinical interpretation.\StudioNote{NOTEBOOK LAB}Run parallel(q\_total=6, r\_p=Rp, r\_s=10, c\_p=210, c\_s=120) for at least five Rp values between 10 and 20. Report Qs, content and delivery, with return contents explicitly fixed.\StudioNote{WORKSHOP CHECK}Reproduce the two endpoint calculations above and check that flows sum to 6 at every setting.\StudioNote{SOLUTION}Both branches now carry 3 L/min. Mixed content rises to 165, but systemic delivery falls to 495 mL O2/min. Prescribed return content bypasses extraction and gas-exchange dynamics.\StudioNote{CHECK YOUR REASONING}Concentration can rise while delivery falls. Label the units of the product Qs times mixed content to keep them distinct.
 \end{document}

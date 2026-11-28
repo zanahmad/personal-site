@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{24313B}\definecolor{accent}{HTML}{745126}\definecolor{pale}{HTML}{FEF9EE}\definecolor{gold}{HTML}{764C20}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Scientific Computing in Python\hfill Lecture 6}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Logistic regression and a neural-network classifier\par}\medskip
@@ -224,4 +234,6 @@ scikit-learn common pitfalls. Sections 12.1--12.2.1: consistent preprocessing an
 \end{minipage}\par\medskip
 Python source materials: Phillip Kerger (2023). Course adaptation and additional exposition: Zan Ahmad.
 
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}A classifier can assign unchanged probabilities yet make very different decisions. First separate model fitting from choice of operating threshold.\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}Fixed scores, two decision rules}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small The sigmoid and point scores stay fixed. The dashed and dotted horizontal lines apply different decision cutoffs; the result at x = 0.5 changes.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item For w = 2, b = \ensuremath{\mathchar"2200}1 and features x = [0, 0.5, 1], the logits are [\ensuremath{\mathchar"2200}1, 0, 1] and the sigmoid scores are approximately [0.269, 0.500, 0.731]. \item With truths [0, 1, 1] and a score cutoff of at least 0.5, predictions are [0, 1, 1]. Raising it to 0.7 gives [0, 0, 1], adding one false negative. \item At the second sample, derivative of binary cross-entropy with respect to logit is p \ensuremath{\mathchar"2200} y = \ensuremath{\mathchar"2200}0.5; gradient descent pushes its logit up if optimizing that single term. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}At threshold 0.8 report positives, false negatives, and true negatives. Would this adjustment change the loss already computed from fixed scores?\StudioNote{NOTEBOOK LAB}Hold the supplied split fixed. Compare a logistic baseline and the small network using a threshold set before evaluation. Check the network on a toy nonlinear pattern and report a held-out confusion table along with the tradeoff between false positives and false negatives.\StudioNote{SOLUTION}No predicted positives; false negatives 2 and true negatives 1. Probabilistic loss is unchanged because the scores did not change.\StudioNote{CHECK YOUR REASONING}Do not tune a threshold, architecture, or epoch count on the test set and still call its score held out.
 \end{document}

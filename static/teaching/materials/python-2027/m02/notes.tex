@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{292544}\definecolor{accent}{HTML}{4F4387}\definecolor{pale}{HTML}{FAF9FE}\definecolor{gold}{HTML}{915044}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Scientific Computing in Python / 2027\hfill Lecture 2}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Functions, array axes, and planar trajectories\par}\medskip
@@ -210,4 +220,6 @@ Original Python Lecture 2. PDF pages 30--41.
 \end{minipage}\par\medskip
 Python source materials: Phillip Kerger (2023). Course adaptation and additional exposition: Zan Ahmad.
 
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}A velocity function produces plausible numbers but time disappeared when the array was flattened. Can a shape assertion catch what a plot might not?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}Rotate the positions and their interval increments}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small The two colored arrows follow the same two observed time intervals in both views. Rotation preserves each arrow length but changes its components.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item At t = [0, 2, 3] s take one trajectory [(0,0),(4,0),(4,3)] m. Successive increments are (4,0) and (0,3), and interval velocities are (2,0) and (0,3) m/s. \item For a batch of R paths with T times, np.diff(p, axis=1) gives (R,T\ensuremath{\mathchar"2200}1,2). Divide by np.diff(t)[None,:,None], shape (1,T\ensuremath{\mathchar"2200}1,1), to align the durations. \item A 90\ensuremath{{}^{\circ}} counterclockwise rotation sends these velocities to (0,2) and (\ensuremath{\mathchar"2200}3,0); their magnitudes are unchanged. For row arrays implement p @ R.T. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}At speed threshold at least 3 m/s, which intervals qualify before and after rotation? What should the function do if two adjacent time values are equal?\StudioNote{NOTEBOOK LAB}Test a reusable velocities function on the provided trajectories, an irregular time grid, a short invalid grid, rotating basis vectors, and a common translation. Compare diff(rotate(p)) directly to rotate(diff(p)).\StudioNote{SOLUTION}Only the second interval qualifies in each case. Reject repeated times with an explicit error before division because the velocity would be undefined.\StudioNote{CHECK YOUR REASONING}Using axis = \ensuremath{\mathchar"2200}1 differences x against y; an array shape that broadcasts is not necessarily physically meaningful.
 \end{document}

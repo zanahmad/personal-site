@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{292544}\definecolor{accent}{HTML}{4F4387}\definecolor{pale}{HTML}{FAF9FE}\definecolor{gold}{HTML}{915044}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Scientific Computing in Python / 2027\hfill Lecture 3}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Linear observations and a two-compartment exchange model\par}\medskip
@@ -226,4 +236,6 @@ SciPy minimize\_scalar documentation. Bounded scalar minimization and success re
 \end{minipage}\par\medskip
 Python source materials: Phillip Kerger (2023). Course adaptation and additional exposition: Zan Ahmad.
 
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}A numerical exchange model preserves total mass perfectly even when its predicted transfer is wrong. Use a second check that conservation cannot replace.\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}Conserving mass does not guarantee the right transfer}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small The quantity plotted is the difference of the two masses. Every curve comes from an update preserving their sum, yet the long Euler step even gets the sign wrong.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item Solve the provided system [[1,0.2],[0.1,1]] m = (8.4,2.8) to recover (8,2) mg. The conserved sum is 10 mg and the initial difference is 6 mg. \item With exchange rate k = 0.4/min, the difference obeys D\ensuremath{\prime} = \ensuremath{\mathchar"2200}2kD. After one minute the exact difference is 6 exp(\ensuremath{\mathchar"2200}0.8) \ensuremath{\approx} 2.696 mg and the exact compartment masses are about 6.348 and 3.652 mg. \item A one-minute Euler step multiplies D by 1 \ensuremath{\mathchar"2200} 2kh = 0.2, so masses are 5.6 and 4.4 mg. Both add to 10 but the first compartment differs by about 0.748 mg. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}Use h = 1.5 min for one Euler step. Compare sign of the difference to the exact dynamics and explain why a total-mass assertion passes.\StudioNote{NOTEBOOK LAB}Run the notebook with at least three step sizes and record both maximum mass drift and endpoint discrepancy from the exact curve. Fit k on early samples versus very late samples and compare how fast the objective changes around the estimate.\StudioNote{SOLUTION}Euler gives D = \ensuremath{\mathchar"2200}1.2 mg, corresponding to (4.4,5.6) mg. The exact D stays positive; equal and opposite updates make the mass check pass regardless.\StudioNote{CHECK YOUR REASONING}Conservation is a structural property. It does not verify the exchange curve or monotonicity, and a fitted coefficient near equilibrium may be weakly constrained.
 \end{document}

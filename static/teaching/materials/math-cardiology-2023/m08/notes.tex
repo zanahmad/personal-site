@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{24313B}\definecolor{accent}{HTML}{275E57}\definecolor{pale}{HTML}{FEFBF3}\definecolor{gold}{HTML}{7E4736}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Mathematical Cardiology\hfill Lecture 8}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Calibrating a flow law and constructing a classifier\par}\medskip
@@ -173,4 +183,6 @@ scikit-learn, Common pitfalls and recommended practices. Sections 12.1 and 12.2,
 
 \url{https://scikit-learn.org/stable/common_pitfalls.html}
 \end{minipage}\par\medskip
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}A law fits two calibration points exactly. What did we learn, and what have we still not tested?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}A good fit does not predict everything}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small The validation points neither determine the line nor disappear when the line is drawn; the residual arrows make the disagreement visible.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item Train Q=G times pressure drop on (10,0.5) and (30,1.5), with mmHg and L/min. Both are exactly fit by G=0.05 L/(min mmHg), equivalent to R=20 mmHg min/L. \item Freeze G and predict flows at held-out drops 20 and 40 mmHg: 1 and 2 L/min. \item If observations are 0.8 and 2.6, residuals prediction minus observed are +0.2 and \ensuremath{\mathchar"2200}0.6 L/min; mean absolute error is 0.4 L/min. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}A project measures five time windows per person. In groups, design a split for generalizing to unseen people and place fitting of the feature scale and class centroids before or after that split. Make a diagram of the data path.\StudioNote{NOTEBOOK LAB}Fit G with fit\_conductance on the two training points, then compute the two held-out residuals without refitting. Next use fit\_centroids and predict\_centroids with data split before scaling and class-center estimation.\StudioNote{WORKSHOP CHECK}With the frozen flow law the expected MAE is 0.4 L/min. In the classifier class counts replace calibration residuals; neither a synthetic benchmark nor a grouped split establishes clinical validity.\StudioNote{SOLUTION}Split by person, then learn any scaling and class centroids from training people alone. Freeze the entire pipeline before evaluating held-out people. If the team retunes from those results, a fresh test set is needed for a final untouched estimate.\StudioNote{CHECK YOUR REASONING}A training fit can help verify an implementation; it does not establish predictive validity. The independent unit of evaluation should match the claim.
 \end{document}

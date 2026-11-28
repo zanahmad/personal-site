@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{24313B}\definecolor{accent}{HTML}{745126}\definecolor{pale}{HTML}{FEF9EE}\definecolor{gold}{HTML}{764C20}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Scientific Computing in Python\hfill Lecture 2}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Functions, control flow, and threshold statistics\par}\medskip
@@ -219,4 +229,6 @@ Original Python Lecture 1. PDF pages 4--9.
 \end{minipage}\par\medskip
 Python source materials: Phillip Kerger (2023). Course adaptation and additional exposition: Zan Ahmad.
 
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}Two reports give different fractions of ``cool enough'' even though they read the same sensor file. Trace which data enter the numerator and which enter the denominator.\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}A rule with three outcomes}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small The missing branch exits before numeric ordering, so it increments neither observed nor qualifying count.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item For times [0, 2, 5, 8] minutes and readings [44, 40, None, 37] \ensuremath{{}^{\circ}}C, call readings at or below 40 qualifying. Handle None before comparing numbers. \item The flags are above, qualifies, missing, qualifies, so 2 out of 3 observed readings qualify. The first recorded qualifying time is 2 min. \item At threshold 37 only the last qualifies; the denominator stays 3. The function returns both counts and the first recorded time, or None if nothing qualifies. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}At threshold 40, replace the first value by None and the reading at minute 2 by 42. Predict the result, then write an assertion that would distinguish missing from false.\StudioNote{NOTEBOOK LAB}Code summarize(times, readings, threshold), then verify equality, no qualifying readings, and all-missing records. Plot qualifying count against threshold using the same known observations; explain why it cannot fall as the threshold rises.\StudioNote{SOLUTION}One of two known readings qualifies and the first is at minute 8. Assert the observed count is 2 and the minute-0 status equals missing, not above.\StudioNote{CHECK YOUR REASONING}The first recorded time is not the physical crossing time, and an all-missing record has no observed proportion (return None, not zero).
 \end{document}

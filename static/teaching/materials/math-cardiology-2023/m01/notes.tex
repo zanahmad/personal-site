@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{24313B}\definecolor{accent}{HTML}{275E57}\definecolor{pale}{HTML}{FEFBF3}\definecolor{gold}{HTML}{7E4736}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Mathematical Cardiology\hfill Lecture 1}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} The circulation\par}\medskip
@@ -197,4 +207,6 @@ NHLBI, What the Heart Looks Like. Heart chambers; accessed 2026-11-14.
 
 \url{https://www.nhlbi.nih.gov/health/heart/anatomy}
 \end{minipage}\par\medskip
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}Two beds have the same inlet pressure. Can you tell which carries more flow without knowing their outlets?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}Same inlet, unequal flow}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small Both beds have the same resistance. The outlet changes the driving pressure; solid arrows show the signed flow convention.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item Mark the positive direction from inlet to outlet and compute the drops for beds A and B: 80\ensuremath{\mathchar"2200}20=60 and 80\ensuremath{\mathchar"2200}50=30 mmHg. \item With the same resistance of 20 mmHg min/L, the flows are 60/20=3 and 30/20=1.5 L/min. \item If the B resistance also halves to 10, B carries 3 L/min even though its pressure drop stays smaller. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}In pairs, redraw a pump and two reservoirs. One reservoir receives 3 and releases 1.5 L/min for 20 s. Draw both arrows, then predict its volume change before calculating. Could that imbalance persist at fixed storage?\StudioNote{NOTEBOOK LAB}Use flow(80, outlet, 20) at outlets 20, 50, 80 and 90 mmHg. Plot Q versus outlet, then overlay resistance 10 using the same axes. In pairs annotate one crossing and one negative result.\StudioNote{WORKSHOP CHECK}Both lines cross Q=0 at outlet=80. At outlet=90 and resistance 20, Q=\ensuremath{\mathchar"2200}0.5 L/min. Halving R doubles the magnitude at fixed pressure drop.\StudioNote{SOLUTION}It gains (3\ensuremath{\mathchar"2200}1.5)(20/60)=0.5 L. Equal average inflow and outflow is required only over intervals with no net storage change; instantaneous flows can differ.\StudioNote{CHECK YOUR REASONING}Equal inlet pressures need not imply equal flows. Ask students to point to the second pressure and name the units of the resistance before doing any arithmetic.
 \end{document}

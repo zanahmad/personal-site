@@ -23,12 +23,46 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Scientific Computing in Python\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={ODE integration, root finding, and parameter estimation},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{F8EBDC}\definecolor{accent}{HTML}{F6BC74}\definecolor{pale}{HTML}{3F3228}\definecolor{gold}{HTML}{D8D69B}\definecolor{board}{HTML}{2B2520}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\fill[gold!30!board] (current page.south west) rectangle ([xshift=.075cm]current page.north west);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Scientific Computing in Python \quad Lecture 4}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} ODE integration, root finding, and parameter estimation}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Winter 2026}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large A sample crosses a cooling threshold between measurements. A plot, a numerical stepper, and an inverse fit answer three different questions about that event.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{Three views of the same threshold}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright At the same threshold, the Euler, interpolated, and exact crossing times answer distinct computational questions.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-newton-s-cooling-equation}
 \begin{frame}[t,fragile,label=slide-newton-s-cooling-equation]{Newton's cooling equation}
 \[
@@ -80,7 +114,7 @@ Compare $T_{\rm num}(t_i)$ with $20+60e^{-0.4t_i}$.
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-linear-interpolation}
 \begin{frame}[label=slide-cooling-trajectory-and-interpolation-error-figure]{Cooling trajectory and interpolation error}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{cooling-questions.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{cooling-questions.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-linear-interpolation}
 \begin{frame}[t,fragile,label=slide-error-under-refinement]{Error under refinement}
 \[
@@ -119,7 +153,7 @@ Here $0\leq\alpha\leq1$ only within the sampled interval.
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-fitting-the-cooling-coefficient}
 \begin{frame}[label=slide-parameter-objective-and-residuals-figure]{Parameter objective and residuals}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{fit-and-residuals.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{fit-and-residuals.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-linear-interpolation}
 \begin{frame}[t,fragile,label=slide-interpolation-error-for-cooling]{Interpolation error for cooling}
 \[
@@ -143,5 +177,25 @@ J(k)=\frac1n\sum_i[T_a+(T_0-T_a)e^{-kt_i}-y_i]^2.
 At $t=0$, the temperature is independent of $k$. At very long times it is nearly ambient and again weakly sensitive.
 \pause{}
 For $t>0$, the magnitude $te^{-kt}$ is largest at $t=1/k$. Measurements near that scale are informative about $k$.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item For ambient 20 \ensuremath{{}^{\circ}}C, initial 80 \ensuremath{{}^{\circ}}C, and k = 0.4/min, the temperature excess is 60 exp(\ensuremath{\mathchar"2200}0.4t). The 40 \ensuremath{{}^{\circ}}C threshold is at log(3)/0.4 = 2.75 min (rounded).\medskip \item With step h = 2 min, Euler multiplies the excess by 0.2 each step, so its estimate at 2 min is 32 \ensuremath{{}^{\circ}}C, while the exact model gives about 47 \ensuremath{{}^{\circ}}C.\medskip \item Interpolating between exact samples at 2 and 4 min gives about 2.94 min, a different approximation to the same threshold.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large Double the Euler step to 4 min. Predict whether the discrete solution is in the stable range and whether its first step stays above ambient.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-workshop]{Computer workshop}
+\vspace{.20cm}\StudioKicker{COMPUTER WORKSHOP} Use solve\_ivp for forward simulation and brentq on T(t) \ensuremath{\mathchar"2200} 40 for a bracketed crossing. Halve the Euler step twice and check endpoint error. For optional extension, fit k from multiple observations and compare residual patterns, not just the fitted number.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} The multiplier is 1 \ensuremath{\mathchar"2200} 0.4 \ensuremath{\times} 4 = \ensuremath{\mathchar"2200}0.6: the magnitude decays but the sign alternates. The first predicted temperature is \ensuremath{\mathchar"2200}16 \ensuremath{{}^{\circ}}C, below ambient and unphysical here.\par\bigskip\StudioKicker{WATCH FOR} Numerical stability only controls growth; it does not ensure monotonicity, positivity of the excess, or small error.
 \end{frame}
 \end{document}

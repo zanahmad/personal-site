@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{24313B}\definecolor{accent}{HTML}{275E57}\definecolor{pale}{HTML}{FEFBF3}\definecolor{gold}{HTML}{7E4736}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Mathematical Cardiology\hfill Lecture 3}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Muscle force and the pressure--volume cycle\par}\medskip
@@ -151,4 +161,6 @@ NHLBI, How the Heart Beats. The conduction system and heartbeat description.
 
 \url{https://www.nhlbi.nih.gov/health/heart/heart-beats}
 \end{minipage}\par\medskip
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}Two pumps deliver the same volume per beat. Can one do more work without pumping any additional volume?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}Same output, different work}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small The loops share their width and low-pressure edge; reducing rectangle height changes work but not stroke volume.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item For a rectangular loop with EDV 130 mL, ESV 70 mL, and pressure levels 20 and 90 mmHg, the loop width is 60 mL and stroke work is 60(90\ensuremath{\mathchar"2200}20)=4200 mmHg mL, about 0.56 J. \item At 80 beats/min, output is 60(80)/1000=4.8 L/min and the ejection fraction is 60/130\ensuremath{\approx}46.2\%. \item Keeping both volumes fixed while lowering the upper pressure to 70 gives 3000 mmHg mL, about 0.40 J, with the same output. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}Sketch the second loop on the first set of axes. Use arrows to identify filling, isovolumic pressure rise, ejection and isovolumic relaxation. Which edges contribute to the integral with respect to volume?\StudioNote{NOTEBOOK LAB}Use cycle(edv=130, esv=70, low\_pressure=20, high\_pressure=P, heart\_rate=80) with P=90 and 70. Overlay both loops on identical axes. Explain which conclusions are properties of the prescribed model.\StudioNote{WORKSHOP CHECK}Confirm equal 4.8 L/min outputs and distinct work. These synthetic loops do not predict the biological response to a pressure intervention.\StudioNote{SOLUTION}Only the horizontal edges contribute in the rectangle. Vertical edges have zero displacement volume. Positive work delivered by the chamber is the enclosed area here; higher work need not mean greater stroke volume.\StudioNote{CHECK YOUR REASONING}An isovolumic edge is not an interval with no muscle activity. It has no chamber volume-work; pressure can still change.
 \end{document}

@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{25382C}\definecolor{accent}{HTML}{246D62}\definecolor{pale}{HTML}{FEFBF3}\definecolor{gold}{HTML}{A04E34}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Mathematical Modeling\hfill Lecture 2}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Resistance networks: constitutive laws, pressure, and conservation\par}\medskip
@@ -182,4 +192,6 @@ Zan Ahmad, Fall 2024 HEART syllabus. PDF pages 1--2.
 Hoppensteadt and Peskin, Modeling and Simulation in Medicine and the Life Sciences, second edition. Printed pages 8--10; PDF pages 21--23 in the supplied copy.
 
 \end{minipage}\par\medskip
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}Can we tell which way a bridge link carries fluid just by following the arrow printed on the network?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}A bridge changes both node pressures}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small Use the same graph before and after coupling and label the bridge direction rather than relying on color alone.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item Take boundary pressures H=90 and L=10 mmHg. Connect H to A with resistance 10 and A to L with resistance 30; connect H to B with 30 and B to L with 10 (all in mmHg min/L). \item With the A--B bridge absent, the series flow in either path is 80/40=2 L/min. The drops from H to A and B are 20 and 60 mmHg, so A=70 and B=30. \item On adding a bridge, those values diagnose the initial direction, A to B; they are not the final nodal pressures. Recompute both with the bridge included. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}Add a bridge of resistance 20, solve the two balance equations, and check conservation by independently summing flows at H and L. Then add 10 mmHg to both prescribed pressures and predict the outcome before rerunning.\StudioNote{SOLUTION}The equations are 11A\ensuremath{\mathchar"2200}3B=560 and \ensuremath{\mathchar"2200}3A+11B=240. A=430/7\ensuremath{\approx}61.43, B=270/7\ensuremath{\approx}38.57, and bridge flow is 8/7\ensuremath{\approx}1.143 L/min toward B. External flow is 32/7\ensuremath{\approx}4.571 L/min. The shift adds 10 mmHg to A and B and changes no flows.\StudioNote{CHECK YOUR REASONING}Arrow convention is not a valve; after connecting the bridge, using the unbridged pressures does not enforce conservation.
 \end{document}

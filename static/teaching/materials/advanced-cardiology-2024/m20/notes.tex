@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{24313B}\definecolor{accent}{HTML}{145563}\definecolor{pale}{HTML}{F6FAFC}\definecolor{gold}{HTML}{69501C}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Computational Cardiology\hfill Lecture 20}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Field errors, conserved moments and correlation invariance\par}\medskip
@@ -159,4 +169,6 @@ Zan Ahmad, Advanced Topics in Computational Cardiology syllabus, Fall 2024. PDF 
 Loeffler, Ahmad, Chen and collaborators, Graph Fourier Neural Kernels: Learning Full PDE Trajectories Across Geometries and Anisotropic Parameter Fields. Main text section 2.3, printed/PDF pages 10--11: field and correlation metrics; section 3, pages 12--13: limitations.
 
 \end{minipage}\par\medskip
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}Can a forecast have perfect field correlation and still fail both conservation and absolute accuracy?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}Three views of one field}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small The three nonconstant series have the same Pearson pattern agreement, yet differ in means or RMS errors.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item For truth (1,2,3) and prediction (4,6,8)=2 truth+2, Pearson r is 1, but mean is 6 rather than 2 and RMS error \ensuremath{\surd}((9+16+25)/3)\ensuremath{\approx}4.08. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}For prediction (0,2,4), find mean, correlation, and RMS error versus (1,2,3). Which check detects the remaining error?\StudioNote{NOTEBOOK LAB}Deliverable: Design a three-column acceptance test for a field prediction. Before coding: Predict which metrics would spot a global offset, rescaling, or local spatial error before opening a plot. Run: Use a mean test for prescribed mass, Pearson correlation for pattern, and RMS for error magnitude on synthetic candidates. State the constant-field convention.\StudioNote{WORKSHOP CHECK}Pearson correlation is undefined for a constant reference or prediction. A model may conserve its own wrong initial mean and still fail the prescribed problem.\StudioNote{SOLUTION}Mean 2, correlation 1, RMS \ensuremath{\surd}(2/3)\ensuremath{\approx}0.816. Absolute error detects the overscaled deviations around the correct mean.\StudioNote{CHECK YOUR REASONING}A well-matched mean and perfect positive correlation do not imply the field is right pointwise.
 \end{document}

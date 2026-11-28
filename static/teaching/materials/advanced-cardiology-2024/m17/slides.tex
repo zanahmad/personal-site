@@ -23,18 +23,52 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Computational Cardiology\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Heat-flow operators, generators and finite spectral families},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{F0F3F7}\definecolor{accent}{HTML}{82DBC9}\definecolor{pale}{HTML}{202F48}\definecolor{gold}{HTML}{F1C889}\definecolor{board}{HTML}{122038}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\draw[step=.48cm,accent!7!board,line width=.25pt] (current page.south west) grid (current page.north east);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Computational Cardiology \quad Lecture 17}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Heat-flow operators, generators and finite spectral families}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Fall 2024}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large Which information in a heat profile can you still see after it has diffused for a while?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{Heat separates modes}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright Normalized amplitude is constant for the mean and decays four times faster in the exponent for the second cosine than the first.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-functions-sampled-fields-and-input-families}
 \begin{frame}[label=slide-a-function-and-its-representation-panel-1]{One input $\to$ a trajectory}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/operator-family-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/operator-family-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-functions-sampled-fields-and-input-families}
 \begin{frame}[label=slide-a-function-and-its-representation-panel-2]{A parameter changes the map}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/operator-family-panel-2.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/operator-family-panel-2.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-functions-sampled-fields-and-input-families}
 \begin{frame}[t,fragile,label=slide-a-function-and-its-representation]{A function and its representation}
 \[u_0\in\mathcal F_K=\operatorname{span}\{1,\cos(\pi x/L),\ldots,\cos(K\pi x/L)\}.\]\pause{} Sampling changes the array length, not the underlying finite coefficient family.
@@ -77,10 +111,10 @@ A field at one time, its complete trajectory and its mean are different outputs.
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-complete-case-data-partitions}
 \begin{frame}[label=slide-split-complete-evolution-cases-panel-1]{Cases are complete functions}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/dataset-regimes-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/dataset-regimes-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-complete-case-data-partitions}
 \begin{frame}[label=slide-split-complete-evolution-cases-panel-2]{Split by case, not mesh node}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/dataset-regimes-panel-2.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/dataset-regimes-panel-2.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-complete-case-data-partitions}
 \begin{frame}[t,fragile,label=slide-split-complete-evolution-cases]{Split complete evolution cases}
 One coefficient vector and all its snapshots remain together.\pause{} Neighboring times and spatial samples from one trajectory are not new independent cases.
@@ -100,5 +134,25 @@ A new grid can sample the same function family and operator.\pause{} A new diffu
 \renewcommand{\notestarget}{notes.pdf\#note-finite-family-prediction-and-broader-operator-claims}
 \begin{frame}[t,fragile,label=slide-closed-state-and-effective-closure]{Closed state and effective closure}
 The heat field is a closed autonomous state.\pause{} Omitting ionic variables from a voltage evolution can instead produce a learned effective closure limited to its trajectory distribution.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item For insulated ends on [0,1] and diffusivity 1, initial 2+cos(\ensuremath{\pi}x) evolves to 2+e\ensuremath{{}^{-1}} cos(\ensuremath{\pi}x) at t=1/\ensuremath{\pi}\ensuremath{{}^{2}}. The mean remains 2 and the nonconstant mode has shrunk.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large Replace the cosine by cos(2\ensuremath{\pi}x). Find the new amplitude at the same time and say what happens to the mean.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-workshop]{Computer workshop}
+\vspace{.20cm}\StudioKicker{COMPUTER WORKSHOP} Deliverable: Trace the same heat initial condition on two grids. Before coding: Predict which of its cosine coefficients decays first, and which should never decay under insulated boundaries. Run: Compare both grids at a fixed physical time to exact cosine attenuation. Keep all snapshots of a case in the same train/validation/test partition in any follow-up fit.\par\bigskip\StudioKicker{WHAT TO CHECK} Mean remains constant for the sealed exact problem. A good grid refinement is not evidence for extrapolation to new diffusivity.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} Amplitude e\ensuremath{{}^{-4}}\ensuremath{\approx}0.0183; mean 2. Doubling spatial frequency quadruples the decay rate.\par\bigskip\StudioKicker{WATCH FOR} The generator gives the instantaneous derivative; the solution operator advances state for a finite time.
 \end{frame}
 \end{document}

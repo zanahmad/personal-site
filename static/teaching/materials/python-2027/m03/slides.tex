@@ -23,12 +23,46 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Scientific Computing in Python / 2027\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Linear observations and a two-compartment exchange model},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{292544}\definecolor{accent}{HTML}{4F4387}\definecolor{pale}{HTML}{E3DFF2}\definecolor{gold}{HTML}{915044}\definecolor{board}{HTML}{F1EFF9}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\fill[accent!23!board] (current page.south west) rectangle ([yshift=.1cm]current page.south east);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Scientific Computing in Python / 2027 \quad Lecture 3}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Linear observations and a two-compartment exchange model}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Proposed 2027; calendar dates pending}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large A numerical exchange model preserves total mass perfectly even when its predicted transfer is wrong. Use a second check that conservation cannot replace.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{Conserving mass does not guarantee the right transfer}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright The quantity plotted is the difference of the two masses. Every curve comes from an update preserving their sum, yet the long Euler step even gets the sign wrong.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-recovering-the-initial-masses}
 \begin{frame}[t,fragile,label=slide-recovering-the-initial-masses]{Recovering the initial masses}
 \[
@@ -81,7 +115,7 @@ m_A(t)=5+3e^{-2kt},\qquad m_B(t)=5-3e^{-2kt}.
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-exact-solution}
 \begin{frame}[label=slide-exchange-and-error-figure]{Exchange and error}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{exchange-and-error.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{exchange-and-error.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-exact-solution}
 \begin{frame}[t,fragile,label=slide-matrix-eigenmodes]{Matrix eigenmodes}
 \[
@@ -121,7 +155,7 @@ For Euler, $E(h)=O(h)$ under ordinary smoothness assumptions.
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-estimating-the-exchange-coefficient}
 \begin{frame}[label=slide-parameter-evidence-figure]{Parameter evidence}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{parameter-evidence.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{parameter-evidence.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-step-refinement}
 \begin{frame}[t,fragile,label=slide-a-local-truncation-calculation]{A local truncation calculation}
 \[
@@ -145,5 +179,25 @@ J(k)=\sum_i[5+3e^{-2kt_i}-y_i]^2,\qquad k>0.
 The initial measurement carries no sensitivity to $k$ when the initial state is fixed. Late measurements approach $5$ mg for every positive $k$.
 \pause{}
 The magnitude $te^{-2kt}$ is largest at $t=1/(2k)$.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item Solve the provided system [[1,0.2],[0.1,1]] m = (8.4,2.8) to recover (8,2) mg. The conserved sum is 10 mg and the initial difference is 6 mg.\medskip \item With exchange rate k = 0.4/min, the difference obeys D\ensuremath{\prime} = \ensuremath{\mathchar"2200}2kD. After one minute the exact difference is 6 exp(\ensuremath{\mathchar"2200}0.8) \ensuremath{\approx} 2.696 mg and the exact compartment masses are about 6.348 and 3.652 mg.\medskip \item A one-minute Euler step multiplies D by 1 \ensuremath{\mathchar"2200} 2kh = 0.2, so masses are 5.6 and 4.4 mg. Both add to 10 but the first compartment differs by about 0.748 mg.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large Use h = 1.5 min for one Euler step. Compare sign of the difference to the exact dynamics and explain why a total-mass assertion passes.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-workshop]{Computer workshop}
+\vspace{.20cm}\StudioKicker{COMPUTER WORKSHOP} Run the notebook with at least three step sizes and record both maximum mass drift and endpoint discrepancy from the exact curve. Fit k on early samples versus very late samples and compare how fast the objective changes around the estimate.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} Euler gives D = \ensuremath{\mathchar"2200}1.2 mg, corresponding to (4.4,5.6) mg. The exact D stays positive; equal and opposite updates make the mass check pass regardless.\par\bigskip\StudioKicker{WATCH FOR} Conservation is a structural property. It does not verify the exchange curve or monotonicity, and a fitted coefficient near equilibrium may be weakly constrained.
 \end{frame}
 \end{document}

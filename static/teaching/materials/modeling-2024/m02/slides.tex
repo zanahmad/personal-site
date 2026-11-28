@@ -23,12 +23,46 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Mathematical Modeling\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Resistance networks: constitutive laws, pressure, and conservation},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{25382C}\definecolor{accent}{HTML}{246D62}\definecolor{pale}{HTML}{EDE7D6}\definecolor{gold}{HTML}{A04E34}\definecolor{board}{HTML}{F8F1E4}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\draw[gold!33!board,line width=.4pt] ([xshift=.48cm]current page.south west)--([xshift=.48cm]current page.north west);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Mathematical Modeling \quad Lecture 2}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Resistance networks: constitutive laws, pressure, and conservation}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Fall 2024}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large Can we tell which way a bridge link carries fluid just by following the arrow printed on the network?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{A bridge changes both node pressures}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright Use the same graph before and after coupling and label the bridge direction rather than relying on color alone.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-linear-resistance-is-a-local-constitutive-assumption}
 \begin{frame}[t,fragile,label=slide-conservation-needs-a-constitutive-law]{Conservation needs a constitutive law}
 At a non-storing node, inflow equals outflow.\pause{}\[Q_{i\to j}=\frac{P_i-P_j}{R_{ij}}=G_{ij}(P_i-P_j).\]The first statement connects links; the second describes one link.
@@ -43,7 +77,7 @@ At a non-storing node, inflow equals outflow.\pause{}\[Q_{i\to j}=\frac{P_i-P_j}
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-boundary-pressures-are-data-interior-pressures-are-unknowns}
 \begin{frame}[label=slide-prescribed-endpoints-and-unknown-interiors-figure]{Prescribed endpoints and unknown interiors}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/network.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/network.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-boundary-pressures-are-data-interior-pressures-are-unknowns}
 \begin{frame}[t,fragile,label=slide-prescribed-endpoints-and-unknown-interiors]{Prescribed endpoints and unknown interiors}
 $P_H=96$, $P_L=6$ mmHg; solve for $P_A,P_B$.\pause{}\[R_{HA}=20,\ R_{AL}=10,\ R_{HB}=10,\ R_{BL}=20,\ R_{AB}=20.\]Every link is open and has positive resistance.
@@ -62,7 +96,7 @@ $P_H=96$, $P_L=6$ mmHg; solve for $P_A,P_B$.\pause{}\[R_{HA}=20,\ R_{AL}=10,\ R_
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-solve-the-two-unknowns-then-recover-every-flow}
 \begin{frame}[label=slide-recover-five-signed-flows-figure]{Recover five signed flows}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/pressures-and-flows.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/pressures-and-flows.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-solve-the-two-unknowns-then-recover-every-flow}
 \begin{frame}[t,fragile,label=slide-recover-five-signed-flows]{Recover five signed flows}
 \[Q_{HA}=2.7,\ Q_{AL}=3.6,\ Q_{HB}=3.6,\ Q_{BL}=2.7,\]\[Q_{AB}=(42-60)/20=-0.9\quad[\mathrm L/\mathrm{min}].\]\pause{} The bridge carries fluid from B to A.
@@ -102,5 +136,20 @@ In series, one common $Q$ gives $\Delta P=Q(R_1+R_2)$.\pause{}\par In parallel, 
 \renewcommand{\notestarget}{notes.pdf\#note-computational-residuals-and-the-scope-of-a-claim}
 \begin{frame}[t,fragile,label=slide-dynamic-extensions-storage-valves-and-pumping]{Dynamic extensions: storage, valves, and pumping}
 Storage introduces $\dot V_i$, a valve restricts direction, and active contraction changes a pressure--volume relation.\pause{}\par Each mechanism changes a specific equation. None is supplied by the present steady resistor solve.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item Take boundary pressures H=90 and L=10 mmHg. Connect H to A with resistance 10 and A to L with resistance 30; connect H to B with 30 and B to L with 10 (all in mmHg min/L).\medskip \item With the A--B bridge absent, the series flow in either path is 80/40=2 L/min. The drops from H to A and B are 20 and 60 mmHg, so A=70 and B=30.\medskip \item On adding a bridge, those values diagnose the initial direction, A to B; they are not the final nodal pressures. Recompute both with the bridge included.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large Add a bridge of resistance 20, solve the two balance equations, and check conservation by independently summing flows at H and L. Then add 10 mmHg to both prescribed pressures and predict the outcome before rerunning.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} The equations are 11A\ensuremath{\mathchar"2200}3B=560 and \ensuremath{\mathchar"2200}3A+11B=240. A=430/7\ensuremath{\approx}61.43, B=270/7\ensuremath{\approx}38.57, and bridge flow is 8/7\ensuremath{\approx}1.143 L/min toward B. External flow is 32/7\ensuremath{\approx}4.571 L/min. The shift adds 10 mmHg to A and B and changes no flows.\par\bigskip\StudioKicker{WATCH FOR} Arrow convention is not a valve; after connecting the bridge, using the unbridged pressures does not enforce conservation.
 \end{frame}
 \end{document}

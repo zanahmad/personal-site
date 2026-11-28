@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{24313B}\definecolor{accent}{HTML}{275E57}\definecolor{pale}{HTML}{FEFBF3}\definecolor{gold}{HTML}{7E4736}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Mathematical Cardiology\hfill Lecture 6}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Feedback, stability, and hydrostatic pressure\par}\medskip
@@ -145,4 +155,6 @@ Zan Ahmad, Fall 2023 HEART syllabus. Public PDF pp. 1--2, Course Topics and Cour
 Hoppensteadt and Peskin, Modeling and Simulation in Medicine and the Life Sciences, second edition. Printed pp. 21--24; PDF pp. 34--37, sections 1.7--1.8, sensitivity and baroreceptor-loop background.
 
 \end{minipage}\par\medskip
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}Can a controller that responds in the right direction still overshoot or fail to reach the target?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}Fast correction, overshoot, and saturation}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small With R=10 both gains converge in the unsaturated model. With R=4 and rate limits, saturation makes the target unattainable.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item Use venous pressure 5 mmHg, stroke volume 100 mL/beat, resistance 10 mmHg min/L, and starting heart rate 60 beats/min. Then pressure is 5+60=65 mmHg. \item With target 95 and gain 0.5 beats/min per mmHg, the next rate is 60+0.5(30)=75 and the next pressure is 80. \item Gain 1.5 instead changes the next rate to 105 and pressure to 110, overshooting. In the unsaturated model both runs have error magnitude multiplier 0.5 but opposite signs. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}Keep target at 95 and cap the rate at 160 beats/min. Lower resistance to 4 and decide whether any gain can remove the eventual tracking error. Then distinguish that limitation from the overshoot case.\StudioNote{NOTEBOOK LAB}Run the supplied simulate at (resistance,gain)=(10,0.5) and (4,0.5). Its built-in guard disallows gains with k RVs/1000 > 1, so add a four-step hand table or separate recurrence for (10,1.5), not a modification of the validated function. Overlay pressures with a dashed target and plot rates separately with the cap.\StudioNote{WORKSHOP CHECK}At the first update the baseline run reaches 80, the separate overshoot calculation reaches 110, and the low-resistance run reaches 42.2 mmHg. The latter reaches rate 160 and pressure 69 with enough steps.\StudioNote{SOLUTION}Here pressure is 5+0.4H. The required H=(95\ensuremath{\mathchar"2200}5)/0.4=225 exceeds the cap. Maximum pressure is 69 mmHg, leaving a 26 mmHg error regardless of gain.\StudioNote{CHECK YOUR REASONING}The hydrostatic term compares heights, not a free pump pressure around a closed loop. A larger feedback gain also does not change the actuator range.
 \end{document}

@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{24313B}\definecolor{accent}{HTML}{275E57}\definecolor{pale}{HTML}{FEFBF3}\definecolor{gold}{HTML}{7E4736}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Mathematical Cardiology\hfill Lecture 9}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} From image geometry to a tracer balance\par}\medskip
@@ -160,4 +170,6 @@ NHLBI, What Is Atrial Fibrillation?. Overview and discussion of blood pooling, c
 
 \url{https://www.nhlbi.nih.gov/health/atrial-fibrillation}
 \end{minipage}\par\medskip
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}If two regions have the same segmented area, must a tracer leave both at the same rate?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}Same volume, different washout}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small The two synthetic curves use specified flows, not flows inferred from the image mask. The markers show remaining fraction at 8 s.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item Two well-mixed compartments both hold 120 mL. Tracer-free inflow is balanced by outflow at 30 mL/s in A and 15 mL/s in B, so V/Q is 4 and 8 s. \item After 8 s, the remaining fractions are exp(\ensuremath{\mathchar"2200}2)\ensuremath{\approx}0.135 for A and exp(\ensuremath{\mathchar"2200}1)\ensuremath{\approx}0.368 for B. \item The difference comes from flow at fixed volume; a segmented image by itself has not specified that flow. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}A segmentation threshold increases selected pixels from 250 to 300 with spacing 0.5 mm by 1 mm. Calculate the area change, then propose one geometry check and one independent experiment that would test the washout model.\StudioNote{NOTEBOOK LAB}Use segment on the synthetic image at two thresholds; record pixel counts with explicit physical spacing. Separately use remaining\_fraction at the two worked flow rates and overlay curves. Explain what would be needed to connect those steps physically.\StudioNote{WORKSHOP CHECK}Use labels that separate the image-to-area calculation from the flow-to-time-scale calculation; at t=8 the fractions round to 0.135 and 0.368.\StudioNote{SOLUTION}Selected areas are 125 and 150 square mm, a 20\% increase. Measure spacing and check connected regions; compare with an independently measured concentration time trace under known flow. A 2D area change does not imply the same change in 3D volume.\StudioNote{CHECK YOUR REASONING}A smoother or finer mesh checks numerical behavior, not whether the simulated physics matches the measured world.
 \end{document}

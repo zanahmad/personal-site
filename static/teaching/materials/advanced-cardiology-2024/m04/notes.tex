@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{24313B}\definecolor{accent}{HTML}{145563}\definecolor{pale}{HTML}{F6FAFC}\definecolor{gold}{HTML}{69501C}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Computational Cardiology\hfill Lecture 4}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Cardiac phase and pressure feedback in a pulsatile circulation\par}\medskip
@@ -266,4 +276,6 @@ Hoppensteadt and Peskin, Modeling and Simulation in Medicine and the Life Scienc
 Zan Ahmad and Charles S. Peskin, Continuously Varying Heart Rate in a Pulsatile Circulation Model with Feedback Control. Current 21-page version: pages 2--7, 11, and 18--20; equations (29) and (31).
 
 \end{minipage}\par\medskip
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}When heart rate changes halfway through a beat, what happens to the cardiac clock?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}Rate updates a clock}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small Accumulated phase remains continuous at the rate change and reaches 1.5 cycles. Multiplying by the new rate would introduce a false jump.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item For 0.5 s at 60 beats/min then 0.5 s at 120 beats/min, phase advances 0.5+1=1.5 cycles; current rate times elapsed time would give two cycles. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}At 72 beats/min for 0.25 s and 96 beats/min for 0.75 s, compute phase gain. Predict the direction of a pressure-feedback rate response if filtered pressure falls below target.\StudioNote{NOTEBOOK LAB}Deliverable: Compare fixed rate and feedback for the same resistance perturbation. Before coding: Before opening the trace, predict which way the rate changes and sketch a lag between pressure and rate. Run: Change one value, either gain or pressure-filter time constant. Record baseline and final mean pressure, flow and rate; keep the plotted comparison interval fixed.\StudioNote{WORKSHOP CHECK}A rate increase is expected after a sufficiently sustained pressure deficit if unsaturated. A proportional law need not remove steady pressure error; report any saturation.\StudioNote{SOLUTION}Phase gain is 0.3+1.2=1.5 cycles. Positive-gain negative feedback increases commanded rate, subject to bounds.\StudioNote{CHECK YOUR REASONING}Use the integral of rate to advance phase. Substituting instantaneous rate into rate times time changes phase retroactively.
 \end{document}

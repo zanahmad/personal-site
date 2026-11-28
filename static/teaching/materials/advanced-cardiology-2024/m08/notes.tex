@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{24313B}\definecolor{accent}{HTML}{145563}\definecolor{pale}{HTML}{F6FAFC}\definecolor{gold}{HTML}{69501C}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Computational Cardiology\hfill Lecture 8}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Streamfunctions on a mapped chamber domain\par}\medskip
@@ -202,4 +212,6 @@ NASA NPARC Alliance, Validation Assessment. Validation; Requirements for Experim
 
 \url{https://www.grc.nasa.gov/www/wind/valid/tutorial/valassess.html}
 \end{minipage}\par\medskip
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}Do inlet and outlet flows tell you whether fluid circulates inside?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}Same port flow, different interior}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small The pointwise profiles differ, but their areas under the curves, and therefore net cross-section fluxes, coincide.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item With u=\ensuremath{\partial}\ensuremath{\psi}/\ensuremath{\partial}y and \ensuremath{\psi}=0 on the bottom wall and \ensuremath{\psi}=6 on the top wall, cross-section flux is 6 per unit depth. Add any smooth perturbation zero on both walls: the flux is unchanged though its derivative can change the interior velocity. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}On y in [0,1], compare \ensuremath{\psi}=6y and \ensuremath{\psi}=6y+3y(1-y). Calculate u at y=0.25 and net flux for each.\StudioNote{NOTEBOOK LAB}Deliverable: Build two velocity plots that give the same measured flow. Before coding: Predict what happens to net flux when the streamfunction perturbation is zero on both side walls. Predict one local velocity change. Run: Plot velocity vectors for positive and zero perturbation. At two cross-sections, compare integrated normal flow and an interior sample, using physical coordinates.\StudioNote{WORKSHOP CHECK}Flux is a boundary difference; one bulk observation may not distinguish recirculation. Numerically sampled derivative discrepancies do not invalidate the analytic identity.\StudioNote{SOLUTION}At y=0.25, u is 6 and 7.5, respectively; both integrated fluxes are 6.\StudioNote{CHECK YOUR REASONING}A streamfunction can satisfy incompressibility and boundary flux while still failing the momentum equations.
 \end{document}

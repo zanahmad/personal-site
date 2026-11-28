@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{24313B}\definecolor{accent}{HTML}{145563}\definecolor{pale}{HTML}{F6FAFC}\definecolor{gold}{HTML}{69501C}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Computational Cardiology\hfill Lecture 6}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Fourier-mode error analysis of a transport discretization\par}\medskip
@@ -206,4 +216,6 @@ NASA NPARC Alliance, Examining Spatial (Grid) Convergence. Introduction; Order o
 
 \url{https://www.grc.nasa.gov/www/wind/valid/tutorial/spatconv.html}
 \end{minipage}\par\medskip
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}Why can mass stay exact while your numerical waveform becomes nonsense?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}A mode carries its own error}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small The grid-scale mode decays when the factor magnitude is below 1, but grows above 1.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item For centered diffusion the highest-frequency mode has spatial eigenvalue -4D/\ensuremath{\Delta}x\ensuremath{{}^{2}}. Forward Euler at r=D\ensuremath{\Delta}t/\ensuremath{\Delta}x\ensuremath{{}^{2}}=0.6 multiplies it by 1-4r=-1.4; its size grows by 40 percent per step. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}At r=0.4, find amplification and decide whether the mode oscillates in sign and whether it grows.\StudioNote{NOTEBOOK LAB}Deliverable: Make two convergence tables: vary the grid in one, vary the time step in the other. Before coding: Predict which test isolates the spatial stencil. Pick units and axes for both errors. Run: For spatial error compare exact semi-discrete evolution with the continuum reference; then hold the grid fixed and compare Euler with exact semi-discrete evolution.\StudioNote{WORKSHOP CHECK}The second experiment can assess first-order time convergence only in the stable regime. Removing time error is important when measuring spatial error.\StudioNote{SOLUTION}Amplification is -0.6. The sign alternates but the amplitude decays by 40 percent per step.\StudioNote{CHECK YOUR REASONING}Zero mean in an unstable mode leaves total concentration unchanged; conservation is not a stability test.
 \end{document}

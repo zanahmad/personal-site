@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{292544}\definecolor{accent}{HTML}{4F4387}\definecolor{pale}{HTML}{FAF9FE}\definecolor{gold}{HTML}{915044}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Scientific Computing in Python / 2027\hfill Lecture 6}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Embeddings and scaled dot-product attention\par}\medskip
@@ -207,4 +217,6 @@ Vaswani and colleagues, Attention Is All You Need. Sections 3.2.1--3.2.3, equati
 \end{minipage}\par\medskip
 Python source materials: Phillip Kerger (2023). Course adaptation and additional exposition: Zan Ahmad.
 
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}At position two, attention can appear to read position three unless we explicitly remove that connection. Calculate one output before making the diagram larger.\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}Masking changes the normalized attention weights}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small For the query at position two, mask the third key and renormalize the first two weights; the hatched bars sum to one without assigning any weight to the future.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item Take three already-scaled scores [0, log(2), log(3)] and values (1,0), (0,3), and (2,1). Softmax weights are [1,2,3]/6, so the unmasked weighted sum is (7/6, 3/2). \item For a causal query in position two, mask key three before the softmax. New weights are [1,2,0]/3 and the output is (1/3, 2). \item Changing the future value (2,1) to (100,100) changes the unmasked output; it does not change this causally masked output. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}Before exponentiating, subtract log(3) from all three unmasked scores. Calculate the weights again. Why is setting the masked score to zero wrong?\StudioNote{NOTEBOOK LAB}Use the supplied fixed embeddings. Print shapes of Q, K, V, score matrix, and output. Mask before softmax, check row sums for valid rows, and add a perturbation test demonstrating that earlier queries cannot read later inputs.\StudioNote{SOLUTION}The exponentials become [1/3,2/3,1] and normalize to the same [1,2,3]/6. Setting a masked score to zero gives it weight proportional to exp(0) = 1; use a mask that excludes it before normalization.\StudioNote{CHECK YOUR REASONING}Rows are queries, columns are keys: normalize over keys for each fixed query. A whole row of masked keys needs explicit handling rather than an undefined softmax.
 \end{document}

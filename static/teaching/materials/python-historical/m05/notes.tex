@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{24313B}\definecolor{accent}{HTML}{745126}\definecolor{pale}{HTML}{FEF9EE}\definecolor{gold}{HTML}{764C20}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Scientific Computing in Python\hfill Lecture 5}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Least squares, principal components, and clustering\par}\medskip
@@ -232,4 +242,6 @@ scikit-learn common pitfalls. Sections 12.1--12.2.1: consistent preprocessing an
 \end{minipage}\par\medskip
 Python source materials: Phillip Kerger (2023). Course adaptation and additional exposition: Zan Ahmad.
 
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}The same array can be used to predict a response, compress predictors, or group observations. Which problem calls for which loss?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}One array, three different objectives}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small Use three distinct marks: vertical residual, orthogonal projection segment, and labeled centroid.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item Fit y on x using training points (0,1), (1,3), and (2,5). Least squares gives yhat = 1 + 2x; at the held-out (3,8), residual y \ensuremath{\mathchar"2200} yhat is 1. \item To see PCA without a response, take centered predictor points (\ensuremath{\mathchar"2200}2,\ensuremath{\mathchar"2200}1), (0,0), (2,1). They lie on the unit direction (2,1)/sqrt(5), so projection onto that axis has zero reconstruction error. \item To see clustering, initialize centroids \ensuremath{\mathchar"2200}2 and 2 for one-dimensional values [\ensuremath{\mathchar"2200}2, \ensuremath{\mathchar"2200}1, 2, 4]. Assign by distance, then recompute means \ensuremath{\mathchar"2200}1.5 and 3. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}Repeat the clustering with 0 appended. State a tie rule, perform one assignment/update, and report why numeric cluster labels are arbitrary.\StudioNote{NOTEBOOK LAB}Run one demo for each objective. Multiply a predictor by 100, then contrast raw and standardized PCA or distance clustering. Fit the scaler exclusively on the training rows when a held-out evaluation is involved.\StudioNote{SOLUTION}With ties assigned to the left center, the clusters are [\ensuremath{\mathchar"2200}2, \ensuremath{\mathchar"2200}1, 0] and [2, 4], hence new means \ensuremath{\mathchar"2200}1 and 3. Swapping labels preserves the partition.\StudioNote{CHECK YOUR REASONING}Preprocessing must be fit on training data when you plan to evaluate generalization; a PCA coordinate or cluster ID is not a measured class.
 \end{document}

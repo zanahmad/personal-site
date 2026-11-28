@@ -23,15 +23,49 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Computational Cardiology\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Cardiac phase and pressure feedback in a pulsatile circulation},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{F0F3F7}\definecolor{accent}{HTML}{82DBC9}\definecolor{pale}{HTML}{202F48}\definecolor{gold}{HTML}{F1C889}\definecolor{board}{HTML}{122038}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\draw[step=.48cm,accent!7!board,line width=.25pt] (current page.south west) grid (current page.north east);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Computational Cardiology \quad Lecture 4}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Cardiac phase and pressure feedback in a pulsatile circulation}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Fall 2024}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large When heart rate changes halfway through a beat, what happens to the cardiac clock?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{Rate updates a clock}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright Accumulated phase remains continuous at the rate change and reaches 1.5 cycles. Multiplying by the new rate would introduce a false jump.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-the-circulation-boundary-and-constitutive-laws}
 \begin{frame}[label=slide-storage-and-boundary-conditions-figure]{The two-pump circulation}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/circuit-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/circuit-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-the-circulation-boundary-and-constitutive-laws}
 \begin{frame}[t,fragile,label=slide-storage-and-boundary-conditions]{Storage and boundary conditions}
 \[V_i=V_{d,i}+C_i(\phi)P_i.\]\pause{} The six-region companion is closed. The source feedback paper uses a ventricle and arterial storage with prescribed reservoirs.
@@ -74,13 +108,13 @@ Zan Ahmad\par\smallskip
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-a-prescribed-resistance-disturbance}
 \begin{frame}[label=slide-a-resistance-disturbance-panel-1]{Arterial pressure under feedback}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/feedback-response-panel-1.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/feedback-response-panel-1.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-a-prescribed-resistance-disturbance}
 \begin{frame}[label=slide-a-resistance-disturbance-panel-2]{Systemic flow under feedback}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/feedback-response-panel-2.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/feedback-response-panel-2.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-a-prescribed-resistance-disturbance}
 \begin{frame}[label=slide-a-resistance-disturbance-panel-3]{Heart rate under feedback}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/feedback-response-panel-3.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/feedback-response-panel-3.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-a-prescribed-resistance-disturbance}
 \begin{frame}[t,fragile,label=slide-a-resistance-disturbance]{A resistance disturbance}
 \[R_s:17.86\longrightarrow8.93\longrightarrow17.86\quad\mathrm{mmHg\,min/L}.\]\pause{} The reductions begin at $30$ s and end at $60$ s in the supplied experiment.
@@ -100,5 +134,25 @@ The pressure filter and blood redistribution delay the rate response.\pause{} A 
 \renewcommand{\notestarget}{notes.pdf\#note-equilibrium-offsets-and-numerical-sensitivity}
 \begin{frame}[t,fragile,label=slide-quantities-retained-by-this-controller]{Quantities retained by this controller}
 Rate control changes cycle timing. It does not independently regulate contractility, vascular tone or venous return.\pause{} A centered plotting average is not the causal pressure filter used by the controller.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item For 0.5 s at 60 beats/min then 0.5 s at 120 beats/min, phase advances 0.5+1=1.5 cycles; current rate times elapsed time would give two cycles.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large At 72 beats/min for 0.25 s and 96 beats/min for 0.75 s, compute phase gain. Predict the direction of a pressure-feedback rate response if filtered pressure falls below target.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-workshop]{Computer workshop}
+\vspace{.20cm}\StudioKicker{COMPUTER WORKSHOP} Deliverable: Compare fixed rate and feedback for the same resistance perturbation. Before coding: Before opening the trace, predict which way the rate changes and sketch a lag between pressure and rate. Run: Change one value, either gain or pressure-filter time constant. Record baseline and final mean pressure, flow and rate; keep the plotted comparison interval fixed.\par\bigskip\StudioKicker{WHAT TO CHECK} A rate increase is expected after a sufficiently sustained pressure deficit if unsaturated. A proportional law need not remove steady pressure error; report any saturation.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} Phase gain is 0.3+1.2=1.5 cycles. Positive-gain negative feedback increases commanded rate, subject to bounds.\par\bigskip\StudioKicker{WATCH FOR} Use the integral of rate to advance phase. Substituting instantaneous rate into rate times time changes phase retroactively.
 \end{frame}
 \end{document}

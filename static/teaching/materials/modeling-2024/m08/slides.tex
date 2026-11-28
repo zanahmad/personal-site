@@ -23,12 +23,46 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Mathematical Modeling\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Osmotic water transport and cell volume},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{25382C}\definecolor{accent}{HTML}{246D62}\definecolor{pale}{HTML}{EDE7D6}\definecolor{gold}{HTML}{A04E34}\definecolor{board}{HTML}{F8F1E4}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\draw[gold!33!board,line width=.4pt] ([xshift=.48cm]current page.south west)--([xshift=.48cm]current page.north west);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Mathematical Modeling \quad Lecture 8}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Osmotic water transport and cell volume}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Fall 2024}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large A cell takes on water without importing any solute. Which measured quantity changes, and why does the inflow slow?}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{Water moves; retained solute stays put}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright A concentration versus volume graph falls as 1/V; the horizontal bath line intersects at the stable volume.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-amount-volume-and-particle-concentration}
 \begin{frame}[t,fragile,label=slide-an-impermeant-amount-in-a-changing-volume]{An impermeant amount in a changing volume}
 \[n=\text{constant},\qquad c_{\mathrm{in}}=n/V.\]\pause{} Water movement changes concentration without changing trapped solute amount.
@@ -47,7 +81,7 @@ Equal hydrostatic pressures and constant effective $L$ give\[J_{\mathrm{in}}=L(c
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-equilibrium-direction-of-motion-and-stability}
 \begin{frame}[label=slide-the-equilibrium-concentration-intersection-figure]{The equilibrium concentration intersection}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{osmotic-balance.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{osmotic-balance.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-equilibrium-direction-of-motion-and-stability}
 \begin{frame}[t,fragile,label=slide-the-equilibrium-concentration-intersection]{The equilibrium concentration intersection}
 \[n/V_*=c_{\mathrm{out}}\quad\Longrightarrow\quad V_*=n/c_{\mathrm{out}}.\]\pause{} For $n=300$ and exterior $150,300,450\,\mathrm{mM}$:\[V_*=2,1,2/3\,\mathrm{pL}.\]
@@ -82,7 +116,7 @@ Equal hydrostatic pressures and constant effective $L$ give\[J_{\mathrm{in}}=L(c
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-a-volume-update-and-its-concentration-consequence}
 \begin{frame}[label=slide-volume-and-concentration-trajectories-figure]{Volume and concentration trajectories}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{volume-trajectories.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{volume-trajectories.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-a-volume-update-and-its-concentration-consequence}
 \begin{frame}[t,fragile,label=slide-volume-and-concentration-trajectories]{Volume and concentration trajectories}
 All cases begin at $V_0=1\,\mathrm{pL}$ with $n=300\,\mathrm{fmol}$.\pause{}\par\medskip Swelling dilutes the trapped solute; shrinking concentrates it.\par\medskip The plotted step is $0.05\,\mathrm{s}$.
@@ -98,5 +132,20 @@ Check $cV=n$, positive volume, and the correct direction of flow.\pause{}\par\me
 \renewcommand{\notestarget}{notes.pdf\#note-limiting-cases-and-extension-to-volume-regulation}
 \begin{frame}[t,fragile,label=slide-additional-mechanisms-for-cell-volume-regulation]{Additional mechanisms for cell-volume regulation}
 Permeant ions require amount balances.\par Hydrostatic pressure requires mechanics.\par Active transport requires pump fluxes.\pause{}\par\medskip The present water-only calculation isolates osmosis; it does not establish cell survival or physiological regulation.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item An ideal membrane retains n=240 fmol. At V=0.8 pL, inside concentration is 300 mM, while the outside bath is 200 mM.\medskip \item With no hydrostatic counterpressure, the initial osmotic difference drives water inward. The volume where the difference vanishes is 240/200=1.2 pL.\medskip \item At V=1.0 pL the internal concentration is 240 mM. The concentration difference has fallen from 100 to 40 mM even though the internal amount remains 240 fmol.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large Predict what happens if the same fixed solute starts at V=1.6 pL. Simulate both starting volumes and mark the shared target. Try a step deliberately outside the notebook's monotone-step bound, then predict the unguarded first Euler update on paper.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} Initially 150 mM is below the 200 mM bath, so water leaves. Both continuous trajectories approach 1.2 pL from their starting side. At V=0.8 pL, conductance 0.002 pL/(mM s), and h=3 s, the unguarded update adds 0.6 pL and crosses the equilibrium. The notebook refuses that h; it cannot produce an overshoot plot with the guard in place.\par\bigskip\StudioKicker{WATCH FOR} Isotonic equilibrium here means equal modeled osmotic driving concentrations without a pressure difference; it does not imply water exchange ceases microscopically or the cell actively regulates volume.
 \end{frame}
 \end{document}

@@ -23,12 +23,46 @@
 \setbeamertemplate{footline}{\hspace{.7cm}\color{ink}\scriptsize Scientific Computing in Python / 2027\quad\href{\notestarget}{\noteslabel}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{.7cm}\vspace{.18cm}}
 \setbeamercovered{invisible}
 \hypersetup{pdfauthor={Zan Ahmad},pdftitle={Regression, classification, and multivariate data},pdfpagemode=UseNone}
+
+\definecolor{ink}{HTML}{292544}\definecolor{accent}{HTML}{4F4387}\definecolor{pale}{HTML}{E3DFF2}\definecolor{gold}{HTML}{915044}\definecolor{board}{HTML}{F1EFF9}
+
+\usepackage{newpxtext}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=ink,bg=board}
+\setbeamercolor{background canvas}{bg=board}
+\setbeamercolor{frametitle}{fg=ink,bg=board}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=gold}
+\setbeamercolor{block title}{fg=accent,bg=pale}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries,family=\rmfamily}
+\setbeamertemplate{frametitle}{\vspace{.19cm}\insertframetitle\par\vspace{.09cm}{\color{accent!55!board}\hrule height .5pt}\vspace{.19cm}}
+\setbeamercovered{invisible}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\StudioKicker}[1]{{\footnotesize\sffamily\color{accent}\bfseries #1}\par\medskip}
+\newlength{\studiofigsep}
+\setlength{\studiofigsep}{2pt}
+\newcommand{\StudioGraphic}[2][]{\begingroup\setlength{\fboxsep}{\studiofigsep}\setlength{\fboxrule}{.5pt}%
+  \fcolorbox{accent!55!board}{white}{\includegraphics[#1]{#2}}\endgroup}
+\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]\fill[accent!23!board] (current page.south west) rectangle ([yshift=.1cm]current page.south east);\end{tikzpicture}}
+
 \begin{document}
 \begin{frame}[plain]\vfill
 {\small\color{accent} Scientific Computing in Python / 2027 \quad Lecture 4}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Regression, classification, and multivariate data}\par\bigskip
 Zan Ahmad\par\smallskip
 {\small Proposed 2027; calendar dates pending}\par\vfill\end{frame}
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-opening]{Before the calculation}
+\vspace{.45cm}\StudioKicker{OPENING QUESTION} {\large A lab wants a yield estimate and a go/no-go decision. The target yield and the classifier's score cutoff are two separate thresholds.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-map]{A target threshold is not a decision threshold}
+\centering\vspace{.12cm}\includegraphics[width=.92\linewidth,height=.57\textheight,keepaspectratio]{revision-figure.pdf}\par\medskip\begin{minipage}{.94\linewidth}\small\raggedright The 80-unit line defines observed success; the 0.6 line turns classifier scores into actions. The third observation is above the first line and below the second.\end{minipage}
+\end{frame}
+
 \renewcommand{\notestarget}{notes.pdf\#note-the-design-matrix}
 \begin{frame}[t,fragile,label=slide-the-design-matrix]{The design matrix}
 \[
@@ -76,7 +110,7 @@ The same $\mu_j,s_j$ are used for all later predictions.
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-regression-and-classification-errors}
 \begin{frame}[label=slide-heldout-predictions-figure]{Heldout predictions}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{heldout-predictions.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{heldout-predictions.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-training-only-standardization}
 \begin{frame}[t,fragile,label=slide-prediction-on-a-new-experiment]{Prediction on a new experiment}
 \begin{verbatim}
@@ -114,7 +148,7 @@ The score of a new row is $s=(x-\mu)v_1$.
 \end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-distance-based-groups}
 \begin{frame}[label=slide-projection-groups-classification-figure]{Projection groups classification}
-\centering\includegraphics[width=.98\linewidth,height=.69\textheight,keepaspectratio]{presentation-figures/projection-groups-classification.pdf}\end{frame}
+\centering\StudioGraphic[width=.94\linewidth,height=.65\textheight,keepaspectratio]{presentation-figures/projection-groups-classification.pdf}\end{frame}
 \renewcommand{\notestarget}{notes.pdf\#note-principal-components}
 \begin{frame}[t,fragile,label=slide-reconstruction-error]{Reconstruction error}
 \[
@@ -136,5 +170,25 @@ Cluster assignments depend on predictor geometry, not on the success event.
 Fit scaling, regression, classification, projection and cluster centers using training data.
 \pause{}
 Evaluate each operation on the held-out experiment using its own stated target. Do not select the best-looking method from repeated test-set inspection.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-example]{Worked example}
+\vspace{.1cm}\begin{enumerate}\item Treat yield at least 80 units as success. For true yields [77,80,83] and regression predictions [79,81,78], residuals true minus predicted are [\ensuremath{\mathchar"2200}2,\ensuremath{\mathchar"2200}1,5]. The mean squared error is (4+1+25)/3 = 10.\medskip \item The event labels are [0,1,1]. A separate classifier with scores [0.4,0.6,0.55] and score cutoff 0.6 gives [0,1,0]: one true positive, one false negative, one true negative.\medskip \item A lower cutoff of 0.5 changes the decisions but neither the definition of success nor the regression error. PCA and clustering use predictors independently of these event labels.\medskip \end{enumerate}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-practice]{Work it out}
+\vspace{.4cm}\StudioKicker{PREDICT, THEN TEST} {\large Which variables may be used if the decision is made before the experiment? Show how to standardize a future temperature of 36 \ensuremath{{}^{\circ}}C when the training mean is 30 \ensuremath{{}^{\circ}}C and the training standard deviation is 4 \ensuremath{{}^{\circ}}C.}
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-workshop]{Computer workshop}
+\vspace{.20cm}\StudioKicker{COMPUTER WORKSHOP} Change cutoff before looking at final evaluation, keep the train/test split fixed, and report regression RMSE alongside confusion counts. Fit PCA/scaling on training predictors and transform held-out rows using the same fitted map.
+\end{frame}
+
+\renewcommand{\notestarget}{notes.pdf\#note-second-pass}
+\begin{frame}[t,label=slide-revision-debrief]{Debrief and check}
+\vspace{.23cm}\StudioKicker{SOLUTION} Use variables known before running the experiment (such as a planned temperature and duration), not its measured yield. The standardized input is (36\ensuremath{\mathchar"2200}30)/4 = 1.5 with training parameters fixed.\par\bigskip\StudioKicker{WATCH FOR} Correctly separated rows are not enough: preprocessing and model choice must avoid peeking at the test set, and predictor availability must match prediction time.
 \end{frame}
 \end{document}

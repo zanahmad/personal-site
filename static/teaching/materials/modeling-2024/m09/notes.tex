@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{25382C}\definecolor{accent}{HTML}{246D62}\definecolor{pale}{HTML}{FEFBF3}\definecolor{gold}{HTML}{A04E34}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Mathematical Modeling\hfill Lecture 9}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Membrane currents and Hodgkin--Huxley gate kinetics\par}\medskip
@@ -210,4 +220,6 @@ Zan Ahmad, Action Potential Propagation in Branched Neuronal Cables. Current rep
 
 \url{https://zanahmad.com/files/AP_Propagation.pdf}
 \end{minipage}\par\medskip
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}When does opening a sodium channel push membrane voltage down instead of up?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}The same open conductance can reverse current}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small Plot sodium current density in microamp/cm\ensuremath{{}^{2}} against voltage in mV; slope stays positive while current changes sign.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item Use outward-positive ionic current. With an effective sodium conductance of 0.2 mS/cm\ensuremath{{}^{2}} and E\_Na=50 mV, at V=\ensuremath{\mathchar"2200}60 mV the sodium current density is 0.2(\ensuremath{\mathchar"2200}110)=\ensuremath{\mathchar"2200}22 microamp/cm\ensuremath{{}^{2}} (inward). \item At V=60 mV, the same open conductance gives +2 microamp/cm\ensuremath{{}^{2}} (outward). At 50 mV it gives zero net current without closing the channel. \item The membrane equation subtracts outward-positive current. Holding other terms fixed, the first current raises V while the second lowers V. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}At fixed clamp voltage, a gate has alpha=0.3/ms, beta=0.2/ms and starts at 0. Calculate its long-time value and value after 2 ms. Then compare with the directly plotted gate trace or compute the exact constant-rate update.\StudioNote{SOLUTION}The equilibrium is 0.6 and the time constant is 2 ms. After 2 ms the gate is 0.6(1\ensuremath{\mathchar"2200}e\textasciicircum{}(\ensuremath{\mathchar"2200}1))\ensuremath{\approx}0.379. Clamp fixes the driving voltage while the gate still relaxes.\StudioNote{CHECK YOUR REASONING}Current sign and gate size are different quantities. Space clamp removes spatial gradients; voltage clamp prescribes V with applied current.
 \end{document}

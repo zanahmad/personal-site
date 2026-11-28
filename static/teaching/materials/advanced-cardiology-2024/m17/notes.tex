@@ -21,6 +21,16 @@
 \newtheorem{proposition}{Proposition}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{example}{Example}
 \numberwithin{equation}{section}
+
+\definecolor{ink}{HTML}{24313B}\definecolor{accent}{HTML}{145563}\definecolor{pale}{HTML}{F6FAFC}\definecolor{gold}{HTML}{69501C}
+
+\usepackage{newpxtext}
+\sectionfont{\color{ink}\raggedright}
+\setlength{\parskip}{7pt plus 1pt minus .7pt}
+\setlist[itemize]{itemsep=4pt,topsep=4pt}
+\renewcommand{\headrulewidth}{.6pt}
+\newcommand{\StudioNote}[1]{\par\smallskip\noindent{\color{accent}\footnotesize\sffamily\bfseries #1}\par\smallskip}
+
 \begin{document}
 {\small\scshape Computational Cardiology\hfill Lecture 17}\par\medskip
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\LARGE\bfseries\color{ink} Heat-flow operators, generators and finite spectral families\par}\medskip
@@ -174,4 +184,6 @@ Zan Ahmad, Advanced Topics in Computational Cardiology syllabus, Fall 2024. PDF 
 Loeffler, Ahmad, Chen and collaborators, Graph Fourier Neural Kernels: Learning Full PDE Trajectories Across Geometries and Anisotropic Parameter Fields. Main text section 2.1, printed/PDF page 3; Methods effective-closure discussion, printed/PDF page 14; SI section S 9, printed SI 16--17 / PDF 37--38.
 
 \end{minipage}\par\medskip
+\clearpage\section{Worked example and practice}
+\hypertarget{note-second-pass}{}\label{note:second-pass}\smallskip\href{slides.html\#frame=revision-opening\&step=1}{Opening slides}\quad \href{slides.html\#frame=revision-practice\&step=1}{Practice slide}\par \StudioNote{OPENING QUESTION}Which information in a heat profile can you still see after it has diffused for a while?\par\medskip\begin{center}\begin{minipage}{.95\linewidth}\centering{\large\bfseries\color{ink}Heat separates modes}\par\smallskip\includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{revision-figure.pdf}\par\smallskip{\small Normalized amplitude is constant for the mean and decays four times faster in the exponent for the second cosine than the first.}\end{minipage}\end{center} \Needspace{7\baselineskip}\subsection*{Worked example}\begin{enumerate}\item For insulated ends on [0,1] and diffusivity 1, initial 2+cos(\ensuremath{\pi}x) evolves to 2+e\ensuremath{{}^{-1}} cos(\ensuremath{\pi}x) at t=1/\ensuremath{\pi}\ensuremath{{}^{2}}. The mean remains 2 and the nonconstant mode has shrunk. \end{enumerate}\Needspace{6\baselineskip}\subsection*{Try it before reading the solution}Replace the cosine by cos(2\ensuremath{\pi}x). Find the new amplitude at the same time and say what happens to the mean.\StudioNote{NOTEBOOK LAB}Deliverable: Trace the same heat initial condition on two grids. Before coding: Predict which of its cosine coefficients decays first, and which should never decay under insulated boundaries. Run: Compare both grids at a fixed physical time to exact cosine attenuation. Keep all snapshots of a case in the same train/validation/test partition in any follow-up fit.\StudioNote{WORKSHOP CHECK}Mean remains constant for the sealed exact problem. A good grid refinement is not evidence for extrapolation to new diffusivity.\StudioNote{SOLUTION}Amplitude e\ensuremath{{}^{-4}}\ensuremath{\approx}0.0183; mean 2. Doubling spatial frequency quadruples the decay rate.\StudioNote{CHECK YOUR REASONING}The generator gives the instantaneous derivative; the solution operator advances state for a finite time.
 \end{document}
