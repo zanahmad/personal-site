@@ -10,7 +10,7 @@ description: "Original lecture slides and course materials from EN.553.285, Wint
 Johns Hopkins University · Winter 2026<br>
 Instructor: Zan Ahmad
 
-Original course PDFs, preserved as prepared for the class.
+Slides, syllabus, setup guides, and homework from Winter 2026.
 
 - [Winter 2026 syllabus (PDF)](/files/Python_Syllabus.pdf)
 - [Lecture 0: Getting Started + Basics of Programming in Python (PDF)](/files/scientific-python/Lecture_0__Intro_to_Python.pdf)

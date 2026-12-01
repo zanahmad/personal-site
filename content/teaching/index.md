@@ -27,11 +27,11 @@ description: "Courses I've designed, instructed, and assisted (organized by inst
 
 - [**EN.553.285 Introduction to Scientific Programming in Python**](/teaching/scientific-python/) – Winter 2026
 
-  Six revised lessons with PDF notes, slides, code, and practice.
+  Six lessons with PDF notes, slides, code, and practice.
 
 - **EN.553.285 Introduction to Scientific Programming in Python** – Winter 2025
 
-  [Original slides](/teaching/scientific-python-original/) (archived under Winter 2026).
+  The [Winter 2026 classroom slides](/teaching/scientific-python-original/) are also available.
 
 - **EN.800.130 Biomedical Engineering Innovation** – Summer 2025 · [Syllabus](/files/BMEISyllabus.pdf)
 
