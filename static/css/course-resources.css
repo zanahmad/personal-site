@@ -60,3 +60,35 @@
 .course-review-shortcuts li{padding:0;margin:8px 0;font-size:15px;line-height:1.6}
 .course-review-shortcuts a{display:inline-block;padding:2px 0}
 @media(max-width:680px){.course-power-links,.course-review-shortcuts{grid-template-columns:1fr}.course-power-links a{padding:16px}.course-review-shortcuts section{padding:16px}}
+
+/* Course landing page: current lecture first, then browse by task. */
+.course-intro{padding:14px 0 22px}
+.course-intro>.course-kicker{margin:16px 0 12px}
+.course-intro h1{margin-bottom:14px}
+.course-deck{margin-bottom:12px}
+.course-intro-bottom p{margin:.4rem 0}
+.course-feature{margin:20px 0 0;padding:22px 26px;background:#e9f2ef;border-color:#34746c}
+.course-feature h2{font-size:clamp(29px,3.2vw,37px);margin:0 0 8px}
+.course-feature p{margin:.35rem 0 .65rem}
+.course-feature-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;margin:12px 0}
+.course-hub .course-feature-primary{display:inline-flex;align-items:center;justify-content:space-between;gap:14px;min-height:44px;background:#175a57;color:#fff;border-radius:5px;padding:8px 14px;font-size:15px;font-weight:650;text-decoration:none}
+.course-hub .course-feature-primary:hover{background:#104341}
+.course-browse{display:block;scroll-margin-top:20px;padding:23px 0 22px}
+.course-browse h2{font:500 29px/1.15 "EB Garamond",Georgia,serif;margin:0 0 16px}
+.course-browse-groups{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:14px}
+.course-browse-groups section{min-width:0;border:1px solid #d7e2e3;border-radius:5px;padding:13px 16px;background:#fff}
+.course-browse-groups h3{font-size:15px;font-weight:700;margin:0 0 7px;color:#253d45;line-height:1.45}
+.course-browse-groups ul{list-style:none;margin:0;padding:0}
+.course-browse-groups li{margin:0}
+.course-browse-groups a{display:block;padding:4px 0;line-height:1.45}
+.course-study-method summary{cursor:pointer;font-weight:650;color:#285d6c;padding:4px 0}
+.course-study-method summary:focus-visible{outline:3px solid #9b64c7;outline-offset:4px}
+.course-study-method ol{margin-top:12px}
+@media(max-width:720px){
+  .course-intro{padding-top:8px}
+  .course-intro>.course-kicker{margin-top:14px}
+  .course-feature{padding:16px 17px}
+  .course-feature-actions{row-gap:10px}
+  .course-browse-groups{grid-template-columns:1fr;gap:10px}
+  .course-browse-groups a{padding:7px 0}
+}
