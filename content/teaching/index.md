@@ -5,6 +5,8 @@ draft: false
 description: "Courses I've designed, instructed, and assisted (organized by institution and role)."
 ---
 
+- [Teaching Videos](/teaching/teaching-videos/) · Selected classroom recordings
+
 #### Johns Hopkins University
 ##### Creator/Instructor:
 - [**EN.553.285 Introduction to Scientific Programming in Python**](/teaching/scientific-python-2027/) – Winter 2027; dates pending
