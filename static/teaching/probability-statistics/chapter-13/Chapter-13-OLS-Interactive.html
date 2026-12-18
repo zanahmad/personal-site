@@ -21,7 +21,7 @@ button,select{border-radius:3px;background:linear-gradient(#1E384C,#122838);padd
 nav{margin-bottom:8px;gap:4px}nav button{border-radius:4px 4px 0 0}nav button[aria-current=true]{background:#203D54}
 details{border-radius:3px;margin-top:12px;background:#0D2130;padding:10px 12px}
 .foot{font-size:.79rem}.lab-legend{font-size:.74rem;line-height:1.55;color:var(--muted);margin:8px 0}
-.math .katex{font-size:1.02em}.math .katex-display{white-space:normal}.plane-drag{touch-action:none;cursor:grab}.plane-drag[data-dragging=true]{cursor:grabbing}.plane-drag [data-plane-surface]{cursor:ns-resize}.plane-drag svg{user-select:none}.lab-tag{font:700 .69rem/1.5 "Courier New",monospace;letter-spacing:.03em;color:var(--muted);margin-bottom:8px;border-bottom:1px solid #27445A;padding-bottom:5px}
+.math .katex{font-size:1.02em}.math .katex-display{white-space:normal}.line-drag [data-line-handle]{cursor:ns-resize}.line-drag [data-line-body]{cursor:ns-resize}.plane-drag{touch-action:none;cursor:grab}.plane-drag[data-dragging=true]{cursor:grabbing}.plane-drag [data-plane-surface]{cursor:ns-resize}.plane-drag svg{user-select:none}.lab-tag{font:700 .69rem/1.5 "Courier New",monospace;letter-spacing:.03em;color:var(--muted);margin-bottom:8px;border-bottom:1px solid #27445A;padding-bottom:5px}
 @media(max-width:735px){.stage{grid-template-columns:minmax(0,1fr)}#visual{border-left:0;border-top:1px solid #365873}.panel:first-child{font-size:16px}}
 </style></head><body><main><header class="top"><div class="eyebrow">EN.553.211 · Johns Hopkins University · Fall 2026</div><p class="eyebrow">Regression laboratory · 13</p><h1>Ordinary least squares</h1><p>Chapter 13 · Probability &amp; Statistics for the Life Sciences · Zan Ahmad</p><a id="noteslink" href="Chapter-13-OLS-Student-Notes.pdf#page=1">Companion PDF notes</a></header>
 <nav aria-label="Chapter sections" id="nav"></nav><div class="bar"><div id="where" class="eyebrow"></div><div class="controls"><button id="back">← Back</button><button id="next">Next →</button></div></div><article id="stage" class="stage" aria-label="Lesson"></article><p class="foot muted">Use ← / → or the buttons to advance. Links to sections work in the companion notes. Interactive plots are illustrative unless identified as course data.</p></main><script>
@@ -101,6 +101,9 @@ const dot=(x,y,c,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
 const tx=(x,y,t)=>'<text class="plottext" x="'+x+'" y="'+y+'">'+t+'</text>';
 const rect=(x,y,w,h,c,alpha=1)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" opacity="'+alpha+'"/>';
 const axes=(x,y)=>line(43,265,485,265,'#365873')+line(43,25,43,265,'#365873')+tx(47,18,y)+tx(340,303,x);
+const clip=(x,a,b)=>Math.max(a,Math.min(b,x));
+const zoomView=(z,px=0,py=0)=>[(510-510/z)/2+px,(315-315/z)/2+py,510/z,315/z].join(' ');
+const plotZoom=(pic,get,set)=>{pic.addEventListener('wheel',e=>{e.preventDefault();set(get()*Math.exp(-e.deltaY*(e.deltaMode===1?.032:.0024)));},{passive:false});};
 const range=(id,label,min,max,step,val)=>'<label><span>'+label+'</span> <input id="'+id+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'"> <output id="'+id+'-value"></output></label>';
 const checkbox=(id,label,checked=false)=>'<label><input type="checkbox" id="'+id+'" '+(checked?'checked':'')+'> '+label+'</label>';
 let section=0,step=0,frame=0,seed=46823,simData;
@@ -109,9 +112,9 @@ function normal(){return Math.sqrt(-2*Math.log(uniform()))*Math.cos(2*Math.PI*un
 function sample(){simData=Array.from({length:6},()=>Array.from({length:250},()=>[4*uniform()-2,normal()]));}
 sample();
 function drawPlot(mode){
- const W=$('#visual'), bridge=mode==='bridge', data=bridge?plants:study, A=fit(data), unit=bridge?'cm':'points';W.innerHTML='<div id="picture"></div>'+range('slope','Trial slope '+m('b'),-.3,2.05,.0001,bridge&&step<2?.7:A.b)+range('height','Offset '+m('δ')+' from the mean-point line',-2,2,.01,bridge&&step<2?2+.7*A.x-A.y:mode==='fit'&&step===0?.8:0)+checkbox('center','Center coordinates: '+m('(xᵢ−x̄,yᵢ−ȳ)'),mode==='fit'&&step===1)+checkbox('squares','Show squares '+m('eᵢ²'),mode==='bridge'&&step===1)+
- '<div class="controls"><button id="mean">Through the mean</button><button id="best">Animate to best fit</button><button id="select">Next observation</button></div><div class="lab-legend">Magenta: observed '+m('yᵢ')+' · Green: prediction '+m('ŷᵢ')+' · Coral: residual '+m('eᵢ')+' · Gold: sample mean '+m('(x̄, ȳ)')+'</div><p id="stats" class="muted" aria-live="polite"></p><div id="fitStatus" class="lab-legend"></div><div id="loss"></div>';
- let selected=bridge?1:3;
+ const W=$('#visual'), bridge=mode==='bridge', data=bridge?plants:study, A=fit(data), unit=bridge?'cm':'points';W.innerHTML='<div id="picture" class="plane-drag line-drag"></div>'+range('slope','Trial slope '+m('b'),-.3,2.05,.0001,bridge&&step<2?.7:A.b)+range('height','Offset '+m('δ')+' from the mean-point line',-2,2,.01,bridge&&step<2?2+.7*A.x-A.y:mode==='fit'&&step===0?.8:0)+checkbox('center','Center coordinates: '+m('(xᵢ−x̄,yᵢ−ȳ)'),mode==='fit'&&step===1)+checkbox('squares','Show squares '+m('eᵢ²'),mode==='bridge'&&step===1)+
+ '<div class="controls"><button id="mean">Through the mean</button><button id="best">Animate to best fit</button><button id="select">Next observation</button><button id="lineZoomOut" aria-label="Zoom out line plot">−</button><button id="lineZoomIn" aria-label="Zoom in line plot">+</button><button id="lineReset">Reset view</button></div><p class="muted">Drag the line to change its height, or the blue handle to pivot around the sample mean. Drag the background to pan. Scroll over the plot to zoom.</p><div class="lab-legend">Magenta: observed '+m('yᵢ')+' · Green: prediction '+m('ŷᵢ')+' · Coral: residual '+m('eᵢ')+' · Gold: sample mean '+m('(x̄, ȳ)')+'</div><p id="stats" class="muted" aria-live="polite"></p><div id="fitStatus" class="lab-legend"></div><div id="loss"></div>';
+ let selected=bridge?1:3, zoom=1, panX=0, panY=0, drag=null, handleX=6.8;
  function tick(){
  if(!$('#slope'))return;let b=+$('#slope').value,d=+$('#height').value,c=A.y-b*A.x+d,center=$('#center').checked,X=x=>70+(x-.7)*51,Y=y=>260-(y-(bridge?0:3))*(bridge?24:25),res=data.map(([x,y])=>y-c-b*x),ss=res.reduce((s,x)=>s+x*x,0);
  let s=axes(center?'centered hours (x − x̄)':bridge?'daily light (hours)':'hours studied',center?'centered response (y − ȳ)':bridge?'growth (cm)':'test score');
@@ -120,10 +123,16 @@ function drawPlot(mode){
  if(center)s+=line(X(A.x),26,X(A.x),265,colors.green,1)+line(44,Y(A.y),484,Y(A.y),colors.green,1);
  s+=line(X(.2),Y(c+b*.2),X(8.7),Y(c+b*8.7),colors.green,3);
  data.forEach(([x,y],i)=>{let q=c+b*x,dy=Math.abs(Y(q)-Y(y)),u=X(x);if($('#squares').checked)s+=rect(u,Math.min(Y(q),Y(y)),dy,dy,colors.red,.12);s+=line(u,Y(y),u,Y(q),colors.red,i===selected?4:1.5)+dot(u,Y(q),colors.green,3)+dot(u,Y(y),'#F07AA5',i===selected?7:5)});
+ handleX=c+b*6.8>(bridge?9.25:11.9)?A.x-1.25:6.8;
+ const hx=X(handleX),hy=Y(c+b*handleX);
+ s+=line(X(.2),Y(c+b*.2),X(8.7),Y(c+b*8.7),'transparent',18).replace('<line ','<line data-line-body="true" pointer-events="stroke" ');
+ s+='<circle data-line-handle="true" cx="'+hx+'" cy="'+hy+'" r="9" stroke="#081521" stroke-width="2" fill="'+colors.blue+'"><title>Slope handle: drag to pivot around the mean</title></circle>';
  s+='</g>'+dot(X(A.x),Y(A.y),colors.gold,5)+tx(X(A.x)+7,Y(A.y)-8,center?'(0, 0) · sample mean':'sample mean');if(center)s+=tx(X(A.x)-4,281,'0')+tx(25,Y(A.y)+4,'0');
  for(const x of [1,2,3,4,5,6,7,8])s+=tx(X(x)-5,282,center?fmt(x-A.x,1):x);
  for(const y of bridge?[0,2,4,6,8]:[4,6,8,10,12])s+=tx(12,Y(y)+4,center?fmt(y-A.y,1):y);
- $('#picture').innerHTML=svg(s,'Scatterplot; magenta data, green fitted line, coral residuals, gold mean point');
+ $('#picture').innerHTML=svg(s,'Scatterplot with a draggable line and blue slope handle; magenta data, green predictions, coral residuals, gold mean point');
+ $('#picture svg').setAttribute('viewBox',zoomView(zoom,panX,panY));
+ $('#lineZoomOut').disabled=zoom<=.70;$('#lineZoomIn').disabled=zoom>=2.6;
  $('#slope-value').textContent=fmt(b,3);$('#height-value').textContent=fmt(d,2);
  const onFit=Math.abs(d)<1e-8&&Math.abs(b-A.b)<0.000051;
  const stats=$('#stats'), key=selected+':'+onFit;
@@ -141,7 +150,23 @@ function drawPlot(mode){
  W.oninput=()=>{cancelAnimationFrame(frame);tick()};
  const anim=(targetB,targetD,done)=>{cancelAnimationFrame(frame);let b=+$('#slope').value,d=+$('#height').value,t=performance.now();if(matchMedia('(prefers-reduced-motion: reduce)').matches){set(targetB,targetD);if(done)done();return}const run=n=>{let f=Math.min(1,(n-t)/750),u=1-(1-f)**3;set(b+(targetB-b)*u,d+(targetD-d)*u);if(f<1)frame=requestAnimationFrame(run);else if(done)done()};frame=requestAnimationFrame(run)};
  $('#mean').onclick=()=>anim(+$('#slope').value,0);$('#best').onclick=()=>{if(Math.abs(+$('#height').value)>1e-5){let b=+$('#slope').value;anim(b,0,()=>anim(A.b,0))}else anim(A.b,0)};
- $('#select').onclick=()=>{selected=(selected+1)%data.length;tick()};tick();
+ $('#select').onclick=()=>{selected=(selected+1)%data.length;tick()};
+ const pic=$('#picture'), setZoom=z=>{zoom=clip(z,.70,2.6);tick();};
+ $('#lineZoomOut').onclick=()=>setZoom(zoom/1.18);$('#lineZoomIn').onclick=()=>setZoom(zoom*1.18);
+ $('#lineReset').onclick=()=>{zoom=1;panX=0;panY=0;tick()};plotZoom(pic,()=>zoom,setZoom);
+ pic.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;cancelAnimationFrame(frame);
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,b:+$('#slope').value,d:+$('#height').value,panX,panY,hx:handleX,
+    mode:e.target.closest('[data-line-handle]')?'slope':e.target.closest('[data-line-body]')?'height':'pan'};
+  pic.setPointerCapture(e.pointerId);pic.dataset.dragging='true';e.preventDefault();
+ };
+ pic.onpointermove=e=>{if(!drag||e.pointerId!==drag.id)return;
+  const scale=(pic.clientWidth-2)*zoom/510, dx=(e.clientX-drag.x)/scale, dy=(e.clientY-drag.y)/scale, yUnit=bridge?24:25;
+  if(drag.mode==='height')set(drag.b,clip(drag.d-dy/yUnit,-2,2));
+  else if(drag.mode==='slope')set(clip(drag.b+(drag.d-dy/yUnit)/(drag.hx-A.x),-.30,2.05),0);
+  else{panX=clip(drag.panX-dx,-180,180);panY=clip(drag.panY-dy,-120,120);tick();}
+ };
+ pic.onpointerup=pic.onpointercancel=pic.onlostpointercapture=e=>{if(drag?.id===e.pointerId){drag=null;delete pic.dataset.dragging}};
+ tick();
 }
 function other(kind){
  const W=$('#visual'), PX=x=>46+(x+2.25)*96, PY=y=>251-(y+4)*16, common=(a,b)=>axes(a,b);
@@ -157,12 +182,13 @@ function other(kind){
  }else if(kind==='plane-data'){
  const rows=[[2,1,12],[3,1,11],[2,2,6],[3,2,11],[2.5,1.5,12.5]], predict=(x1,x2)=>10+2*x1-3*x2;
  const num=x=>String(+x.toFixed(6)).replace(/-/g,'−'), signed=x=>x>0?'+'+num(x):num(x);
- let selected=1,shift=0,azimuth=0,drag=null;
- W.innerHTML='<div id="picture" class="plane-drag"></div><div class="controls"><label>Observation <select id="planeRow">'+rows.map((_,i)=>'<option value="'+i+'"'+(i===selected?' selected':'')+'>Row '+(i+1)+'</option>').join('')+'</select></label><button id="planeShift" aria-pressed="false">Raise intercept by 1</button></div><p class="muted">Drag the plane up or down to change its intercept. Drag the open plot area sideways to rotate the view.</p>'+range('planeOffset','Intercept offset '+m('δ'),-2,2,.1,0)+range('planeView','View rotation (degrees)',-65,65,1,0)+'<div id="planeWork" aria-live="polite"></div><div id="planeTable"></div><p id="planeLoss" aria-live="polite"></p>';
+ let selected=1,shift=0,azimuth=0,pitch=0,zoom=1,drag=null;
+ W.innerHTML='<div id="picture" class="plane-drag"></div><div class="controls"><label>Observation <select id="planeRow">'+rows.map((_,i)=>'<option value="'+i+'"'+(i===selected?' selected':'')+'>Row '+(i+1)+'</option>').join('')+'</select></label><button id="planeShift" aria-pressed="false">Raise intercept by 1</button></div><p class="muted">Drag the plane up or down to change its intercept. Drag the background sideways to rotate or vertically to tilt. Scroll over the plot to zoom.</p>'+range('planeOffset','Intercept offset '+m('δ'),-2,2,.1,0)+range('planeView','View rotation (degrees)',-65,65,1,0)+range('planePitch','View tilt (degrees)',-25,25,1,0)+'<div class="controls"><button id="planeZoomOut" aria-label="Zoom out plane plot">−</button><button id="planeZoomIn" aria-label="Zoom in plane plot">+</button><button id="planeReset">Reset view</button></div><div id="planeWork" aria-live="polite"></div><div id="planeTable"></div><p id="planeLoss" aria-live="polite"></p>';
  function update(){
  const proj=(x1,x2,y)=>{const t=azimuth*Math.PI/180,u=x1-2.5,v=x2-1.5,
  r=u*Math.cos(t)-v*Math.sin(t),q=u*Math.sin(t)+v*Math.cos(t);
- return [220+99*r-76*q,207-20*r-26*q-14*(y-7)]}, plane=(x1,x2)=>proj(x1,x2,predict(x1,x2)+shift);
+ const tPitch=pitch*Math.PI/180, screenY=-20*r-26*q-14*(y-7), depth=12*r+70*q;
+ return [220+99*r-76*q,207+screenY*Math.cos(tPitch)+depth*Math.sin(tPitch)]}, plane=(x1,x2)=>proj(x1,x2,predict(x1,x2)+shift);
  let s='<polygon data-plane-surface="true" points="'+[[1.5,.6],[3.5,.6],[3.5,2.4],[1.5,2.4]].map(a=>plane(...a).join(',')).join(' ')+'" fill="#5AB0F2" fill-opacity=".15" stroke="#5AB0F2" stroke-width="1"/><g pointer-events="none">';
  for(let j=0;j<=5;j++){const x1=1.5+.4*j,x2=.6+.36*j;s+=line(...plane(x1,.6),...plane(x1,2.4),colors.blue,1)+line(...plane(1.5,x2),...plane(3.5,x2),colors.blue,1)}
  const o=proj(1.65,.70,5.45);
@@ -176,26 +202,31 @@ function other(kind){
  const [i,a,b,y,h,e,e2]=values[selected],total=values.reduce((t,d)=>t+d[6],0);s+='</g>';
  const yh=shift?'ŷ_i(δ)':'ŷᵢ',err=shift?'e_i(δ)':'eᵢ', head=[m('i'),m('x_{1i}'),m('x_{2i}'),m('yᵢ'),m(yh),m(err),m(shift?'e_i(δ)²':'eᵢ²')];
  $('#picture').innerHTML=svg(s,'Synthetic observations in magenta, predictions in green, and vertical residuals in coral; highlighted row '+i);
+ $('#picture svg').setAttribute('viewBox',zoomView(zoom));
+ $('#planeZoomOut').disabled=zoom<=.70;$('#planeZoomIn').disabled=zoom>=2.6;
  $('#planeWork').innerHTML=p('Row '+i+': '+m(yh+'='+num(10+shift)+'+2('+num(a)+')−3('+num(b)+')='+num(h))+'.')+
  p(m(err+'='+num(y)+'−'+num(h)+'='+signed(e))+', so '+m((shift?'e_i(δ)²':'eᵢ²')+'='+num(e2))+'.');
  $('#planeTable').innerHTML=tab(head,values.map((row,k)=>row.map((x,j)=>{const v=j===5?signed(x):num(x);return k===selected?'<strong>'+v+'</strong>':v})));
  $('#planeLoss').innerHTML=(shift?'Shifted plane: ':'OLS plane: ')+m('RSS='+values.map(r=>num(r[6])).join('+')+'='+num(total))+'.';
  $('#planeShift').textContent=shift?'Restore OLS intercept':'Raise intercept by 1';$('#planeShift').setAttribute('aria-pressed',String(Boolean(shift)));
- $('#planeOffset').value=shift;$('#planeOffset-value').textContent=signed(shift);$('#planeView').value=azimuth;$('#planeView-value').textContent=num(azimuth)+'°';
+ $('#planeOffset').value=shift;$('#planeOffset-value').textContent=signed(shift);$('#planeView').value=azimuth;$('#planeView-value').textContent=num(azimuth)+'°';$('#planePitch').value=pitch;$('#planePitch-value').textContent=num(pitch)+'°';
  }
- const pic=$('#picture'), clamp=(x,a,b)=>Math.min(b,Math.max(a,x)), setShift=x=>{shift=clamp(Math.round(x*10)/10,-2,2);update()},setView=x=>{azimuth=clamp(Math.round(x),-65,65);update()};
+ const pic=$('#picture'), clamp=(x,a,b)=>Math.min(b,Math.max(a,x)), setShift=x=>{shift=clamp(Math.round(x*10)/10,-2,2);update()},setView=(x,t=pitch)=>{azimuth=clamp(Math.round(x),-65,65);pitch=clamp(Math.round(t),-25,25);update()},setZoom=z=>{zoom=clip(z,.70,2.6);update()};
  $('#planeRow').onchange=e=>{selected=+e.target.value;update()};
  $('#planeShift').onclick=()=>setShift(shift?0:1);
  $('#planeOffset').oninput=e=>setShift(+e.target.value);
  $('#planeView').oninput=e=>setView(+e.target.value);
+ $('#planePitch').oninput=e=>setView(azimuth,+e.target.value);
+ $('#planeZoomOut').onclick=()=>setZoom(zoom/1.18);$('#planeZoomIn').onclick=()=>setZoom(zoom*1.18);
+ $('#planeReset').onclick=()=>{zoom=1;setView(0,0)};plotZoom(pic,()=>zoom,setZoom);
  pic.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;
-  drag={id:e.pointerId,x:e.clientX,y:e.clientY,shift,azimuth,mode:e.target.closest('[data-plane-surface]')?'height':'orbit'};
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,shift,azimuth,pitch,mode:e.target.closest('[data-plane-surface]')?'height':'orbit'};
   pic.setPointerCapture(e.pointerId);pic.dataset.dragging='true';e.preventDefault();
  };
  pic.onpointermove=e=>{if(!drag||e.pointerId!==drag.id)return;
-  const scale=pic.clientWidth/510;
-  if(drag.mode==='height')setShift(drag.shift-(e.clientY-drag.y)/(14*scale));
-  else setView(drag.azimuth+(e.clientX-drag.x)*.45/scale);
+  const scale=(pic.clientWidth-2)*zoom/510;
+  if(drag.mode==='height')setShift(drag.shift-(e.clientY-drag.y)/(14*Math.cos(pitch*Math.PI/180)*scale));
+  else setView(drag.azimuth+(e.clientX-drag.x)*.45/scale,drag.pitch+(e.clientY-drag.y)*.25/scale);
  };
  pic.onpointerup=pic.onpointercancel=pic.onlostpointercapture=e=>{if(drag?.id===e.pointerId){drag=null;delete pic.dataset.dragging}};
  update();
