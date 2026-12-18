@@ -1,0 +1,177 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chapter 13 | Ordinary least squares</title><link rel="stylesheet" href="ols-math/katex.min.css"><script src="ols-math/katex.min.js"></script><style>
+:root{color-scheme:dark;--bg:#081521;--ink:#F4F7FB;--muted:#AFC1CF;--blue:#5AB0F2;--pink:#F07AA5;--green:#55D68B;--red:#FF705D;--gold:#F4C95D;--purple:#B59AF2;--panel:#102638}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Avenir Next",Avenir,"Trebuchet MS",sans-serif}main{max-width:1150px;margin:auto;padding:clamp(14px,4vw,52px)}h1,h2,h3,p{margin:.4em 0}h1{font-size:clamp(2.1rem,6vw,4.5rem);line-height:1.02;letter-spacing:-.055em}h2{font-size:clamp(1.45rem,3vw,2.55rem);line-height:1.2}h3{line-height:1.25}a{color:var(--blue)}small,.muted{color:var(--muted)}.eyebrow{color:var(--gold);letter-spacing:.15em;font-size:.78em;text-transform:uppercase;font-weight:750}.top{border-bottom:1px solid #27445A;padding:0 0 16px}nav,.controls,.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}nav{margin:18px 0}.bar{justify-content:space-between;margin:14px 0}button,select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid #365873;border-radius:6px;padding:5px 11px;cursor:pointer}button:hover,button:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}button[aria-current=true]{border-color:var(--gold);color:var(--gold)}button:disabled{opacity:.4;cursor:default}.stage{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}.panel,details{background:var(--panel);border:1px solid #28485F;border-radius:10px;padding:clamp(12px,2vw,24px)}.wide{grid-column:1/-1}svg{width:100%;height:auto;display:block}.math{font-family:"STIX Two Text",Cambria,Georgia,serif;font-size:1.09em;color:var(--gold)}.chip{display:inline-block;border:1px solid #365873;padding:1px 8px;margin:2px;border-radius:5px;color:var(--muted)}label{display:block;margin:6px 0}input[type=range]{width:min(250px,100%);vertical-align:middle;accent-color:var(--blue)}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.9em}th,td{text-align:left;padding:.32em;border-bottom:1px solid #365873}summary{cursor:pointer;color:var(--gold);font-weight:650}.scroll{overflow-x:auto}.foot{margin-top:22px;border-top:1px solid #27445A;padding-top:10px}.plottext{fill:#AFC1CF;font-size:13px}@media(max-width:735px){.stage{grid-template-columns:1fr}.panel{padding:13px}main{padding:16px}nav button{font-size:.85rem}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+/* The Galton Board's Georgia lesson / Verdana workbench hierarchy, in dark ink. */
+body{font:15px/1.55 Verdana,Tahoma,sans-serif}
+main{padding:clamp(12px,3vw,36px)}
+.top{background:#0D2130;border:1px solid #365873;border-top:3px solid #5A7890;padding:clamp(16px,3vw,26px)}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.02em}
+h1{font-size:clamp(2.1rem,5.2vw,3.75rem)}h2{font-size:clamp(1.5rem,3vw,2.2rem)}
+.eyebrow{font:700 .73rem/1.5 Verdana,Tahoma,sans-serif;letter-spacing:.105em}
+.stage{gap:0;grid-template-columns:minmax(0,1fr) minmax(0,1.32fr);border:1px solid #365873;border-top:3px solid #365873;box-shadow:2px 2px 0 #06111b}
+.panel{min-width:0;border:0;border-radius:0}
+.panel:first-child{font:17px/1.57 Georgia,"Times New Roman",serif;background:#102638}
+.panel h2{line-height:1.2;margin-bottom:.6em}
+.panel p+p{margin-top:.85em}
+#visual{background:#0A1C2B;border-left:1px solid #365873;font-size:.83rem}
+#visual svg{background:#091926;border:1px solid #27445A;margin-bottom:7px}
+svg text{font-family:Georgia,"Times New Roman",serif}
+.math{font-family:"STIX Two Text",Cambria,Georgia,serif;font-size:1.08em;color:#F4C95D;overflow-wrap:anywhere}
+button,select{border-radius:3px;background:linear-gradient(#1E384C,#122838);padding:5px 9px;font-size:.87rem}
+nav{margin-bottom:8px;gap:4px}nav button{border-radius:4px 4px 0 0}nav button[aria-current=true]{background:#203D54}
+details{border-radius:3px;margin-top:12px;background:#0D2130;padding:10px 12px}
+.foot{font-size:.79rem}.lab-legend{font-size:.74rem;line-height:1.55;color:var(--muted);margin:8px 0}
+.math .katex{font-size:1.02em}.math .katex-display{white-space:normal}.lab-tag{font:700 .69rem/1.5 "Courier New",monospace;letter-spacing:.03em;color:var(--muted);margin-bottom:8px;border-bottom:1px solid #27445A;padding-bottom:5px}
+@media(max-width:735px){.stage{grid-template-columns:minmax(0,1fr)}#visual{border-left:0;border-top:1px solid #365873}.panel:first-child{font-size:16px}}
+</style></head><body><main><header class="top"><div class="eyebrow">EN.553.211 · Johns Hopkins University · Fall 2026</div><p class="eyebrow">Regression laboratory · 13</p><h1>Ordinary least squares</h1><p>Chapter 13 · Probability &amp; Statistics for the Life Sciences · Zan Ahmad</p><a id="noteslink" href="Chapter-13-OLS-Student-Notes.pdf#page=1">Companion PDF notes</a></header>
+<nav aria-label="Chapter sections" id="nav"></nav><div class="bar"><div id="where" class="eyebrow"></div><div class="controls"><button id="back">← Back</button><button id="next">Next →</button></div></div><article id="stage" class="stage" aria-label="Lesson"></article><p class="foot muted">Use ← / → or the buttons to advance. Links to sections work in the companion notes. Interactive plots are illustrative unless identified as course data.</p></main><script>
+'use strict';
+const $=s=>document.querySelector(s), study=[[2.1,6],[1.5,5],[6.4,10],[4.5,8],[3,8],[4.4,9]], grocery=[[2,95.75],[2,110.19],[3,118.33],[4,150.92],[1,85.86],[5,180.62]];
+const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
+function fit(a){let x=avg(a.map(p=>p[0])),y=avg(a.map(p=>p[1])),xx=0,xy=0,tt=0;for(const [u,v] of a){xx+=(u-x)**2;xy+=(u-x)*(v-y);tt+=(v-y)**2}let b=xy/xx,c=y-b*x,ss=a.reduce((s,[u,v])=>s+(v-c-b*u)**2,0),rse=Math.sqrt(ss/(a.length-2));return{x,y,xx,xy,tt,b,c,ss,rse,se:rse/Math.sqrt(xx),r2:1-ss/tt}}
+
+const sub={'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','ₓ':'x','ᵧ':'y','ₖ':'k','ᵢ':'i','ⱼ':'j','ₙ':'n','₋':'-', 'ₐ':'a'};
+function tex(s){
+ const dict={'β̂':'\\widehat{\\beta}','ŷ':'\\widehat{y}','x̄':'\\bar{x}','ȳ':'\\bar{y}','ε̄':'\\bar{\\varepsilon}','β':'\\beta','σ':'\\sigma','ε':'\\varepsilon','α':'\\alpha','Δ':'\\Delta','Σ':'\\sum','∼':'\\sim','−':'-','⋯':'\\cdots','𝐗':'\\mathbf{X}','≥':'\\ge','≤':'\\le','≠':'\\ne','≈':'\\approx','±':'\\pm ','²':'^{2}','|':'\\mid '};
+ let out=s.replace(/β̂|ε̄|x̄|[ŷȳβσεαΔΣ∼−⋯𝐗≥≤≠≈±²|]/gu,t=>dict[t]).replace(/[₀₁₂₃₄₅₆₇₈₉ₓᵧₖᵢⱼₙ₋ₐ]+/g,v=>'_{'+[...v].map(q=>sub[q]).join('')+'}');
+ out=out.replace(/\\(sum|beta|sigma|varepsilon|alpha|Delta|cdots|le|ge|approx|sim)(?=[A-Za-z])/g,'\\$1{}').replace(/\b(RSS|TSS|RSE|Var|SE|Uniform)\b/g,'\\operatorname{$1}').replace(/\bAdjusted /g,'\\mathrm{Adjusted}\\ ').replace(/√\((.*?)\)/g,'\\sqrt{$1}').replace(/√(S_\{xx\}|2)/g,'\\sqrt{$1}');
+ if(s.startsWith('2P('))out=out.replace('\\mid t_{j}\\mid','\\lvert t_{j}\\rvert');
+ return out;
+}
+
+function prose(){
+ const re=/(?:H[₀ₐ](?::\s?β[₀₁ⱼ][=≠]0)?|E\[Y\|X=x\]|[ab]=ȳ−bx̄|Σᵢeᵢ=0|eᵢ−Δ|[xyε]̄|\(x̄, ȳ\)|[Ŷŷβ][̂]?[₀₁₂ₖᵢⱼ]+|[xyeεXYZSRT][₀₁₂₃₄₅₆₇₈₉ₓᵧₖᵢⱼₙ₋]+(?:²)?|[Rσ]²|[αβσεΔ]|\b(?:RSS|TSS|RSE)\b)/gu;
+ const walk=document.createTreeWalker($('#stage .panel'),NodeFilter.SHOW_TEXT);
+ const jobs=[];for(let n=walk.nextNode();n;n=walk.nextNode()){if(!n.parentElement.closest('.math')&&[...n.data.matchAll(re)].length)jobs.push(n);}
+ for(const n of jobs){const out=document.createDocumentFragment();let i=0;for(const hit of n.data.matchAll(re)){out.append(n.data.slice(i,hit.index));const slot=document.createElement('span');slot.innerHTML=m(hit[0]);out.append(slot.firstChild);i=hit.index+hit[0].length}out.append(n.data.slice(i));n.replaceWith(out)}
+}
+const plants=[[2,2],[3,7],[4,4],[5,6],[5,5],[6,8],[7,7],[8,9]], A=fit(study),G=fit(grocery), fmt=(x,n=3)=>Number(x).toFixed(n), m=s=>'<span class="math">'+(window.katex?katex.renderToString(tex(s),{throwOnError:false,strict:'ignore'}):s)+'</span>', p=s=>'<p>'+s+'</p>', sol=(q,a)=>'<details><summary>Show worked solution</summary>'+p(a)+'</details>', tab=(hd,rows)=>'<div class="scroll"><table><thead><tr>'+hd.map(d=>'<th scope="col">'+d+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(d=>'<td>'+d+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const studyTable=tab(['Student','Hours','Score'],study.map((v,i)=>[i+1,...v])), BB=[['Intercept','−177.19','−1.68','.1067'],['Singles','.196','1.48','.1520'],['Doubles','1.318','5.67','< .001'],['Triples','1.120','1.38','.1805'],['Home runs','1.732','10.92','< .001'],['Stolen bases','.419','1.67','.1088'],['Caught stealing','−.706','−.75','.4572']];
+const sections=[
+['bridge','From Chapter 2',[
+['Same points, new question','In <a href="https://zanahmad.com/lectures/probability-statistics/covariance-correlation-regression/">Chapter 2</a> we used covariance and correlation to describe how two quantities move together. Now choose a line to predict the response at a given predictor value. The eight greenhouse observations '+m('(xᵢ,yᵢ)')+' stay fixed: '+m('xᵢ')+' is daily light (hours), '+m('yᵢ')+' is growth (cm). A trial line '+m('ŷᵢ(a,b)=a+bxᵢ')+' assigns one prediction to each measured '+m('xᵢ')+'. Compare observed and fitted growth at that same input.','plot'],
+['A vertical miss','For plant 2, '+m('x₂=3, y₂=7')+' and the trial line gives '+m('ŷ₂=2+0.7(3)=4.1')+' cm. The coral segment has signed residual '+m('e₂=y₂−ŷ₂=2.9')+' cm: it is vertical because '+m('x₂')+' does not change. Turn on squares to compare the loss '+m('Σᵢeᵢ²')+' across trial slopes '+m('b')+'.','plot'],
+['Correlation becomes a slope',m('β̂₁ = Sₓᵧ/Sₓₓ = r(sᵧ/sₓ)')+' converts the unitless correlation into growth centimeters per hour of daily light here. Correlation is symmetric; prediction has a direction. Reversing the roles of the axes solves a different problem.','plot']
+]],
+['model','Population vs sample',[
+['The line we want, and the line we have',m('Y = β₀ + β₁X + ε; E[Y|X=x] = β₀ + β₁x')+'. Here '+m('E[ε|X=x]=0')+'. The population slope '+m('β₁')+' is the mean difference per unit '+m('x')+'; '+m('β₀=E[Y|X=0]')+' may refer to an unobserved predictor value. The fitted coefficients '+m('β̂₀, β̂₁')+' estimate '+m('β₀, β₁')+'.','sim'],
+['Distinguish an error from a residual','The unobserved signed error is '+m('εᵢ=yᵢ−(β₀+β₁xᵢ)')+'; the observed signed residual is '+m('eᵢ=yᵢ−(β̂₀+β̂₁xᵢ)')+'. Repeated samples change '+m('(β̂₀,β̂₁)')+', not the population coefficients.','sim'],
+['Change the noise, not the population slope','The gold reference in the model is the population mean '+m('E[Y|X=x]=3+2x')+' with '+m('X∼Uniform(−2,2)')+' and independent '+m('ε∼N(0,σ²)')+' (variance convention). Six samples have 50 observations each. Use the noise control to compare fitted lines with the population line at '+m('σ=√2')+' and '+m('σ=0.5')+'. Smaller noise gives less sampling variability, not a different population model.','sim']
+]],
+['fit','Find the OLS line',[
+['Fix the tilt; slide the line',m('eᵢ(a,b)=yᵢ−a−bxᵢ; RSS(a,b)=Σᵢeᵢ(a,b)²')+'. At fixed slope b, the intercept a=ȳ−bx̄ makes Σᵢeᵢ=0. Adding a vertical shift Δ changes the residual to eᵢ−Δ and raises RSS by '+m('nΔ²')+'; the cross term cancels.','plot'],
+['Center the clouds','Toggle centered coordinates. Each point becomes '+m('(xᵢ − x̄, yᵢ − ȳ)')+'. The line through the mean now goes through the origin. Its tilt and residual lengths have not changed.','plot'],
+['Keep the mean point fixed and pivot','Once the line passes through the mean, pivot around it. '+m('RSS(b) = Sᵧᵧ − 2bSₓᵧ + b²Sₓₓ')+'. The bowl reaches its minimum at '+m('β̂₁ = Sₓᵧ/Sₓₓ; β̂₀ = ȳ − β̂₁x̄')+'. Here '+m('Sₓₓ=Σᵢ(xᵢ−x̄)²')+' and '+m('Sₓᵧ=Σᵢ(xᵢ−x̄)(yᵢ−ȳ)')+'. The minimum is unique if '+m('Sₓₓ>0')+'.','plot'],
+['Read the six-student fit','A score at 4.5 hours is 8; what does the line predict?'+studyTable+sol('','The fitted line is '+m(fmt(A.c,4)+' + '+fmt(A.b,4)+'x')+'. Prediction = '+fmt(A.c+A.b*4.5,3)+'; residual = '+fmt(8-A.c-A.b*4.5,3)+' points. The line overpredicts.'),'plot'],
+['Why the coefficients are centered at the truth',m('β̂₁ − β₁ = Σᵢ(xᵢ−x̄)εᵢ / Sₓₓ')+' and '+m('β̂₀ − β₀ = ε̄ − (β̂₁−β₁)x̄')+'. Conditional mean-zero errors make both differences zero in expectation over repeated samples. The cancellation uses '+m('Σ(xᵢ−x̄)=0')+', not normality.','sim']
+]],
+['inference','Slope and intercept inference',[
+['Uncertainty in the coefficients',m('Var(β̂₁|𝐗)=σ²/Sₓₓ')+' and '+m('Var(β̂₀|𝐗)=σ²(1/n+x̄²/Sₓₓ)')+' for uncorrelated, equal-variance errors. With normal errors the coefficients are normally distributed conditional on X. Wider x spread makes the slope less variable.','sim'],
+['Estimate the unknown σ',m('s² = RSS/(n−2); SE(β̂₁)=s/√Sₓₓ; SE(β̂₀)=s√(1/n+x̄²/Sₓₓ)')+'. RSE = s describes spread around the line in response units; slope SE describes variability of the estimated tilt in response units per predictor unit. Under the stated Gaussian model, '+m('T=(β̂ⱼ−βⱼ)/SE(β̂ⱼ)∼tₙ₋₂')+' conditional on the design '+m('𝐗')+'.','plot'],
+['Example 1 · a 90% interval','Estimate '+m('β₁')+' from the six observations. Compute '+m('eᵢ=yᵢ−ŷᵢ')+' and '+m('RSS=Σᵢeᵢ²')+'; then substitute '+m('SE(β̂₁)')+' in the interval '+m('β̂₁±t^{*}SE(β̂₁)')+' with '+m('t^{*}=t_{.95,4}')+'.'+sol('','Residuals: '+study.map(([x,y])=>fmt(y-A.c-A.b*x,4)).join(', ')+'. RSS ≈ '+fmt(A.ss,4)+', s ≈ '+fmt(A.rse,4)+', Sₓₓ = '+fmt(A.xx)+', SE ≈ '+fmt(A.se,4)+'. With t* = 2.1318 and 4 df, the interval is ('+fmt(A.b-2.1318*A.se,4)+', '+fmt(A.b+2.1318*A.se,4)+') points/hour.'),'plot'],
+['Example 2 · test at 1%','Test '+m('H₀:β₁=0')+' against '+m('Hₐ:β₁≠0')+' at '+m('α=.01')+'. A zero slope is no linear mean association; it is not a claim of independence.'+sol('','t = '+fmt(A.b/A.se,3)+' with 4 df. The two-sided cutoff is 4.604 and p ≈ .0053, so reject at 1%. This supports a positive association, not causation. A two-sided confidence interval agrees with a test at its matching level.'),'t']
+]],
+['fit-quality','How well does it fit?',[
+['Residual scale','RSE estimates the error SD under the model. It has the same units as y, not squared units, and is not a prediction interval. Smaller is better only with context: compare on a common response scale and check residual structure.','plot'],
+['Example 3 · advertising','For 200 stores, sales and ad spending are both in thousands of dollars, x̄=3.4, a=7.03, b=2.05, RSS=2104.2648. Calculate RSE and RSE/ȳ.'+sol('','ȳ = 7.03 + 2.05(3.4) = 14.00 thousand dollars. RSE = √(2104.2648/198) = '+fmt(Math.sqrt(2104.2648/198),3)+' thousand dollars, about '+fmt(100*Math.sqrt(2104.2648/198)/14,1)+'% of mean sales. This is a scale comparison, not a mean percentage prediction error.'),''],
+['Mean-only versus fitted','Start with '+m('ȳ')+' for everyone. '+m('TSS=Σᵢ(yᵢ−ȳ)²')+'. With an intercept, fitted deviations and residuals are orthogonal: '+m('Σᵢ(ŷᵢ−ȳ)eᵢ=0')+'. So total variation splits into fitted and residual sums of squares. The fractional drop is '+m('R²=1−RSS/TSS')+' (when '+m('TSS>0')+').','bars'],
+['Example 4 · grocery costs','Use the household-size and spending pairs to calculate R². Keep the mean as the baseline.'+tab(['Size','Spending ($)'],grocery)+sol('','Refitting the listed data gives a='+fmt(G.c,4)+', b='+fmt(G.b,4)+', RSS='+fmt(G.ss,2)+', TSS='+fmt(G.tt,2)+', R²='+fmt(G.r2,4)+'. Using the slide’s rounded prediction equation barely changes R². That is about '+fmt(100*G.r2,1)+'% of observed spending variation around the mean, not guaranteed future accuracy.'),'bars'],
+['R² is not a model check','For simple OLS with an intercept and nonconstant response, R²=r². R² is dimensionless, does not reveal the direction, and a good value depends on the question. Look at scatter and residuals; do not infer causation or prediction quality from R² alone.','diag']
+]],
+['multiple','Several predictors',[
+['From a line to a plane',m('E[Y|X]=β₀+β₁X₁+⋯+βₖXₖ')+'. Change only '+m('Xⱼ')+' by one unit; the fitted mean changes by '+m('β̂ⱼ')+' response units. With two predictors, the mean surface is a plane.','plane'],
+['Same optimization, more coefficients',m('RSS = Σ[yᵢ − (b₀+b₁xᵢ₁+⋯+bₖxᵢₖ)]²')+'. Rows are observations, columns are predictors, and the intercept column is all ones. Fit with software rather than applying the one-predictor formula independently. Exact collinearity makes coefficients nonunique.','plane'],
+['Predict a response, then ask a scientific question','On an illustrative plane ŷ=10+2x₁−3x₂, moving x₁ from 2 to 3 at x₂=1 increases prediction from 11 to 13. Compare like with like; not every hold-fixed change is realistic, and adjustment is not automatically causal.','plane']
+]],
+['tests','Overall and individual tests',[
+['Example 5 · baseball ANOVA','For '+m('n=30')+' teams and '+m('k=6')+' slopes, test '+m('H₀:β₁=⋯=β₆=0')+' against the alternative that at least one slope is nonzero. Fill in the mean squares and degrees of freedom.'+tab(['Source','df','SS'],[['Regression',6,'178,791'],['Residual',23,'20,341'],['Total',29,'199,132']])+sol('','MSreg = 178791/6 ≈ 29798.5, MSres = 20341/23 ≈ 884.39. F(6,23) ≈ 33.69 (rounding); p &lt; .001, so reject the all-zero slopes null. R² = 178791/199132 ≈ '+fmt(178791/199132,4)+'.'),''],
+['Example 6 · baseball coefficients','Which predictors show individual evidence of a nonzero coefficient at 5%, conditional on the others?'+tab(['Term','Estimate','t','p'],BB.map(r=>r.map(s=>s.replace('<','&lt;'))))+sol('','Doubles and home runs do. A one-unit increase in doubles is associated with an estimated 1.318 more runs holding the five other variables fixed. For H₀: βⱼ=0 use '+m('tⱼ=β̂ⱼ/SE(β̂ⱼ)')+'; the p-value is '+m('2P(T₂₃≥|tⱼ|)')+'. The intercept at all predictors zero is not necessarily meaningful.'),''],
+['Ordinary versus adjusted R²','On the same rows with an intercept, adding predictors cannot increase RSS, so R² cannot decrease. '+m('Adjusted R² = 1 − [RSS/(n−k−1)]/[TSS/(n−1)]')+'. It penalizes degrees of freedom, can decrease, and can be negative. It is not a validation score.'+sol('','For the baseball fit: adjusted R² ≈ '+fmt(1-(20341/23)/(199132/29),4)+'. Without caught stealing, ordinary R² falls to about .8953 but adjusted R² rises to about .8735. The overall F question is not the individual t question; with one predictor F=t² for the slope against zero.'),'']
+]],
+['assumptions','Model checks',[
+['Separate fitting from inference','OLS can be computed without normality. For exact small-sample t and F, condition on the observed design '+m('𝐗')+': errors are independent '+m('εᵢ|𝐗∼N(0,σ²)')+' with a common '+m('σ²')+' and the mean model is correctly specified. Conditional mean zero is the key assumption for unbiased coefficients; normality is not needed to minimize RSS. Observed residuals aren’t the unobserved errors; dependence is also a study-design question.','diag'],
+['Learn to read residual patterns','Toggle a curve or fan. Curvature suggests a mean-model problem; a fan suggests unequal error variance. Use design, not a plot alone, to check dependence. Additivity means no interaction in the chosen model; predictors may be correlated. Exogeneity means conditional mean-zero error, not independence from Y.','diag'],
+['Choose the right quantity','Describe sample fit with R²; quantify typical error scale with RSE; use a coefficient SE/interval for estimation; use F for all slopes and t for one. Review plots, study design and x ranges before interpreting.','']
+]]
+];
+const colors={blue:'#5AB0F2',gold:'#F4C95D',red:'#FF705D',green:'#55D68B',muted:'#AFC1CF',purple:'#B59AF2'};
+const svg=(b,label)=>'<svg viewBox="0 0 510 315" role="img" aria-label="'+label+'">'+b+'</svg>';
+const line=(x,y,u,v,c,w=2,d='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" '+(d?'stroke-dasharray="'+d+'"':'')+'/>';
+const dot=(x,y,c,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const tx=(x,y,t)=>'<text class="plottext" x="'+x+'" y="'+y+'">'+t+'</text>';
+const rect=(x,y,w,h,c,alpha=1)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" opacity="'+alpha+'"/>';
+const axes=(x,y)=>line(43,265,485,265,'#365873')+line(43,25,43,265,'#365873')+tx(47,18,y)+tx(340,303,x);
+const range=(id,label,min,max,step,val)=>'<label><span>'+label+'</span> <input id="'+id+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'"> <output id="'+id+'-value"></output></label>';
+const checkbox=(id,label,checked=false)=>'<label><input type="checkbox" id="'+id+'" '+(checked?'checked':'')+'> '+label+'</label>';
+let section=0,step=0,frame=0,seed=46823,simData;
+function uniform(){seed=(1664525*seed+1013904223)>>>0;return (seed+.5)/4294967296}
+function normal(){return Math.sqrt(-2*Math.log(uniform()))*Math.cos(2*Math.PI*uniform())}
+function sample(){simData=Array.from({length:6},()=>Array.from({length:50},()=>[4*uniform()-2,normal()]));}
+sample();
+function drawPlot(mode){
+ const W=$('#visual'), bridge=mode==='bridge', data=bridge?plants:study, A=fit(data), unit=bridge?'cm':'points';W.innerHTML='<div id="picture"></div>'+range('slope','Trial slope '+m('b'),-.3,2.05,.0001,bridge&&step<2?.7:A.b)+range('height','Offset '+m('Δ')+' from the mean-point line',-2,2,.01,bridge&&step<2?2+.7*A.x-A.y:mode==='fit'&&step===0?.8:0)+checkbox('center','Center coordinates: '+m('(xᵢ−x̄,yᵢ−ȳ)'),mode==='fit'&&step===1)+checkbox('squares','Show squares '+m('eᵢ²'),mode==='bridge'&&step===1)+
+ '<div class="controls"><button id="mean">Through the mean</button><button id="best">Animate to best fit</button><button id="select">Next observation</button></div><div class="lab-legend">Magenta: observed '+m('yᵢ')+' · Green: fitted '+m('ŷᵢ')+' · Coral: residual '+m('eᵢ')+' · Gold: sample mean '+m('(x̄, ȳ)')+'</div><p id="stats" class="muted" aria-live="polite"></p><div id="loss"></div>';
+ let selected=bridge?1:3;
+ function tick(){
+ if(!$('#slope'))return;let b=+$('#slope').value,d=+$('#height').value,c=A.y-b*A.x+d,center=$('#center').checked,X=x=>70+(x-.7)*51,Y=y=>260-(y-(bridge?0:3))*(bridge?24:25),res=data.map(([x,y])=>y-c-b*x),ss=res.reduce((s,x)=>s+x*x,0);
+ let s=axes(center?'centered hours (x − x̄)':bridge?'daily light (hours)':'hours studied',center?'centered response (y − ȳ)':bridge?'growth (cm)':'test score');
+ s+='<defs><clipPath id="plot-clip"><rect x="43" y="25" width="442" height="240"/></clipPath></defs><g clip-path="url(#plot-clip)">';
+ s+=line(X(.2),Y(A.y),X(8.7),Y(A.y),'#365873',1,'5 4')+line(X(A.x),Y(3),X(A.x),Y(12),'#365873',1,'5 4');
+ if(center)s+=line(X(A.x),26,X(A.x),265,colors.green,1)+line(44,Y(A.y),484,Y(A.y),colors.green,1);
+ s+=line(X(.2),Y(c+b*.2),X(8.7),Y(c+b*8.7),colors.green,3);
+ data.forEach(([x,y],i)=>{let q=c+b*x,dy=Math.abs(Y(q)-Y(y)),u=X(x);if($('#squares').checked)s+=rect(u,Math.min(Y(q),Y(y)),dy,dy,colors.red,.12);s+=line(u,Y(y),u,Y(q),colors.red,i===selected?4:1.5)+dot(u,Y(q),colors.green,3)+dot(u,Y(y),'#F07AA5',i===selected?7:5)});
+ s+='</g>'+dot(X(A.x),Y(A.y),colors.gold,5)+tx(X(A.x)+7,Y(A.y)-8,center?'(0, 0) · sample mean':'sample mean');if(center)s+=tx(X(A.x)-4,281,'0')+tx(25,Y(A.y)+4,'0');
+ for(const x of [1,2,3,4,5,6,7,8])s+=tx(X(x)-5,282,center?fmt(x-A.x,1):x);
+ for(const y of bridge?[0,2,4,6,8]:[4,6,8,10,12])s+=tx(12,Y(y)+4,center?fmt(y-A.y,1):y);
+ $('#picture').innerHTML=svg(s,'Scatterplot; magenta data, green fitted line, coral residuals, gold mean point');
+ $('#slope-value').textContent=fmt(b,3);$('#height-value').textContent=fmt(d,2);
+ $('#stats').textContent=(bridge?'Plant ':'Student ')+(selected+1)+': eᵢ = yᵢ − ŷᵢ(a,b) = '+fmt(res[selected],3)+' '+unit+'. RSS = '+fmt(ss,3)+' '+unit+'².';
+ let lp='',last;const sx=z=>59+(z+.3)*171,sy=e=>103-Math.min(65,e)*1.08;
+ for(let j=0;j<=80;j++){let z=-.3+2.35*j/80,newp=[sx(z),sy(A.ss+A.xx*(z-A.b)**2+data.length*d*d)];if(last)lp+=line(...last,...newp,colors.blue,1.7);last=newp}
+ $('#loss').innerHTML='<svg viewBox="0 0 510 126" role="img" aria-label="RSS as a function of slope">'+line(55,107,466,107,'#365873')+lp+dot(sx(b),sy(ss),colors.red,5)+tx(55,18,'RSS(a,b) vs. b for fixed Δ')+tx(355,124,'slope →')+'</svg>';
+ }
+ const set=(b,d)=>{$('#slope').value=b;$('#height').value=d;tick()};
+ W.oninput=()=>{cancelAnimationFrame(frame);tick()};
+ const anim=(targetB,targetD,done)=>{cancelAnimationFrame(frame);let b=+$('#slope').value,d=+$('#height').value,t=performance.now();if(matchMedia('(prefers-reduced-motion: reduce)').matches){set(targetB,targetD);if(done)done();return}const run=n=>{let f=Math.min(1,(n-t)/750),u=1-(1-f)**3;set(b+(targetB-b)*u,d+(targetD-d)*u);if(f<1)frame=requestAnimationFrame(run);else if(done)done()};frame=requestAnimationFrame(run)};
+ $('#mean').onclick=()=>anim(+$('#slope').value,0);$('#best').onclick=()=>{if(Math.abs(+$('#height').value)>1e-5){let b=+$('#slope').value;anim(b,0,()=>anim(A.b,0))}else anim(A.b,0)};
+ $('#select').onclick=()=>{selected=(selected+1)%data.length;tick()};tick();
+}
+function other(kind){
+ const W=$('#visual'), PX=x=>46+(x+2.25)*96, PY=y=>251-(y+4)*16, common=(a,b)=>axes(a,b);
+ if(kind==='sim'){
+ W.innerHTML='<div id="picture"></div>'+range('noise','Population error SD '+m('σ'),.05,2.5,.001,1.414)+'<button id="sample">Draw six new samples</button><p id="stats" class="muted"></p>';
+ const update=()=>{let sd=+$('#noise').value,lines=[],s=common('predictor x','response y');s+=line(PX(-2),PY(-1),PX(2),PY(7),colors.gold,4);
+ simData.forEach((a,i)=>{let xy=a.map(([x,e])=>[x,3+2*x+sd*e]),f=fit(xy);lines.push(f.b);if(i===0)xy.forEach(([x,y])=>s+=dot(PX(x),PY(y),colors.muted,2));s+=line(PX(-2),PY(f.c-2*f.b),PX(2),PY(f.c+2*f.b),[colors.blue,colors.green,colors.purple,colors.red,'#F07AA5','#BEDCF1'][i],2)});
+ $('#picture').innerHTML=svg(s,'Six fitted lines and the gold population line');$('#noise-value').textContent=fmt(sd);$('#stats').textContent='β₁ = 2.000; six fitted slopes β̂₁: '+lines.map(x=>fmt(x)).join(', ')+'. Blue sample points are shown for one of the six fits.';$('#stats').textContent=$('#stats').textContent.replace('Blue sample points','Pale sample points')};
+ W.oninput=update;$('#sample').onclick=()=>{sample();update()};update();
+ }else if(kind==='diag'){
+ W.innerHTML='<label>Pattern <select id="pattern"><option value="flat">No obvious structure</option><option value="curve">Curvature</option><option value="fan">Changing spread</option></select></label><div id="picture"></div><p id="stats" class="muted"></p>';
+ const update=()=>{let k=$('#pattern').value,s=common('fitted value','residual'),Y=y=>144-31*y;s+=line(43,Y(0),485,Y(0),colors.gold,1,'4 3');for(let i=0;i<28;i++){let x=i/27,e=Math.sin(i*3.7)*.83+Math.cos(i*1.9)*.29,y=k==='curve'?8*(x-.5)**2-.8+e*.48:k==='fan'?e*(.17+2.6*x):e;s+=dot(52+420*x,Y(y),colors.blue,4)}$('#picture').innerHTML=svg(s,'Residuals against fitted values; '+k);$('#stats').textContent={flat:'No obvious pattern is not proof of valid assumptions.',curve:'The residual center changes with the fitted value. Consider a nonlinear term.',fan:'The residual spread increases even though the center stays about zero.'}[k]};W.oninput=update;update();
+ }else if(kind==='plane'){
+ W.innerHTML='<div id="picture"></div>'+range('x1','Predictor '+m('x₁'),0,5,.1,2)+range('x2','Predictor '+m('x₂'),0,5,.1,1)+'<p id="stats"></p>';
+ const update=()=>{let a=+$('#x1').value,b=+$('#x2').value;const proj=(x,y)=>[145+51*x-21*y,238-17*x-23*y];let s='';for(let i=0;i<=5;i++){s+=line(...proj(i,0),...proj(i,5),colors.blue,1)+line(...proj(0,i),...proj(5,i),colors.blue,1)}let [x,y]=proj(a,b);s+=line(...proj(0,b),...proj(5,b),colors.gold,3)+dot(x,y,colors.red,7)+tx(...proj(5,0),' x₁')+tx(...proj(0,5),' x₂');$('#picture').innerHTML=svg(s,'Projected fitted plane with a slice holding predictor two fixed');$('#x1-value').textContent=fmt(a,1);$('#x2-value').textContent=fmt(b,1);$('#stats').textContent='Predicted response ŷ = 10 + 2('+fmt(a,1)+') − 3('+fmt(b,1)+') = '+fmt(10+2*a-3*b,1)+'. The gold slice holds x₂ fixed.'};
+ W.oninput=update;update();
+ }else if(kind==='bars'){
+ let f=step===3?G:A,t=f.tt,r=f.ss;W.innerHTML=svg(tx(48,60,'Mean-only: total sum of squares = '+fmt(t))+rect(49,73,410,33,colors.muted,.65)+tx(48,162,'With slope: explained + residual sum of squares')+rect(49,176,410*(1-r/t),33,colors.green)+rect(49+410*(1-r/t),176,410*r/t,33,colors.red)+tx(48,248,'Green: '+fmt(t-r)+' explained; coral: '+fmt(r)+' remaining'),'Comparison of total and residual sums of squares');
+ }else if(kind==='t'){
+ let s=axes('t statistic','t₄ density'),prev;const X=x=>263+30*x,Y=y=>263-520*y;
+ for(let i=0;i<=180;i++){let x=-7+14*i/180,y=.375*(1+x*x/4)**-2.5,q=[X(x),Y(y)];if(Math.abs(x)>=A.b/A.se)s+=line(q[0],q[1],q[0],263,colors.red,2);if(prev)s+=line(...prev,...q,colors.blue,2);prev=q}for(const x of [-6,-4,-2,0,2,4,6])s+=tx(X(x)-7,282,x);W.innerHTML=svg(s,'Two tails beyond the observed test statistic; t with four degrees of freedom')+p('Both coral tails are counted in the two-sided p-value.');
+ }}
+function render(){
+ cancelAnimationFrame(frame);
+ const [id,label,states]=sections[section],[title,body,kind]=states[step];
+ $('#nav').innerHTML=sections.map(([k,n],i)=>'<button data-i="'+i+'" aria-current="'+(i===section)+'">'+(i+1)+' · '+n+'</button>').join('');
+ $('#noteslink').href='Chapter-13-OLS-Student-Notes.pdf#page='+[1,2,3,4,5,6,6,8][section];
+ $('#where').textContent='Section '+(section+1)+' of '+sections.length+' · '+(step+1)+'/'+states.length+' · '+label;
+ $('#stage').innerHTML='<div class="panel '+(kind?'':'wide')+'"><h2>'+title+'</h2>'+p(body)+'</div>'+(kind?'<div class="panel" id="visual"></div>':'');
+ prose();
+ $('#back').disabled=!section&&!step;$('#next').disabled=section===sections.length-1&&step===states.length-1;
+ if(kind==='plot')drawPlot(id);else if(kind)other(kind);if(kind)$('#visual').insertAdjacentHTML('afterbegin','<div class="lab-tag">'+(kind==='plot'?'LIVE INSTRUMENT · RESIDUAL SUM OF SQUARES':kind==='sim'?'SAMPLING EXPERIMENT · SIX FITTED LINES':kind==='diag'?'MODEL CHECK · RESIDUAL PLOT':'WORKED VISUAL')+'</div>');
+}
+function go(i,j=0){section=i;step=j;const target='#'+sections[i][0];if(location.hash!==target)history.replaceState(null,'',target);render()}
+function shift(d){let i=section,j=step+d;if(j<0){if(i===0)return;i--;j=sections[i][2].length-1}else if(j>=sections[i][2].length){if(i===sections.length-1)return;i++;j=0}go(i,j)}
+function route(){let i=sections.findIndex(x=>'#'+x[0]===location.hash);go(Math.max(i,0))}
+$('#nav').onclick=e=>{const i=e.target.dataset.i;if(i!==undefined)go(+i)};$('#back').onclick=()=>shift(-1);$('#next').onclick=()=>shift(1);
+window.addEventListener('hashchange',route);window.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select,textarea,summary,button,a'))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();shift(e.key==='ArrowRight'?1:-1)}});
+route();
+</script></body></html>
